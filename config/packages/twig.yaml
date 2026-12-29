@@ -1,3 +1,5 @@
 twig:
+    globals:
+        ezstudio_version: '%env(default:ezstudio_version_default:EZSTUDIO_VERSION)%'
     file_name_pattern: '*.twig'
     strict_variables: '%kernel.debug%'
