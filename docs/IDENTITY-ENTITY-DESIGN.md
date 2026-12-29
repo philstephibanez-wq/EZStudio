@@ -1,7 +1,7 @@
 # EZStudio — Contrat de conception Identity / User
 
 **Date :** 29 décembre 2026  
-**Statut :** conception préalable ; aucune entité, migration ou base applicative modifiée.
+**Statut :** socle Doctrine Identity publié ; validation d'exécution locale encore requise.
 
 ## 1. Objet
 
@@ -48,7 +48,13 @@ Classe retenue : `App\\Entity\\User`. Le modèle normalise les rôles globaux da
 
 La migration versionnée crée les tables `users`, `roles`, `user_roles` et `user_source_identities`. Elle ne contient aucune donnée historique utilisateur. Les quatre rôles initiaux sont des références fonctionnelles. Les imports de production nécessiteront les bases sources autorisées, une table de correspondance et un rapport de réconciliation.
 
-## 6. Limites de cet incrément
+## 6. État de l'incrément publié
+
+Le dépôt contient désormais les entités Doctrine `User`, `Role`, `UserRole` et `UserSourceIdentity`, la configuration Doctrine/Migrations, l'activation des bundles et la migration `Version20261229190000`. Le manifeste et le lockfile Composer locaux fournis ont été publiés ensemble.
+
+La migration crée les quatre tables, leurs contraintes d'unicité et leurs clés étrangères, puis initialise les quatre rôles globaux. Elle n'importe aucun compte historique. Aucun test PHP, contrôle de mapping Doctrine ni exécution PostgreSQL n'a pu être lancé depuis cette session ; ces validations restent obligatoires avant application de la migration.
+
+## 7. Limites de cet incrément
 
 - Pas de provider, authenticator, login, UserChecker ni Voters.
 - Pas de migration des utilisateurs historiques.
