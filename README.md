@@ -6,12 +6,26 @@ Prototype Symfony destiné à valider l’organisation monosite et les interface
 
 | Espace | Français | English |
 |---|---|---|
-| Accueil public | `/` | `/en` |
+| Public Site | `/` | `/en` |
 | EZScore | `/catalogue` | `/en/catalogue` |
 | Orchestrator | `/orchestrator` | `/en/orchestrator` |
-| Lab | `/laboratory` | `/en/laboratory` |
+| Laboratory | `/laboratory` | `/en/laboratory` |
 
-Les endpoints `/api/v1/orchestrator/queue` et `/api/v1/laboratory/jobs` exposent des snapshots JSON fictifs.
+Les endpoints de démonstration exposent des snapshots JSON fictifs. Ils ne constituent pas des contrats métier ni des API opérationnelles.
+
+## Périmètre du prototype 3.0a
+
+Le dépôt couvre la structure, la navigation et la présentation des quatre espaces, avec des données de démonstration statiques.
+
+Sont explicitement hors périmètre :
+
+- Authentification réelle et contrôle d’accès (ACL).
+- Persistance métier et gestion réelle de catalogue.
+- Ordonnanceur, FIFO, transport Messenger, IPC, workers et traitements asynchrones.
+- Traitements audio, moteurs Python, calcul GPU et supervision GPU.
+- Exécution réelle des phases d'expertise.
+
+Aucune sonde GPU n’est incluse. FrankenPHP, Cloudflare et tout fournisseur réseau sont facultatifs et ne constituent pas des dépendances de ce prototype.
 
 ## Prérequis
 
@@ -25,7 +39,9 @@ Les endpoints `/api/v1/orchestrator/queue` et `/api/v1/laboratory/jobs` exposent
 composer install
 ```
 
-Le manifeste `composer.json` est la référence des dépendances. Le fichier `composer.lock` est généré lors de la première installation dans cet environnement.
+Le manifeste `composer.json` et le fichier `composer.lock` versionné définissent ensemble les dépendances du projet.
+
+Copier `.env.example` vers un fichier d’environnement local adapté à la machine. Ne jamais versionner les secrets locaux.
 
 ## Démarrage local
 
@@ -41,54 +57,57 @@ Le serveur PHP intégré est réservé au développement et aux tests. Pour une 
 
 ```text
 src/
-├── EzScore/Controller/
-├── Lab/Controller/
-├── Orchestrator/Controller/
-├── PublicSite/Controller/
+├── Controller/
+├── EzScore/
+├── Lab/
+├── Laboratory/
+├── Orchestrator/
+├── PublicSite/
 └── Shared/
-    ├── DemoDataProvider.php
-    ├── TranslationCatalog.php
-    └── Twig/TranslationExtension.php
 
 templates/
 ├── home/
 ├── ezscore/
-├── orchestrator/
 ├── laboratory/
+├── orchestrator/
 └── shared/
 
 public/
 ├── css/
-│   ├── ezstudio.css
-│   └── public-site.css
 └── shared/
-    ├── favicon/
-    ├── flags/
-    └── img/
 ```
 
-Les contrôleurs sont séparés par espace fonctionnel. `Shared` contient uniquement les données de démonstration et les services transversaux nécessaires aux interfaces. Les traductions sont centralisées dans `TranslationCatalog`.
+Les contrôleurs sont organisés par espace fonctionnel. `Shared` contient les données fictives et les services transversaux nécessaires aux interfaces. Les traductions sont centralisées dans `TranslationCatalog`.
 
-## Limites fonctionnelles
+## Responsive et accessibilité
 
-- Aucun système d’authentification ou d’ACL opérationnel.
-- Aucune persistance métier.
-- Aucun ordonnanceur, transport Messenger, IPC ou worker.
-- Aucun traitement audio, moteur Python ou GPU.
-- Les états, compteurs, files et catalogues sont fictifs et statiques.
-- Les endpoints REST sont des mocks de présentation, pas des contrats métier.
+La prochaine étape de travail est la refonte responsive des quatre espaces. Elle vise les smartphones, tablettes, portables, écrans de bureau et grands affichages.
 
-Aucune sonde GPU n’est incluse. FrankenPHP, Cloudflare et tout fournisseur réseau sont facultatifs et ne constituent pas des dépendances de ce prototype.
+Principes retenus :
+
+- Mise en page fluide et points de rupture déterminés par le contenu.
+- Pas de masquage de contenu ou de scrollbar pour simuler un responsive réussi.
+- Défilement horizontal local conservé pour les tableaux qui le nécessitent.
+- Navigation utilisable au clavier et au tactile, focus visible et textes lisibles.
+- Variantes françaises et anglaises vérifiées.
+
+Le suivi est centralisé dans [l’issue responsive principale](https://github.com/philstephibanez-wq/EZStudio/issues/1), avec des issues dédiées aux fondations, aux quatre espaces et à la recette transversale.
 
 ## Validation
 
+Après installation des dépendances :
+
 ```bash
+composer validate --no-check-publish
 php bin/console lint:container
 php bin/console lint:yaml config/
 php bin/console lint:twig templates/
+php bin/console debug:router
 php bin/phpunit
 ```
 
-## Encodage et styles
+Les résultats de validation doivent distinguer les commandes effectivement exécutées des contrôles restant à faire. La recette responsive consigne les viewports réellement testés dans `docs/VALIDATION.md`.
 
-Les fichiers texte du dépôt sont en UTF-8 sans BOM. Les styles publics et les styles des espaces applicatifs sont séparés. Les feuilles de style et ressources utilisées par les écrans sont servies localement, sans CDN obligatoire.
+## Encodage et ressources
+
+Les fichiers texte du dépôt sont en UTF-8 sans BOM. Les feuilles de style et ressources utilisées par les écrans sont servies localement, sans CDN obligatoire.
