@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+{% set en = app.request.locale == 'en' %}
+{% block title %}{{ t('login.title') }}{% endblock %}
+{% block stylesheets %}<link rel="stylesheet" href="{{ asset('css/login.css') }}">{% endblock %}
+{% block body_class %}ezs-login-page{% endblock %}
+{% block body %}
+<div class="ezs-login">
+    <header class="ezs-login__topbar">
+        <a class="ezs-login__brand" href="{{ path(en ? 'home_en' : 'home') }}" aria-label="EZStudio">
+            <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
+            <strong>EZStudio</strong>
+            <span>v{{ ezstudio_version }}</span>
+        </a>
+        <a class="ezs-login__back" href="{{ path(en ? 'home_en' : 'home') }}">{{ t('login.back') }}</a>
+    </header>
+
+    <main class="ezs-login__main">
+        <section class="ezs-login__card" aria-labelledby="login-title">
+            <p class="ezs-login__eyebrow">{{ t('login.eyebrow') }}</p>
+            <h1 id="login-title">{{ t('login.heading') }}</h1>
+
+            <form class="ezs-login__form" id="ezs-login-form" novalidate>
+                <label for="login-email">
+                    {{ t('login.email') }}
+                    <input id="login-email" name="email" type="email" autocomplete="username" required autofocus>
+                </label>
+
+                <label for="login-password">
+                    {{ t('login.password') }}
+                    <span class="ezs-login__password">
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                        <button class="ezs-login__password-toggle" id="login-password-toggle" type="button" aria-label="{{ t('login.show_password') }}" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+                        </button>
+                    </span>
+                </label>
+
+                <button class="ezs-login__submit" type="submit">{{ t('login.submit') }}</button>
+                <p class="ezs-login__feedback" id="login-feedback" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <div class="ezs-login__separator"><span>{{ t('login.separator') }}</span></div>
+            <button class="ezs-login__google" id="login-google" type="button">{{ t('login.google') }}</button>
+            <p class="ezs-login__note">{{ t('login.signup') }}</p>
+        </section>
+    </main>
+</div>
+<script>
+(() => {
+    const form = document.getElementById('ezs-login-form');
+    const password = document.getElementById('login-password');
+    const toggle = document.getElementById('login-password-toggle');
+    const feedback = document.getElementById('login-feedback');
+    const google = document.getElementById('login-google');
+
+    if (!form || !password || !toggle || !feedback || !google) return;
+
+    toggle.addEventListener('click', () => {
+        const visible = password.type === 'password';
+        password.type = visible ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(visible));
+        toggle.setAttribute('aria-label', visible
+            ? '{{ t('login.hide_password')|e('js') }}'
+            : '{{ t('login.show_password')|e('js') }}');
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        feedback.textContent = '{{ t('login.mock')|e('js') }}';
+        feedback.hidden = false;
+    });
+
+    google.addEventListener('click', () => {
+        feedback.textContent = '{{ t('login.google_unavailable')|e('js') }}';
+        feedback.hidden = false;
+    });
+})();
+</script>
+{% endblock %}
