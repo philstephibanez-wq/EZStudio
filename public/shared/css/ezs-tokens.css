@@ -43,7 +43,6 @@
 .main-nav a.ezs-tab--chords, .item-tabs a.ezs-tab--chords, .nav-tabs .nav-link.ezs-tab--chords { border-bottom: 3px solid var(--ezs-item-chords); }
 .main-nav a.ezs-tab--lyrics, .item-tabs a.ezs-tab--lyrics, .nav-tabs .nav-link.ezs-tab--lyrics { border-bottom: 3px solid var(--ezs-item-lyrics); }
 .main-nav a.ezs-tab--catalog, .main-nav a.ezs-tab--runs { border-bottom: 3px solid #64748b; }
-/* Badge chanson courante : onglet à part entière, vert pastel (comme Stems). */
 .main-nav a.ezs-tab--current { border-bottom: 3px solid var(--ezs-state-ok, #16a34a); background: rgba(22, 163, 74, 0.16); border-color: rgba(134, 239, 172, 0.35); }
 .main-nav a.ezs-tab--current:hover { background: rgba(22, 163, 74, 0.28); }
 .main-nav a.ezs-tab--profile.active, .item-tabs a.ezs-tab--profile.active, .nav-tabs .nav-link.ezs-tab--profile.active { background: rgba(14, 165, 233, 0.24) !important; color: var(--ezs-item-profile-fg) !important; border-color: var(--ezs-item-profile) !important; font-weight: 700; }
@@ -54,16 +53,12 @@
 .item-card--stems { border-top-color: var(--ezs-item-stems) !important; }
 .item-card--chords { border-top-color: var(--ezs-item-chords) !important; }
 .item-card--lyrics { border-top-color: var(--ezs-item-lyrics) !important; }
-
-/* Harmonisation barre onglets Orchestrator / Plateforme sur le style EZS_Lab */
 .ezs-nav { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: #161a1f; border-bottom: 1px solid #2b3138; }
 .ezs-nav a, .ezs-nav span { display: inline-flex; align-items: center; padding: 7px 11px; border-radius: 4px; border: 1px solid #464c54; font-size: 0.9rem; line-height: 1.2; text-decoration: none !important; transition: background-color 0.15s ease; }
 .ezs-nav a { color: #e8eaed !important; background: transparent; }
 .ezs-nav a:hover { background: #30363d; color: #ffffff !important; }
 .ezs-nav a[aria-current="page"], .ezs-nav a.active, .main-nav a.active { background: #313944 !important; color: #f1f5f9 !important; border-color: #64748b !important; font-weight: 700; }
 .ezs-nav span { color: #8b949e; border-color: #30363d; opacity: 0.7; cursor: default; }
-
-/* Shared job state presentation; existing palette unchanged. */
 [data-ezs-job-state="queued"], [data-ezs-job-state="pending"], [data-ezs-job-state="waiting"] { --ezs-job-color: var(--ezs-state-waiting); }
 [data-ezs-job-state="running"], [data-ezs-job-state="progressing"] { --ezs-job-color: var(--ezs-state-progressing); }
 [data-ezs-job-state="cancelling"] { --ezs-job-color: var(--ezs-state-cancelling); }
@@ -76,17 +71,23 @@ progress[data-ezs-job-state] { accent-color: var(--ezs-job-color, currentColor);
 progress[data-ezs-job-state]::-webkit-progress-value { background-color: var(--ezs-job-color, currentColor); }
 progress[data-ezs-job-state]::-moz-progress-bar { background-color: var(--ezs-job-color, currentColor); }
 .ezs-badge--state-neutral { background: transparent; color: inherit; border-color: currentColor; }
-/* États utilisés par le catalogue lab mais manquants : running (animé), queued, pending. */
 .ezs-badge--state-running { background: rgba(37, 99, 235, 0.24); color: #93c5fd; border-color: rgba(37, 99, 235, 0.55); animation: ezs-badge-pulse 1.2s ease-in-out infinite; }
 .ezs-badge--state-queued { background: rgba(100, 116, 139, 0.22); color: #cbd5e1; border-color: rgba(100, 116, 139, 0.45); }
 .ezs-badge--state-pending { background: transparent; color: #94a3b8; border-color: rgba(148, 163, 184, 0.4); }
 @keyframes ezs-badge-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 .ezs-spinner { animation: ezs-spin 0.9s linear infinite; transform-origin: 50% 50%; }
 @keyframes ezs-spin { to { transform: rotate(360deg); } }
-
-/* Provenance documentaire : valeur, distincte du verdict. */
 .ezs-value--documentary { color: #2563eb; }
-/* Le LAB applique color-scheme: dark sur body. Reuse du bleu clair SHARED. */
 .ezs-value--documentary { color: light-dark(#2563eb, var(--ezs-item-profile-fg)); }
+.ezs-badge--state-unknown { background: #374151; color: #cbd5df; }
 
-.ezs-badge--state-unknown{background:#374151;color:#cbd5df}
+@media (prefers-reduced-motion: reduce) {
+    .ezs-badge--state-running,
+    .ezs-spinner {
+        animation: none;
+    }
+
+    .ezs-nav a {
+        transition: none;
+    }
+}
