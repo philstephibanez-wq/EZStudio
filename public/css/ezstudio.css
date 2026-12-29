@@ -369,6 +369,19 @@ body.ezs-app {
     font-size: 12px;
 }
 
+
+/* Language selector shared with the public header. */
+.app-header > .language-menu {
+    margin-left: auto;
+}
+.app-header .language-menu__trigger {
+    border-color: #3b9b9b;
+    background: #123b43;
+}
+.app-header .language-menu__options {
+    background: #101820;
+}
+
 @media (max-width: 800px) {
     .app-header {
         flex-wrap: wrap;
