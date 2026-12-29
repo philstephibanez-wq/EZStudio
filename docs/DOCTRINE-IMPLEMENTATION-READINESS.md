@@ -142,7 +142,22 @@ La langue est une préoccupation de présentation et de session, pas un axe de p
 
 État constaté dans le dépôt : `TranslationCatalog` contient encore des tableaux PHP statiques FR/EN ; le composant Symfony Translation n'est pas déclaré dans les dépendances directes de `composer.json` et aucun catalogue Symfony YAML n'a été trouvé. La migration vers les catalogues Symfony devra être un incrément i18n distinct, sans couplage avec la migration SQLite.
 
-## 9. Conclusion
+
+## 9. Entités Doctrine et formulaires Symfony
+
+Les entités Doctrine constituent le modèle objet métier de référence pour la persistance. Elles ne sont pas de simples DTO destinés à refléter les colonnes SQLite.
+
+- Définir les entités avec mappings Doctrine par attributs PHP, types explicites, associations et contraintes cohérentes avec le schéma.
+- Utiliser les repositories Doctrine pour les requêtes de persistance et de recherche.
+- Les entités peuvent être liées directement aux formulaires Symfony au moyen de `FormType` (data class), lorsque le formulaire correspond réellement à la création ou à l'édition de cet objet.
+- Définir les contraintes de validation sur les entités ou dans des groupes de validation adaptés ; les règles de saisie propres à un cas d'usage peuvent rester dans le FormType ou un DTO dédié.
+- Ne pas exposer automatiquement toutes les propriétés d'une entité dans un formulaire. Les champs autorisés, les rôles et les transitions métier restent explicitement contrôlés.
+- Les opérations complexes ou multi-agrégats passent par des services applicatifs ; un formulaire ne doit pas devenir un point d'accès direct à des mutations métier non autorisées.
+- Les entités ne remplacent pas DBAL pour les requêtes analytiques, les imports contrôlés et les payloads binaires volumineux.
+
+Le socle Identity doit donc fournir une entité `User` Doctrine exploitable par le provider Security et, pour les écrans d'administration autorisés, par des formulaires Symfony typés et validés. Cette capacité sera étendue aux autres entités au fur et à mesure de la validation de leurs contrats métier.
+
+## 10. Conclusion
 
 Le prochain incrément de code doit être limité au **socle Doctrine + Identity + authentification locale**. Ne pas implémenter simultanément toutes les entités candidates ni les ACL complètes : ce serait coupler des contrats encore insuffisamment validés et augmenter le risque de régression.
 
