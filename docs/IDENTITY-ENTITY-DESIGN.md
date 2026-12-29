@@ -117,11 +117,12 @@ Aucune donnée de production n'est importée dans le cadre de ce document.
 
 ## 10. Socle Composer — compatibilité vérifiée au 29 décembre 2026
 
-L'inspection des métadonnées Packagist confirme les contraintes suivantes pour le socle visé :
+La vérification croisée des métadonnées Packagist confirme la matrice suivante :
 
 | Dépendance | Contrainte proposée | Rôle |
 |---|---:|---|
 | `doctrine/orm` | `^3.8` | ORM et mapping attributs |
+| `doctrine/dbal` | `^4.3` | Accès SQL et SQLite |
 | `doctrine/doctrine-bundle` | `^3.4` | Intégration DoctrineBundle |
 | `doctrine/doctrine-migrations-bundle` | `^4.0` | Migrations versionnées |
 | `symfony/security-bundle` | `^8.2` | Authentification et autorisation |
@@ -129,14 +130,21 @@ L'inspection des métadonnées Packagist confirme les contraintes suivantes pour
 | `symfony/validator` | `^8.2` | Contraintes et validation |
 | `symfony/translation` | `^8.2` | i18n Symfony (incrément séparé) |
 
-Extensions PHP à déclarer dans `composer.json` et à vérifier sur chaque cible : `ext-pdo`, `ext-pdo_sqlite`, `ext-mbstring`, `ext-xml`, en plus des extensions déjà déclarées. DoctrineBundle 3.4 requiert notamment mbstring ; SecurityBundle 8.2 et les composants Symfony 8.2 inspectés requièrent PHP >= 8.4.1 et XML.
+Contraintes de cohérence Doctrine : DoctrineBundle 3.4 requiert DBAL 4 et Persistence 4.2 ; ORM 3.8 accepte DBAL 4 et Persistence 4. Le MigrationsBundle 4 requiert DoctrineBundle 3 et DBAL 4. La résolution finale doit rester confiée à Composer.
 
-**Correction nécessaire :** le projet déclare actuellement `php >=8.4`, alors que les composants Symfony 8.2 ciblés imposent PHP >= 8.4.1. Le contrat Composer devra donc relever le plancher à `>=8.4.1`, sauf décision explicite de rester sur une version Symfony antérieure.
+Le dépôt déclare actuellement `php >=8.4`, tandis que les composants Symfony 8.2.2 déjà verrouillés dans `composer.lock` demandent PHP `>=8.4.1`. Le plancher de plateforme doit être relevé à `>=8.4.1` avant l'ajout de ces dépendances. Les extensions PHP à contrôler/déclarer incluent `ext-pdo`, `ext-pdo_sqlite`, `ext-mbstring` et `ext-xml`, en plus des extensions déjà présentes.
 
-Ces contraintes sont une base de résolution, pas un lockfile validé. La résolution effective doit être exécutée par Composer sur l'environnement du projet, puis le `composer.lock` généré doit être commité. Ne pas éditer manuellement le lockfile ni déclarer l'installation réussie sans `composer validate`, `composer install` et les tests.
+**État du dépôt au moment de cette vérification :** `composer.json` et `composer.lock` ne déclarent pas encore Doctrine ORM/Bundle/Migrations, SecurityBundle, Form ou Validator. Le lockfile existant est donc toujours celui du prototype. Aucune version n'a été ajoutée artificiellement au lockfile.
 
-Sources de compatibilité consultées :
+La prochaine opération de code doit se faire dans l'environnement du projet avec Composer :
+1. mettre à jour `composer.json` avec les contraintes retenues et extensions requises ;
+2. exécuter `composer update` sur les paquets ciblés avec leurs dépendances, puis `composer validate` ;
+3. contrôler le diff du lockfile et exécuter `composer install` depuis un environnement propre ;
+4. enregistrer les résultats et seulement ensuite ajouter les bundles/configurations et l'entité.
+
+Sources :
 - [Doctrine ORM / Packagist](https://packagist.org/packages/doctrine/orm)
+- [Doctrine DBAL / Packagist](https://packagist.org/packages/doctrine/dbal)
 - [DoctrineBundle / Packagist](https://packagist.org/packages/doctrine/doctrine-bundle)
 - [DoctrineMigrationsBundle / Packagist](https://packagist.org/packages/doctrine/doctrine-migrations-bundle)
 - [Symfony SecurityBundle / Packagist](https://packagist.org/packages/symfony/security-bundle)
