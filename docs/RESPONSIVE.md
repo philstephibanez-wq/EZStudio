@@ -88,6 +88,18 @@ Le sélecteur partagé est rendu par `templates/shared/_language_switcher.html.t
 
 La version affichée dans l'en-tête public provient de la variable d'environnement `EZSTUDIO_VERSION`, exposée à Twig sous `ezstudio_version`. La valeur de repli du prototype est `3.0a` ; le template affiche le préfixe `v`. Les environnements de déploiement doivent définir cette variable avec la version réellement livrée, ici `3.0a` pour le prototype courant.
 
+## Mock de connexion
+
+L'écran de connexion est suivi dans l'issue [#undefined](https://github.com/philstephibanez-wq/EZStudio/issues/undefined).
+
+- Routes de présentation : `/login` (FR) et `/en/login` (EN).
+- Template : `templates/auth/login.html.twig`.
+- Styles isolés : `public/css/login.css`.
+- Contrôleur : `src/Controller/AuthMockController.php`.
+- Version : globale Twig `ezstudio_version`, alimentée par `EZSTUDIO_VERSION`.
+- Le bouton de visibilité du mot de passe et les retours du formulaire sont des interactions locales de démonstration.
+- Aucun identifiant n'est transmis et aucune authentification, ACL ou connexion Google réelle n'est implémentée.
+
 ## Validation restante
 
 À réaliser sur le serveur local et dans les navigateurs cibles :
