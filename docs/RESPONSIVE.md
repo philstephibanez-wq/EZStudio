@@ -86,7 +86,7 @@ Aucune logique métier ni authentification réelle n'est introduite par ces adap
 
 Le sélecteur partagé est rendu par `templates/shared/_language_switcher.html.twig`. Les drapeaux sont des ressources SVG locales dans `public/shared/flags/`, pour éviter les différences de rendu des emoji selon les polices et plateformes. Le style utilise les tokens bleu nuit/cyan de l'interface.
 
-La version affichée dans l'en-tête public provient de la variable d'environnement `EZSTUDIO_VERSION`, exposée à Twig sous `ezstudio_version`. La valeur de repli est `dev`. Les environnements de déploiement doivent définir cette variable avec la version réellement livrée.
+La version affichée dans l'en-tête public provient de la variable d'environnement `EZSTUDIO_VERSION`, exposée à Twig sous `ezstudio_version`. La valeur de repli du prototype est `3.0a` ; le template affiche le préfixe `v`. Les environnements de déploiement doivent définir cette variable avec la version réellement livrée, ici `3.0a` pour le prototype courant.
 
 ## Validation restante
 
