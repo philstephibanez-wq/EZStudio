@@ -1,135 +1,110 @@
-# EZStudio — prototype de monosite modulaire
+# Architecture du prototype EZStudio 3.0a
 
-## 1. Intention
+## 1. Objet
 
-Ce dépôt est un **prototype isolé** destiné à matérialiser l'organisation cible discutée :
-- un seul site Symfony ;
-- accueil public EZStudio ;
-- EZScore pour le catalogue ;
-- Orchestrator fullstack (front-office + back-office REST) ;
-- Lab fullstack (front-office + back-office REST) ;
-- identité et ACL centralisées à intégrer ;
-- ordonnanceur indépendant des requêtes HTTP ;
-- Symfony Messenger comme transport de messages, sans lui déléguer les garanties FIFO.
+Ce dépôt est un prototype isolé destiné à matérialiser une organisation monosite Symfony et à valider les interfaces des quatre espaces :
+
+- Public Site ;
+- EZScore ;
+- Orchestrator ;
+- Laboratory.
+
+Il s'agit d'un prototype visuel et structurel, pas d'une migration de la plateforme de production ni d'une implémentation de ses mécanismes métier.
 
 Aucun module Assistant n'est prévu.
 
-## 2. Constat de départ sur le dépôt source consulté
+## 2. Périmètre réellement livré
 
-Référence consultée : `philstephibanez-wq/EZStudio_plateforme`, branche `master`, arborescence observée le 29/12/2026.
+Le commit de référence `a2ab8d2` contient :
 
-Le dépôt source est actuellement un monorepo **multi-noyaux Symfony**, pas encore un monosite à noyau unique :
-- `apps/ezs_orchestrator/` ;
-- `apps/ezs_lab/` ;
-- `apps/ezscore_dev/` ;
-- `apps/ezscore/` (PROD gelée selon `AGENTS.md`).
+- une application Symfony monosite ;
+- des routes et contrôleurs de présentation ;
+- des templates Twig pour les quatre espaces ;
+- des données fictives statiques ;
+- des traductions françaises et anglaises ;
+- des feuilles de style et ressources locales ;
+- des endpoints de démonstration produisant des snapshots JSON fictifs.
 
-Le socle `src/` et `shared/` est déjà mutualisé. Le routage HTTP actuel sélectionne un noyau selon l'hôte. Le `README.md` et `AGENTS.md` décrivent explicitement cette architecture multi-noyaux.
+Les écrans servent à valider la structure, la navigation, la hiérarchie visuelle et les interactions de présentation. Les snapshots JSON ne sont pas des contrats métier.
 
-Le projet source contient déjà Symfony Messenger et Lock. La configuration Messenger racine est actuellement `sync://` ; Orchestrator possède un transport spécifique `ezs-global://local`. Le cycle de vie canonique documenté dans `docs/job_lifecycle.md` est :
-`waiting → progressing → ended`, avec `cancelling` et `cancelled`.
+## 3. Organisation des modules
 
-La documentation de cycle de vie décrit également une FIFO globale, un seul job `progressing`, et un échange Orchestrator ↔ Lab par processus/REST interne. Le prototype ne remplace ni ne migre ces mécanismes.
-
-## 3. Structure cible de démonstration
+Structure fonctionnelle présente dans le dépôt :
 
 ```text
 src/
-├── Shared/
-│   └── DemoPlatformData.php
 ├── Controller/
-│   ├── HomeController.php
-│   ├── CatalogueController.php
-│   ├── OrchestratorController.php
-│   └── LabController.php
+├── EzScore/
+├── Lab/
+├── Laboratory/
 ├── Orchestrator/
-│   ├── Contract/
-│   │   └── SchedulerInterface.php
-│   └── Message/
-│       └── JobSubmitted.php
-└── Laboratory/
-    └── Contract/
-        └── LaboratoryJobExecutorInterface.php
+├── PublicSite/
+└── Shared/
 
 templates/
 ├── home/
 ├── ezscore/
+├── laboratory/
 ├── orchestrator/
-└── lab/
+└── shared/
+
+public/
+├── css/
+└── shared/
 ```
 
-`Service/` n'est pas ajouté artificiellement à tous les modules. `Domain/` n'est pas imposé. Les répertoires sont introduits uniquement lorsqu'ils portent une responsabilité concrète.
+Les contrôleurs restent rattachés à leur responsabilité de présentation. Le code partagé est limité aux données de démonstration, aux traductions et aux besoins transversaux des interfaces.
 
-## 4. Responsabilités
+Les noms visibles des espaces sont strictement : **Public Site**, **EZScore**, **Orchestrator** et **Laboratory**.
 
-### Orchestrator
-- expose son front-office d'administration ;
-- expose ses endpoints REST ;
-- connaît l'identifiant de job, le producteur, le type technique, les états et les corrélations ;
-- ne décode pas les payloads scientifiques de Lab ;
-- ne devient pas un moteur d'analyse.
+## 4. Principes de présentation
 
-### Lab
-- expose son front-office d'expertise ;
-- expose ses endpoints REST ;
-- connaît les phases PROFILE, STEMS, CHORDS et LYRICS ;
-- interprète les paramètres scientifiques ;
-- pilote les moteurs et workers spécialisés.
+- Héritage Twig depuis `templates/base.html.twig`.
+- Styles du Public Site distincts des styles de l'application.
+- Ressources front-end locales ; aucune dépendance CDN obligatoire.
+- Variantes françaises et anglaises pour tout texte visible.
+- Interfaces utilisables au clavier et au tactile.
+- Mise en page responsive sans masquer le contenu.
+- Défilement horizontal local autorisé pour les tableaux trop larges.
 
-### Ordonnanceur
-- reste l'autorité de la file ;
-- garantit la FIFO métier ;
-- garantit l'exclusion mutuelle globale ;
-- possède la persistance et la réconciliation des états ;
-- tourne hors du cycle de vie d'une requête HTTP.
+## 5. Responsive — chantier suivant
 
-### Symfony Messenger
-- transporte commandes et événements ;
-- ne garantit pas à lui seul la FIFO métier ;
-- ne remplace ni le verrou global, ni l'idempotence, ni la persistance métier ;
-- utilise un transport choisi par configuration de déploiement.
+La refonte responsive est suivie dans GitHub :
 
-## 5. Cycle de vie
+1. [Issue #1 — Pilotage de la refonte responsive](https://github.com/philstephibanez-wq/EZStudio/issues/1)
+2. [Issue #2 — Audit CSS et fondations partagées](https://github.com/philstephibanez-wq/EZStudio/issues/2)
+3. [Issue #3 — Public Site](https://github.com/philstephibanez-wq/EZStudio/issues/3)
+4. [Issue #4 — EZScore](https://github.com/philstephibanez-wq/EZStudio/issues/4)
+5. [Issue #5 — Orchestrator](https://github.com/philstephibanez-wq/EZStudio/issues/5)
+6. [Issue #6 — Laboratory](https://github.com/philstephibanez-wq/EZStudio/issues/6)
+7. [Issue #7 — Recette transversale multi-viewport](https://github.com/philstephibanez-wq/EZStudio/issues/7)
 
-Les états de référence illustrés sont ceux du projet source :
-- `waiting`
-- `progressing`
-- `cancelling`
-- `cancelled`
-- `ended`
+La cible couvre les smartphones, tablettes en portrait/paysage, portables, écrans de bureau et grands affichages/vidéoprojecteurs. Les points de rupture seront choisis à partir des besoins du contenu, pas d'une liste arbitraire d'appareils.
 
-La distinction succès/échec de `ended` est portée par le résultat (`has_error` dans le contrat source), pas par des états inventés `completed` et `failed`.
+Aucun breakpoint ni comportement responsive ne doit être considéré comme validé avant test effectif.
 
-## 6. Portabilité
+## 6. Limites explicites
 
-Aucun hôte, domaine, URL, port ou chemin absolu d'installation n'est imposé dans le code métier.
+Le prototype ne livre pas :
 
-L'application Symfony doit être compatible avec :
-- `php -S` pour développement et tests ;
-- FrankenPHP ;
-- Apache + PHP ;
-- Nginx + PHP-FPM.
+- authentification réelle ou ACL ;
+- persistance métier ;
+- ordonnanceur ou garantie FIFO ;
+- transport Messenger, IPC ou workers ;
+- traitement audio ou moteurs d'analyse ;
+- exécution Python, calcul ou supervision GPU ;
+- traitement asynchrone de production.
 
-Les URLs internes doivent être résolues par les routes Symfony ou par une configuration de déploiement contrôlée. Les en-têtes `Forwarded` / `X-Forwarded-*` ne sont fiables que derrière des proxies explicitement approuvés.
+Les états, files, compteurs, catalogues et données affichés sont fictifs. Ils ne doivent pas être interprétés comme des garanties fonctionnelles de la plateforme.
 
-## 7. Limites explicites du prototype
+Aucune sonde GPU n'est incluse. FrankenPHP, Cloudflare et les fournisseurs réseau sont facultatifs et ne constituent pas des dépendances architecturales.
 
-- Les données sont des fixtures PHP fictives.
-- Les écrans sont des mocks de navigation et de présentation.
-- Les endpoints REST exposent des snapshots statiques.
-- Le transport Messenger est `sync://` : aucun worker asynchrone ou IPC opérationnel n'est livré.
-- Aucun stockage métier n'est configuré.
-- L'authentification et les ACL ne sont pas implémentées ; le prototype les documente comme intégration obligatoire.
-- Aucun traitement audio, GPU ou Python n'est exécuté.
-- Ce dépôt n'est pas une migration prête à remplacer le dépôt source.
+## 7. Portabilité
 
-## 8. Suite logique
+Le prototype doit rester indépendant de l'environnement de déploiement. Aucun domaine, hôte, port ni chemin absolu ne doit être imposé par le code.
 
-1. Valider les écrans et la structure.
-2. Auditer les dépendances des quatre noyaux actuels.
-3. Définir les frontières de modules et les migrations de données.
-4. Intégrer le système d'identité/ACL réel.
-5. Formaliser le contrat Messenger et le transport IPC.
-6. Porter l'ordonnanceur existant sans perdre FIFO, verrouillage, idempotence et réconciliation.
-7. Migrer les fonctions Lab et EZScore progressivement.
-8. Tester sous `php -S`, FrankenPHP et PHP-FPM.
+Les ressources d'interface requises sont locales. Le serveur PHP intégré est réservé au développement ; la compatibilité avec un serveur de production doit être vérifiée dans l'environnement concerné.
+
+## 8. Référence
+
+Base de départ du chantier responsive : commit `a2ab8d2`, `chore(release): snapshot EZStudio 3.0a`.
