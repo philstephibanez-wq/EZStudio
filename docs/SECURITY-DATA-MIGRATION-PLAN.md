@@ -2,7 +2,7 @@
 
 **Statut :** analyse et planification. Aucune base source n'a été modifiée et aucune migration de données n'a été exécutée.
 
-Issue de suivi : [#undefined — Sécurité et données](https://github.com/philstephibanez-wq/EZStudio/issues/undefined)
+Issue de suivi : [#undefined — Sécurité et données](https://github.com/philstephibanez-wq/EZStudio/issues/9)
 
 ## 1. Décisions retenues
 
@@ -183,3 +183,28 @@ La job queue/Messenger reste un chantier ultérieur indépendant.
 ## 8. Critère absolu : zéro perte silencieuse
 
 Aucune ligne, aucun fichier, aucun compte, aucun hash, aucun résultat scientifique ou lien ACL ne peut être abandonné sans apparaître dans un rapport explicite. Les conflits non résolus bloquent la bascule ; ils ne sont pas « corrigés » automatiquement.
+
+
+## 9. Avancement — 29 décembre 2026
+
+- Export des schémas de référence réalisé en mode schema-only depuis l'environnement DEV : aucune ligne métier exportée et aucune base modifiée.
+- Inventaire structurel : 86 tables, 87 index et 12 triggers sur les trois schémas de référence.
+- Analyse des divergences entre les tables homonymes `users`, `songs`, `playlists`, `playlist_invitations`, `analysis_jobs` et autres tables de partage.
+- Inspection du code historique : entité Doctrine `Shared\\Domain\\User\\User`, repository, provider PDO Orchestrator, UserChecker, ACL privileges, SongVoter, AclStore et configurations Doctrine/Migrations/Security.
+- Matrice de persistance Doctrine publiée dans [DOCTRINE-ENTITY-MAPPING.md](DOCTRINE-ENTITY-MAPPING.md).
+
+### Décisions et précisions confirmées
+
+- Doctrine ORM/Entities constitue le modèle de persistance métier ; DBAL est réservé aux requêtes spécialisées, imports contrôlés et payloads volumineux.
+- La cible conserve une entité utilisateur unique et un provider Doctrine sur la base unifiée ; le provider PDO inter-bases historique ne sera pas repris.
+- Les tables `analysis_jobs` d'EZStudio et d'EZS_Laboratory sont deux contrats distincts, à ne pas fusionner sur leur seul nom.
+- Les données DEV ne sont pas une source de migration. Elles servent uniquement à l'analyse structurelle.
+- Le nom logique du domaine d'analyse est `EZS_Laboratory`; `EZS_Lab.sqlite` reste le nom physique historique.
+- La queue reste hors périmètre immédiat et sera traitée ultérieurement avec Symfony Messenger.
+
+### Limites et travaux restant à faire
+
+- La matrice est une proposition fondée sur les schémas et les composants historiques consultés ; elle n'est pas encore un mapping validé par une revue exhaustive de tous les usages applicatifs.
+- Les associations détaillées des événements, collaborateurs, évaluations, notifications et agrégats Profile/Preset/Scientific restent à confirmer dans les services et repositories.
+- Aucune entité cible n'a encore été implémentée ; aucune migration de données n'a été exécutée.
+- La prochaine étape est de terminer la revue des usages, puis de réaliser le socle Doctrine + authentification locale dans EZStudio avec tests et migrations versionnées.
