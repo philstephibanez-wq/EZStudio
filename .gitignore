@@ -34,3 +34,6 @@
 /vendor/
 /var/
 /.phpunit.cache/
+
+# Assets and user uploads
+/data/uploads/
