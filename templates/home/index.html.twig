@@ -9,10 +9,7 @@
         <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
         <strong>EZStudio</strong><span>v5.0a15</span>
     </a>
-    <nav class="public-tools" aria-label="{{ t('nav.language') }}">
-        <a href="{{ path('home') }}" lang="fr" {% if not en %}aria-current="page"{% endif %}>FR</a>
-        <a href="{{ path('home_en') }}" lang="en" {% if en %}aria-current="page"{% endif %}>EN</a>
-    </nav>
+    {% include 'shared/_language_switcher.html.twig' %}
     <a class="button button-primary" href="#music">{{ t('home.signin') }}</a>
 </header>
 <main class="public-main">
