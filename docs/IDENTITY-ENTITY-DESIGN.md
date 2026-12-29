@@ -114,7 +114,36 @@ Aucune donnée de production n'est importée dans le cadre de ce document.
 - queue / Symfony Messenger ;
 - entités Song, Playlist, Group, Event et Laboratory, qui nécessitent leurs contrats propres.
 
-## 9. État
+
+## 10. Socle Composer — compatibilité vérifiée au 29 décembre 2026
+
+L'inspection des métadonnées Packagist confirme les contraintes suivantes pour le socle visé :
+
+| Dépendance | Contrainte proposée | Rôle |
+|---|---:|---|
+| `doctrine/orm` | `^3.8` | ORM et mapping attributs |
+| `doctrine/doctrine-bundle` | `^3.4` | Intégration DoctrineBundle |
+| `doctrine/doctrine-migrations-bundle` | `^4.0` | Migrations versionnées |
+| `symfony/security-bundle` | `^8.2` | Authentification et autorisation |
+| `symfony/form` | `^8.2` | Formulaires Symfony |
+| `symfony/validator` | `^8.2` | Contraintes et validation |
+| `symfony/translation` | `^8.2` | i18n Symfony (incrément séparé) |
+
+Extensions PHP à déclarer dans `composer.json` et à vérifier sur chaque cible : `ext-pdo`, `ext-pdo_sqlite`, `ext-mbstring`, `ext-xml`, en plus des extensions déjà déclarées. DoctrineBundle 3.4 requiert notamment mbstring ; SecurityBundle 8.2 et les composants Symfony 8.2 inspectés requièrent PHP >= 8.4.1 et XML.
+
+**Correction nécessaire :** le projet déclare actuellement `php >=8.4`, alors que les composants Symfony 8.2 ciblés imposent PHP >= 8.4.1. Le contrat Composer devra donc relever le plancher à `>=8.4.1`, sauf décision explicite de rester sur une version Symfony antérieure.
+
+Ces contraintes sont une base de résolution, pas un lockfile validé. La résolution effective doit être exécutée par Composer sur l'environnement du projet, puis le `composer.lock` généré doit être commité. Ne pas éditer manuellement le lockfile ni déclarer l'installation réussie sans `composer validate`, `composer install` et les tests.
+
+Sources de compatibilité consultées :
+- [Doctrine ORM / Packagist](https://packagist.org/packages/doctrine/orm)
+- [DoctrineBundle / Packagist](https://packagist.org/packages/doctrine/doctrine-bundle)
+- [DoctrineMigrationsBundle / Packagist](https://packagist.org/packages/doctrine/doctrine-migrations-bundle)
+- [Symfony SecurityBundle / Packagist](https://packagist.org/packages/symfony/security-bundle)
+- [Symfony Form / Packagist](https://packagist.org/packages/symfony/form)
+- [Symfony Validator / Packagist](https://packagist.org/packages/symfony/validator)
+
+## 11. État
 
 **Réalisé :** comparaison structurelle des trois définitions historiques de `users`, contrat proposé pour User, Security et FormType.
 
