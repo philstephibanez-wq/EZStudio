@@ -97,7 +97,8 @@ L'écran de connexion est suivi dans l'issue [#undefined](https://github.com/phi
 - Styles isolés : `public/css/login.css`.
 - Contrôleur : `src/Controller/AuthMockController.php`.
 - Version : globale Twig `ezstudio_version`, alimentée par `EZSTUDIO_VERSION`.
-- Le bouton de visibilité du mot de passe et les retours du formulaire sont des interactions locales de démonstration.
+- Le bouton de visibilité du mot de passe et les retours des actions sont des interactions locales de démonstration.
+- Les champs ne sont pas placés dans un formulaire soumis au serveur : aucun identifiant n'est envoyé.
 - Aucun identifiant n'est transmis et aucune authentification, ACL ou connexion Google réelle n'est implémentée.
 
 ## Validation restante
