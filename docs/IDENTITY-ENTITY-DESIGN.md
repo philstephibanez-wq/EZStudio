@@ -21,7 +21,7 @@ Les différences sont structurelles ; elles ne justifient pas de conserver trois
 
 ## 3. Modèle objet cible
 
-Classe proposée : `App\\Identity\\Entity\\User` (namespace exact à confirmer avec l'organisation finale des domaines).
+Classe retenue pour le premier incrément : `App\\Entity\\User`, conformément au mapping Doctrine configuré dans `config/packages/doctrine.yaml` et à l'autoload PSR-4 `App\\` vers `src/`. Une évolution ultérieure de l'organisation des domaines devra être accompagnée d'une décision d'architecture et d'une mise à jour cohérente du mapping.
 
 | Propriété | Type PHP cible | Règles |
 |---|---|---|
@@ -121,26 +121,22 @@ La vérification croisée des métadonnées Packagist confirme la matrice suivan
 
 | Dépendance | Contrainte proposée | Rôle |
 |---|---:|---|
-| `doctrine/orm` | `^3.8` | ORM et mapping attributs |
-| `doctrine/dbal` | `^4.3` | Accès SQL et SQLite |
-| `doctrine/doctrine-bundle` | `^3.4` | Intégration DoctrineBundle |
-| `doctrine/doctrine-migrations-bundle` | `^4.0` | Migrations versionnées |
-| `symfony/security-bundle` | `^8.2` | Authentification et autorisation |
-| `symfony/form` | `^8.2` | Formulaires Symfony |
-| `symfony/validator` | `^8.2` | Contraintes et validation |
+| `doctrine/orm` | `~3.8` | ORM et mapping attributs |
+| `doctrine/dbal` | `~4.3` | Accès SQL et SQLite |
+| `doctrine/doctrine-bundle` | `~3.4` | Intégration DoctrineBundle |
+| `doctrine/doctrine-migrations-bundle` | `~4.0` | Migrations versionnées |
+| `symfony/security-bundle` | `~8.2.0` | Authentification et autorisation |
+| `symfony/form` | `~8.2.0` | Formulaires Symfony |
+| `symfony/validator` | `~8.2.0` | Contraintes et validation |
 | `symfony/translation` | `^8.2` | i18n Symfony (incrément séparé) |
 
 Contraintes de cohérence Doctrine : DoctrineBundle 3.4 requiert DBAL 4 et Persistence 4.2 ; ORM 3.8 accepte DBAL 4 et Persistence 4. Le MigrationsBundle 4 requiert DoctrineBundle 3 et DBAL 4. La résolution finale doit rester confiée à Composer.
 
 Le dépôt déclare actuellement `php >=8.4`, tandis que les composants Symfony 8.2.2 déjà verrouillés dans `composer.lock` demandent PHP `>=8.4.1`. Le plancher de plateforme doit être relevé à `>=8.4.1` avant l'ajout de ces dépendances. Les extensions PHP à contrôler/déclarer incluent `ext-pdo`, `ext-pdo_sqlite`, `ext-mbstring` et `ext-xml`, en plus des extensions déjà présentes.
 
-**État du dépôt au moment de cette vérification :** `composer.json` et `composer.lock` ne déclarent pas encore Doctrine ORM/Bundle/Migrations, SecurityBundle, Form ou Validator. Le lockfile existant est donc toujours celui du prototype. Aucune version n'a été ajoutée artificiellement au lockfile.
+**État local communiqué le 29 décembre 2026 :** Composer a résolu et installé les dépendances suivantes : Doctrine ORM 3.8.0, DBAL 4.6.0, DoctrineBundle 3.4.2, MigrationsBundle 4.0.1, Symfony SecurityBundle 8.2.2, Form 8.2.2 et Validator 8.2.2. `composer validate` et `composer audit` ont réussi dans l'environnement local. Ces changements `composer.json` / `composer.lock` ne sont pas encore publiés sur GitHub au moment de cette mise à jour documentaire.
 
-La prochaine opération de code doit se faire dans l'environnement du projet avec Composer :
-1. mettre à jour `composer.json` avec les contraintes retenues et extensions requises ;
-2. exécuter `composer update` sur les paquets ciblés avec leurs dépendances, puis `composer validate` ;
-3. contrôler le diff du lockfile et exécuter `composer install` depuis un environnement propre ;
-4. enregistrer les résultats et seulement ensuite ajouter les bundles/configurations et l'entité.
+Le dépôt local déclare encore `php >=8.4` ; il reste à relever le plancher à `>=8.4.1` et à déclarer explicitement les extensions nécessaires (`ext-pdo`, `ext-pdo_sqlite`, `ext-mbstring`, `ext-xml`) avant publication du socle. PHP 8.5.12 et les extensions PDO SQLite, mbstring et XML ont été confirmés dans l'environnement local. La configuration Doctrine issue de Flex doit encore être adaptée et testée avec SQLite, notamment l'isolation de la base de test. Aucune migration n'a été exécutée.
 
 Sources :
 - [Doctrine ORM / Packagist](https://packagist.org/packages/doctrine/orm)
@@ -153,8 +149,8 @@ Sources :
 
 ## 11. État
 
-**Réalisé :** comparaison structurelle des trois définitions historiques de `users`, contrat proposé pour User, Security et FormType.
+**Réalisé :** comparaison structurelle des trois définitions historiques de `users`, contrat proposé pour User, Security et FormType ; résolution Composer locale des dépendances du socle et validation/audit Composer.
 
-**Non réalisé :** code PHP, dépendances Composer, configuration Symfony, migrations, tests exécutés et migration de données.
+**Non réalisé :** publication des changements Composer locaux, configuration Doctrine/Security finalisée, code PHP métier, migrations, tests fonctionnels Identity et migration de données.
 
-**Étape suivante :** vérifier les versions Composer compatibles, puis implémenter l'entité User et son repository dans un incrément testable, sans importer de données.
+**Étape suivante :** finaliser la configuration SQLite et l'isolation des tests, publier le socle Composer vérifié, puis implémenter l'entité User et son repository dans un incrément testable, sans importer de données.
