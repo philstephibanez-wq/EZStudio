@@ -19,7 +19,7 @@
             <p class="ezs-login__eyebrow">{{ t('login.eyebrow') }}</p>
             <h1 id="login-title">{{ t('login.heading') }}</h1>
 
-            <form class="ezs-login__form" id="ezs-login-form" novalidate>
+            <div class="ezs-login__form" id="ezs-login-form">
                 <label for="login-email">
                     {{ t('login.email') }}
                     <input id="login-email" name="email" type="email" autocomplete="username" required autofocus>
@@ -35,9 +35,9 @@
                     </span>
                 </label>
 
-                <button class="ezs-login__submit" type="submit">{{ t('login.submit') }}</button>
+                <button class="ezs-login__submit" id="login-submit" type="button">{{ t('login.submit') }}</button>
                 <p class="ezs-login__feedback" id="login-feedback" role="status" aria-live="polite" hidden></p>
-            </form>
+            </div>
 
             <div class="ezs-login__separator"><span>{{ t('login.separator') }}</span></div>
             <button class="ezs-login__google" id="login-google" type="button">{{ t('login.google') }}</button>
@@ -52,8 +52,9 @@
     const toggle = document.getElementById('login-password-toggle');
     const feedback = document.getElementById('login-feedback');
     const google = document.getElementById('login-google');
+    const submit = document.getElementById('login-submit');
 
-    if (!form || !password || !toggle || !feedback || !google) return;
+    if (!form || !password || !toggle || !feedback || !google || !submit) return;
 
     toggle.addEventListener('click', () => {
         const visible = password.type === 'password';
@@ -64,9 +65,9 @@
             : '{{ t('login.show_password')|e('js') }}');
     });
 
-    form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        if (!form.reportValidity()) return;
+    submit.addEventListener('click', () => {
+        const email = document.getElementById('login-email');
+        if (!email || !email.reportValidity() || !password.reportValidity()) return;
         feedback.textContent = '{{ t('login.mock')|e('js') }}';
         feedback.hidden = false;
     });
