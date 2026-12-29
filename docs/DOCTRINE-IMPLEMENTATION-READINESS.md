@@ -128,7 +128,21 @@ Avant de créer les entités ACL :
 - aucune donnée DEV importée ;
 - sources de production identifiées et sauvegardées avant toute migration pilote.
 
-## 7. Conclusion
+
+## 8. Internationalisation (i18n)
+
+La langue est une préoccupation de présentation et de session, pas un axe de partitionnement des données.
+
+- Une seule base SQLite partagée par Public Site, EZScore, Orchestrator et Laboratory.
+- La locale Symfony est portée par la requête/session et, pour les utilisateurs authentifiés, peut être persistée dans `User.locale`.
+- Les locales initiales sont `fr` et `en`.
+- Les messages applicatifs doivent être externalisés dans les catalogues Symfony (`translations/messages.fr.yaml`, `translations/messages.en.yaml`, et domaines dédiés si nécessaire).
+- Les routes localisées doivent fixer la locale de requête de manière explicite et cohérente ; le choix de langue ne doit jamais sélectionner une autre base.
+- La locale utilisateur est une préférence ; elle ne doit pas être confondue avec les droits, l'identité ou le périmètre des données.
+
+État constaté dans le dépôt : `TranslationCatalog` contient encore des tableaux PHP statiques FR/EN ; le composant Symfony Translation n'est pas déclaré dans les dépendances directes de `composer.json` et aucun catalogue Symfony YAML n'a été trouvé. La migration vers les catalogues Symfony devra être un incrément i18n distinct, sans couplage avec la migration SQLite.
+
+## 9. Conclusion
 
 Le prochain incrément de code doit être limité au **socle Doctrine + Identity + authentification locale**. Ne pas implémenter simultanément toutes les entités candidates ni les ACL complètes : ce serait coupler des contrats encore insuffisamment validés et augmenter le risque de régression.
 
