@@ -7,10 +7,12 @@
 <header class="public-header">
     <a class="public-brand" href="{{ path(en ? 'home_en' : 'home') }}">
         <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
-        <strong>EZStudio</strong><span>v5.0a15</span>
+        <strong>EZStudio</strong><span>{{ ezstudio_version }}</span>
     </a>
-    {% include 'shared/_language_switcher.html.twig' %}
-    <a class="button button-primary" href="#music">{{ t('home.signin') }}</a>
+    <div class="public-header-actions">
+        {% include 'shared/_language_switcher.html.twig' %}
+        <a class="button button-primary" href="#music">{{ t('home.signin') }}</a>
+    </div>
 </header>
 <main class="public-main">
     <section class="public-hero">
