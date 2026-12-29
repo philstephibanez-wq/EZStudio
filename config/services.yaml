@@ -1,5 +1,5 @@
 parameters:
-    ezstudio_version_default: 'dev'
+    ezstudio_version_default: '3.0a'
 
 services:
     _defaults:
