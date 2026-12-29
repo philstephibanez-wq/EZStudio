@@ -1,0 +1,56 @@
+
+/* Public landing page, isolated from the application workspace styles. */
+:root { color-scheme: dark; --public-bg: #080e17; --public-text: #f3f7fb; --public-muted: #aab8c7; --public-blue: #12a9e3; }
+
+body.ezs-public-site {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--public-text);
+    background: radial-gradient(ellipse at 48% 28%, #102b43 0, #0b1725 42%, var(--public-bg) 78%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.public-header { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 28px; border-bottom: 1px solid #303946; background: #171b22; }
+.public-brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; }
+.public-brand img { width: 34px; height: 34px; object-fit: contain; }
+.public-brand strong { font-size: 23px; letter-spacing: -.5px; }
+.public-brand span { color: #aab4c0; font-size: 12px; }
+.public-tools { display: flex; gap: 8px; margin-left: auto; }
+.public-tools a { padding: 6px 9px; border: 1px solid #3a4653; border-radius: 6px; color: #aab4c0; font-size: 12px; text-decoration: none; }
+.public-tools a[aria-current="page"] { border-color: var(--public-blue); background: #123448; color: white; }
+.button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border: 1px solid transparent; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.button-primary { background: var(--public-blue); color: #06131d; }
+
+/* Main content: reduced vertical spacing. */
+.public-main { max-width: 1260px; margin: 0 auto; padding: 42px 28px 36px; }
+
+.public-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, .9fr); align-items: center; gap: 44px; }
+.public-notice { margin: 0 0 27px; padding: 15px 19px; border: 1px solid #12618a; border-radius: 13px; background: #10304a99; color: #a9dfff; line-height: 1.5; }
+.public-kicker { margin: 0 0 17px; color: #9aaabc; font-size: 13px; letter-spacing: 2px; }
+.public-copy h1 { margin: 0 0 20px; font-size: clamp(42px, 4vw, 54px); font-weight: 750; line-height: 1.08; letter-spacing: -1.5px; }
+.public-description { max-width: 680px; margin: 0; color: #c5d0dc; font-size: 19px; line-height: 1.7; }
+.public-cta { margin-top: 30px; }
+.feature-list { display: grid; gap: 14px; }
+.feature-card { display: flex; align-items: flex-start; gap: 16px; min-height: 88px; padding: 18px 20px; border: 1px solid #303a47; border-radius: 15px; background: #171b22e8; box-shadow: 0 12px 30px #0002; }
+.feature-icon { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border-radius: 10px; background: #123448; color: #36bdf4; font-size: 23px; }
+.feature-card h2 { margin: 2px 0 5px; font-size: 16px; }
+.feature-card p { margin: 0; color: #9ba8b7; font-size: 14px; line-height: 1.55; }
+.public-music { margin-top: 42px; }
+.public-music h2 { margin: 0 0 9px; font-size: 29px; }
+.public-music p { margin: 0; color: #9ba8b7; font-size: 17px; }
+
+@media (max-width: 850px) {
+    .public-hero { grid-template-columns: 1fr; }
+    .public-main { padding-top: 38px; }
+    .public-music { margin-top: 55px; }
+}
+
+@media (max-width: 520px) {
+    .public-header { min-height: 72px; padding: 0 15px; }
+    .public-brand strong { font-size: 19px; }
+    .public-brand span { display: none; }
+    .public-main { padding: 30px 18px 60px; }
+    .public-copy h1 { font-size: 40px; }
+    .public-description { font-size: 16px; }
+    .button { padding: 11px 14px; }
+}

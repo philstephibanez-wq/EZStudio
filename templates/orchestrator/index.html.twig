@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block title %}Orchestrator — EZStudio{% endblock %}
+{% block body %}
+{% include 'shared/_app_nav.html.twig' %}
+<main class="app-shell">
+    <div class="page-heading"><div><p class="eyebrow">{{ t('common.admin') }}</p><h1>Orchestrator</h1><p>{{ t('orchestrator.subtitle') }}</p></div><span class="status-chip">{{ t('common.demo') }}</span></div>
+    <section class="metrics-grid">
+        <article class="metric"><span>{{ t('orchestrator.waiting') }}</span><strong>{{ metrics.waiting }}</strong></article>
+        <article class="metric"><span>{{ t('orchestrator.progressing') }}</span><strong>{{ metrics.progressing }}</strong></article>
+        <article class="metric"><span>{{ t('orchestrator.ended') }}</span><strong>{{ metrics.ended }}</strong></article>
+        <article class="metric"><span>{{ t('orchestrator.active') }}</span><strong>1</strong></article>
+    </section>
+    <section class="panel">
+        <div class="section-heading"><h2>{{ t('orchestrator.queue') }}</h2><p>{{ t('orchestrator.limit') }}</p></div>
+        <div class="table-scroll"><table><thead><tr><th>{{ t('orchestrator.id') }}</th><th>{{ t('orchestrator.producer') }}</th><th>{{ t('orchestrator.type') }}</th><th>{{ t('common.song') }}</th><th>{{ t('common.status') }}</th><th>{{ t('orchestrator.progress') }}</th></tr></thead>
+        <tbody>{% for job in queue %}<tr><td class="mono">{{ job.id }}</td><td>{{ job.producer }}</td><td>{{ job.type }}</td><td><strong>{{ job.song }}</strong><small>{{ job.artist }}</small></td><td><span class="state state-{{ job.status }}">{{ t(job.status == 'ended' ? (job.has_error ? 'common.ended_ko' : 'common.ended_ok') : (job.status == 'progressing' ? 'common.progress' : 'common.waiting')) }}</span></td><td><div class="progress-track"><span style="width: {{ job.progress }}%"></span></div><small>{{ job.progress }}%</small></td></tr>{% endfor %}</tbody></table></div>
+        <p class="mock-note">{{ t('common.mock') }}</p>
+    </section>
+    <p class="api-link"><a href="{{ path('api_orchestrator_queue') }}" target="_blank" rel="noreferrer">{{ t('orchestrator.api') }} ↗</a></p>
+</main>
+{% endblock %}

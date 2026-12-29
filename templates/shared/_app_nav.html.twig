@@ -1,0 +1,23 @@
+<header class="app-header">
+    <a class="app-brand" href="{{ path(app.request.locale == 'en' ? 'home_en' : 'home') }}">
+        <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
+        <span>EZStudio</span>
+    </a>
+    <nav class="app-nav" aria-label="{{ t('nav.main') }}">
+        <a href="{{ path(app.request.locale == 'en' ? 'catalogue_en' : 'catalogue') }}">{{ t('nav.catalogue') }}</a>
+        <a href="{{ path(app.request.locale == 'en' ? 'orchestrator_home_en' : 'orchestrator_home') }}">Orchestrator</a>
+        <a href="{{ path(app.request.locale == 'en' ? 'laboratory_home_en' : 'laboratory_home') }}">Lab</a>
+    </nav>
+    <div class="language-switch" aria-label="{{ t('nav.language') }}">
+        {% set current = app.request.attributes.get('_route') %}
+        {% set route_pairs = {
+            'home':'home_en','home_en':'home',
+            'catalogue':'catalogue_en','catalogue_en':'catalogue',
+            'orchestrator_home':'orchestrator_home_en','orchestrator_home_en':'orchestrator_home',
+            'laboratory_home':'laboratory_home_en','laboratory_home_en':'laboratory_home'
+        } %}
+        {% set language_route = route_pairs[current]|default(app.request.locale == 'en' ? 'home' : 'home_en') %}
+        <a href="{{ path(language_route) }}" lang="{{ app.request.locale == 'en' ? 'fr' : 'en' }}">{{ app.request.locale == 'en' ? 'FR' : 'EN' }}</a>
+        <span aria-current="page">{{ app.request.locale|upper }}</span>
+    </div>
+</header>

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% set en = app.request.locale == 'en' %}
+{% block title %}{{ t('home.title') }}{% endblock %}
+{% block stylesheets %}<link rel="stylesheet" href="{{ asset('css/public-site.css') }}">{% endblock %}
+{% block body_class %}ezs-public-site{% endblock %}
+{% block body %}
+<header class="public-header">
+    <a class="public-brand" href="{{ path(en ? 'home_en' : 'home') }}">
+        <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
+        <strong>EZStudio</strong><span>v5.0a15</span>
+    </a>
+    <nav class="public-tools" aria-label="{{ t('nav.language') }}">
+        <a href="{{ path('home') }}" lang="fr" {% if not en %}aria-current="page"{% endif %}>FR</a>
+        <a href="{{ path('home_en') }}" lang="en" {% if en %}aria-current="page"{% endif %}>EN</a>
+    </nav>
+    <a class="button button-primary" href="#music">{{ t('home.signin') }}</a>
+</header>
+<main class="public-main">
+    <section class="public-hero">
+        <div class="public-copy">
+            <p class="public-notice">{{ t('home.notice') }}</p>
+            <p class="public-kicker">{{ t('home.kicker') }}</p>
+            <h1>{{ t('home.heading')|raw }}</h1>
+            <p class="public-description">{{ t('home.description') }}</p>
+            <a class="button button-primary public-cta" href="#music">{{ t('home.signin') }}</a>
+        </div>
+        <div class="feature-list">
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">♫</span><div><h2>{{ t('home.feature.karaoke') }}</h2><p>{{ t('home.feature.karaoke.desc') }}</p></div></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">▶</span><div><h2>{{ t('home.feature.mp3') }}</h2><p>{{ t('home.feature.mp3.desc') }}</p></div></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">☷</span><div><h2>{{ t('home.feature.groups') }}</h2><p>{{ t('home.feature.groups.desc') }}</p></div></article>
+        </div>
+    </section>
+    <section class="public-music" id="music"><h2>{{ t('home.music') }}</h2><p>{{ t('home.music.desc') }}</p></section>
+</main>
+{% endblock %}

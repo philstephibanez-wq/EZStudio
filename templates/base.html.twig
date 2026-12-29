@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ app.request.locale in ['en'] ? 'en' : 'fr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b111b">
+    <title>{% block title %}EZStudio{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('shared/favicon/favicon-ezscore.svg') }}">
+    <link rel="stylesheet" href="{{ asset('shared/css/ezs-tokens.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ezstudio.css') }}">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="{% block body_class %}ezs-app{% endblock %}">
+    {% block body %}{% endblock %}
+</body>
+</html>

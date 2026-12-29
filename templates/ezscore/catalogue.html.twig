@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ t('catalogue.title') }} — EZStudio{% endblock %}
+{% block body %}
+{% include 'shared/_app_nav.html.twig' %}
+<main class="app-shell">
+    <div class="page-heading"><div><p class="eyebrow">{{ t('nav.catalogue') }}</p><h1>{{ t('catalogue.title') }}</h1><p>{{ t('catalogue.subtitle') }}</p></div><span class="status-chip">{{ t('common.demo') }}</span></div>
+    <section class="panel">
+        <div class="section-heading"><h2>{{ t('catalogue.mine') }}</h2><p>{{ t('catalogue.note') }}</p></div>
+        <div class="table-scroll"><table><thead><tr><th>{{ t('common.song') }}</th><th>PROFILE</th><th>STEMS</th><th>CHORDS</th><th>LYRICS</th></tr></thead>
+        <tbody>{% for song in songs %}<tr><td><strong>{{ song.title }}</strong><small>{{ song.artist }}</small></td>
+        {% for phase in ['profile','stems','chords','lyrics'] %}<td><span class="state state-{{ song[phase] }}">{{ t('common.' ~ (song[phase] == 'progressing' ? 'progress' : song[phase])) }}</span></td>{% endfor %}
+        </tr>{% endfor %}</tbody></table></div>
+        <p class="mock-note">{{ t('common.mock') }}</p>
+    </section>
+</main>
+{% endblock %}

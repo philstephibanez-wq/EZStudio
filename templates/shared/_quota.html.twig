@@ -1,0 +1,42 @@
+{% set qd = 'ezs_quota' %}
+<div data-ezs-quota data-status="{{ path('ezs_quota_status') }}" style="display:inline-flex;position:relative">
+<template>
+<style>
+.qpanel{position:absolute;right:0;top:calc(100% + 8px);width:430px;max-width:92vw;background:#1b2430;border:1px solid #415164;border-radius:8px;padding:14px;z-index:1050;box-shadow:0 8px 24px rgba(0,0,0,.45);color:#e5edf5;font:13px/1.5 Arial,sans-serif}
+.qpanel *{box-sizing:border-box}
+.qpanel .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qpanel .qhead strong{font-size:13px}
+.qpanel .btn-close{width:24px;height:24px;cursor:pointer;background:none;border:0;color:#a5b7c8;font-size:16px}
+.qpanel .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.qpanel .kpi{background:#223344;border:1px solid #344351;border-radius:6px;padding:7px 9px}
+.qpanel .kpi b{display:block;font-size:16px;color:#f1f5f9}
+.qpanel .kpi span{font-size:11px;color:#a5b7c8}
+.qpanel .kpi.accent b{color:#6ac9ff}
+.qpanel table{width:100%;border-collapse:collapse;margin:6px 0;font-size:12px}
+.qpanel th,.qpanel td{padding:5px 7px;border-top:1px solid #344351;text-align:left}
+.qpanel th{color:#a5b7c8;font-weight:600}
+.qpanel .qnote{font-size:11px;color:#8fa3b8;margin:6px 0}
+.qpanel .qalert{color:#fbbf24;font-size:12px;min-height:1em;margin-top:6px}
+.qpanel [data-bs-theme]{color-scheme:dark}
+.qpanel button[data-toggle]{font:12px/1.4 Arial,sans-serif;padding:5px 8px;border:1px solid #415164;border-radius:4px;color:#e5edf5;background:#223344;cursor:pointer}
+.qpanel button[data-toggle]:focus-visible{outline:2px solid #7ac5ff;outline-offset:2px}
+</style>
+<div data-bs-theme="dark">
+<button class="btn btn-sm btn-outline-light" type="button" data-toggle aria-expanded="false" style="font:12px/1.4 Arial,sans-serif;padding:5px 8px;border:1px solid #415164;border-radius:4px;color:#e5edf5;background:#223344;cursor:pointer">{{ 'title'|trans({},qd,'fr') }} <span data-short>—</span></button>
+<section class="qpanel border rounded shadow p-3" hidden>
+<div class="qhead"><strong>{{ 'title'|trans({},qd,'fr') }}</strong><button type="button" data-close class="btn-close" aria-label="{{ 'close'|trans({},qd,'fr') }}">✕</button></div>
+<div data-summary>
+<div class="kpi-grid">
+  <div class="kpi"><b data-kpi="api_calls">—</b><span>{{ 'api_calls'|trans({},qd,'fr') }}</span></div>
+  <div class="kpi"><b data-kpi="cache_hits">—</b><span>{{ 'cache_hits'|trans({},qd,'fr') }}</span></div>
+  <div class="kpi accent"><b data-kpi="total_tokens">—</b><span>{{ 'total_tokens'|trans({},qd,'fr') }}</span></div>
+</div>
+<table><thead><tr><th>{{ 'model'|trans({},qd,'fr') }}</th><th>{{ 'api_calls'|trans({},qd,'fr') }}</th><th>{{ 'cache_hits'|trans({},qd,'fr') }}</th><th>{{ 'total_tokens'|trans({},qd,'fr') }}</th></tr></thead><tbody data-by-model></tbody></table>
+<p class="qnote">{{ 'conso_note'|trans({},qd,'fr') }}</p>
+<div class="small" data-statistics role="status"></div>
+<div class="qalert" data-alert role="status"></div>
+</div>
+<div data-message role="status"></div>
+</section></div></template>
+<span hidden data-messages {% for k in ['unknown','error','statistics','saturation','unknown_usage'] %}data-{{ k }}="{{ k|trans({},qd,'fr') }}" {% endfor %}></span>
+</div><script src="/shared/js/ezs-quota.js?v=quota-gemini-r1" defer></script>
