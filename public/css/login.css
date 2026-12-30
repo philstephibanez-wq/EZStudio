@@ -230,6 +230,10 @@ body.ezs-login-page {
     stroke-width: 1.6;
 }
 
+.ezs-login__password-toggle [hidden] {
+    display: none !important;
+}
+
 /* Primary button */
 
 .ezs-login__submit {

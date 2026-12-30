@@ -25,6 +25,10 @@ final class AuthController extends AbstractController
             return $this->redirectToRoute($this->isGranted('ROLE_ADMIN') ? 'orchestrator_home' : 'catalogue');
         }
 
+        if (!$users->hasAnyAdministrator()) {
+            return $this->redirectToRoute('app_first_admin_setup');
+        }
+
         return $this->render('auth/login.html.twig', [
             'last_username' => $authenticationUtils->getLastUsername(),
             'error' => $authenticationUtils->getLastAuthenticationError(),
@@ -53,10 +57,10 @@ final class AuthController extends AbstractController
             $password = (string) $request->request->get('plainPassword');
             $confirmation = (string) $request->request->get('plainPasswordConfirm');
 
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 12 || !hash_equals($password, $confirmation)) {
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8 || !hash_equals($password, $confirmation)) {
                 return $this->render('auth/login.html.twig', [
                     'last_username' => $email,
-                    'error_message' => 'Adresse e-mail invalide, mot de passe de 12 caractères minimum ou confirmation incorrecte.',
+                    'error_message' => 'Adresse e-mail invalide, mot de passe de 8 caractères minimum ou confirmation incorrecte.',
                     'is_first_admin' => true,
                 ], new Response(status: Response::HTTP_UNPROCESSABLE_ENTITY));
             }

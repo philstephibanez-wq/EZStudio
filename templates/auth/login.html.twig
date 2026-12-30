@@ -33,17 +33,23 @@
                 </label>
 
                 <label for="login-password">
-                    {{ is_first_admin ? 'Mot de passe (12 caractères minimum)' : 'Mot de passe' }}
+                    {{ is_first_admin ? 'Mot de passe (8 caractères minimum)' : 'Mot de passe' }}
                     <span class="ezs-login__password">
-                        <input id="login-password" name="{{ is_first_admin ? 'plainPassword' : '_password' }}" type="password" autocomplete="{{ is_first_admin ? 'new-password' : 'current-password' }}" {% if is_first_admin %}minlength="12"{% endif %} required>
-                        <button class="ezs-login__password-toggle" type="button" aria-label="Afficher ou masquer le mot de passe" data-password-toggle="login-password">◉</button>
+                        <input id="login-password" name="{{ is_first_admin ? 'plainPassword' : '_password' }}" type="password" autocomplete="{{ is_first_admin ? 'new-password' : 'current-password' }}" {% if is_first_admin %}minlength="8"{% endif %} required>
+                        <button class="ezs-login__password-toggle" type="button" aria-label="Afficher le mot de passe" aria-controls="login-password" aria-pressed="false" data-password-toggle="login-password">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M2.2 12s3.4-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.4 6.2-9.8 6.2S2.2 12 2.2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path data-password-slash d="M3 3l18 18"/>
+                            </svg>
+                        </button>
                     </span>
                 </label>
 
                 {% if is_first_admin %}
                     <label for="login-password-confirm">
                         Confirmer le mot de passe
-                        <input id="login-password-confirm" name="plainPasswordConfirm" type="password" autocomplete="new-password" minlength="12" required>
+                        <input id="login-password-confirm" name="plainPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required>
                     </label>
                 {% else %}
                     <label class="ezs-login__remember">
@@ -79,9 +85,23 @@
     {{ parent() }}
     <script>
     document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        const slash = button.querySelector('[data-password-slash]');
+
+        if (!(input instanceof HTMLInputElement) || !slash) {
+            button.disabled = true;
+            return;
+        }
+
         button.addEventListener('click', () => {
-            const input = document.getElementById(button.dataset.passwordToggle);
-            if (input) input.type = input.type === 'password' ? 'text' : 'password';
+            const isVisible = input.type === 'password';
+            input.type = isVisible ? 'text' : 'password';
+            slash.hidden = isVisible;
+            button.setAttribute('aria-pressed', String(isVisible));
+            button.setAttribute(
+                'aria-label',
+                isVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+            );
         });
     });
     </script>
