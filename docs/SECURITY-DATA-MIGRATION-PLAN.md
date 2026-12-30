@@ -1,3 +1,31 @@
+# Plan — sécurité, identité et consolidation des données PostgreSQL
+
+> **État courant — 30 décembre 2026 :** les décisions et résultats de cette section prévalent sur les descriptions historiques plus bas dans ce document. Les anciennes mentions de SQLite sont conservées uniquement comme historique documentaire et ne décrivent plus l'architecture cible ni l'environnement de test.
+
+## Référence actuelle
+
+- Base transactionnelle applicative : PostgreSQL 19, base `ezstudio`.
+- Base de test automatisée : PostgreSQL, base isolée `ezstudio_test`.
+- Aucun test, fixture ou migration de test ne doit se connecter à `ezstudio`.
+- Accès PHP : Doctrine ORM/DBAL ; accès Python : Psycopg 3.
+- Les contrats SQL et sérialisés partagés entre PHP et les moteurs Python doivent rester explicites, documentés et compatibles.
+- Identité : entités Doctrine `User`, `Role`, `UserRole`, `UserSourceIdentity`, provider Doctrine et migrations versionnées.
+- Rôles globaux : `ROLE_USER`, `ROLE_READER`, `ROLE_EDITOR`, `ROLE_ADMIN`.
+- L'authentification locale est en cours de validation HTTP ; SSO/OAuth reste hors de l'incrément.
+- La création du premier administrateur est autorisée uniquement lorsqu'aucun administrateur n'existe et doit être désactivée ensuite.
+
+## État de validation confirmé
+
+Les migrations `Version20261229190000` et `Version20261230100000` ont été exécutées sur `ezstudio_test`. Le statut Doctrine rapporté indique 2 migrations exécutées et aucune migration nouvelle. Les tables Identity et les quatre rôles initiaux ont été vérifiés.
+
+La première exécution de `vendor\bin\phpunit tests\Controller tests\Unit\Security --display-all-issues` a donné 13 tests, 33 assertions, 11 réussites et 2 échecs dans `PagesTest`. Les échecs sont dus aux attentes HTTP 200 anonymes pour des routes protégées qui redirigent désormais vers `/login`. Ils restent ouverts jusqu'à réécriture des tests en scénarios anonymes et authentifiés.
+
+## Gouvernance du changement
+
+Chaque incrément doit être traçable vers une issue et un pull request ciblé. Le PR doit présenter les exigences couvertes, fichiers concernés, preuves de test, limites et risques. Les changements ne sont pas fusionnés dans `main` sans autorisation explicite. Les résultats locaux communiqués ne doivent pas être présentés comme des résultats CI.
+
+---
+
 # Plan — sécurité, ACL et consolidation SQLite
 
 **Statut :** analyse et planification. Aucune base source n'a été modifiée et aucune migration de données n'a été exécutée.
@@ -208,3 +236,24 @@ Aucune ligne, aucun fichier, aucun compte, aucun hash, aucun résultat scientifi
 - Les associations détaillées des événements, collaborateurs, évaluations, notifications et agrégats Profile/Preset/Scientific restent à confirmer dans les services et repositories.
 - Aucune entité cible n'a encore été implémentée ; aucune migration de données n'a été exécutée.
 - La prochaine étape est de terminer la revue des usages, puis de réaliser le socle Doctrine + authentification locale dans EZStudio avec tests et migrations versionnées.
+
+
+
+## 10. Synchronisation Doctrine — règle opérationnelle confirmée le 30 décembre 2026
+
+Pour éviter toute dérive entre le code Symfony et PostgreSQL, le mapping Doctrine constitue la référence du schéma applicatif et les migrations versionnées constituent l'historique exécutable de son évolution.
+
+- Générer les migrations avec `php bin/console make:migration` lorsque MakerBundle est disponible ; sinon utiliser le mécanisme de génération Doctrine déjà installé, sans écrire manuellement du SQL si le diff Doctrine suffit.
+- Examiner le diff et la migration générée avant application.
+- Appliquer avec `php bin/console doctrine:migrations:migrate --no-interaction` après vérification explicite de la base effective.
+- Contrôler avec `doctrine:migrations:status` et `doctrine:schema:validate`. Zéro migration en attente ne suffit pas à démontrer l'absence de divergence de mapping.
+- Employer DoctrineFixturesBundle pour les données répétables de référence si le bundle est installé. Ne jamais utiliser une fixture pour créer le premier administrateur réel.
+- Réserver DBAL/SQL aux opérations spécialisées justifiées ; ne pas remplacer le cycle de migration par des requêtes ad hoc.
+- Ne pas utiliser `doctrine:schema:update --force` comme procédure de synchronisation ou de déploiement.
+- Toute opération de test, migration de test ou fixture de test doit cibler `ezstudio_test`. La base `ezstudio` ne doit jamais être touchée par la suite de tests.
+
+### État observé le 30 décembre 2026
+
+Le diagnostic en lecture seule de la base de développement `ezstudio` a confirmé les deux migrations enregistrées (`Version20261229190000` et `Version20261230100000`), les tables `roles`, `users`, `user_roles`, `user_source_identities`, et les quatre rôles initiaux. La table `users` est vide. Le preflight de test a confirmé que la connexion `--env=test` pointe sur `ezstudio_test`, avec deux migrations exécutées et aucune nouvelle.
+
+Ces résultats confirment l'historique de migrations, mais pas encore l'égalité complète mapping/schéma physique : le contrôle `doctrine:schema:validate` reste à exécuter et documenter. Aucun changement de schéma n'est autorisé sur la seule base de ce diagnostic.
