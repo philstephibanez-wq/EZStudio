@@ -179,3 +179,17 @@ Les utilisateurs techniques de test doivent être créés exclusivement dans `ez
 ### Limites de preuve
 
 Les résultats ci-dessus sont ceux communiqués par l'environnement local. Ils ne constituent pas une preuve d'exécution dans une CI distante. Aucun résultat de test HTTP complet, de Remember Me, de logout POST ou de concurrence du premier administrateur n'est déclaré tant que les tests correspondants n'ont pas été ajoutés et exécutés.
+
+
+## 8. Extension du contrat — récupération et second facteur
+
+Le contrat détaillé est publié dans [AUTHENTICATION-HTTP-SECURITY-CONTRACT.md](AUTHENTICATION-HTTP-SECURITY-CONTRACT.md).
+
+Il ajoute au périmètre de validation :
+- récupération du mot de passe par e-mail avec jeton à usage unique, haché, expirant et réponse publique uniforme ;
+- double authentification par e-mail, challenge intermédiaire, code protégé, expiration, limite d'essais, renvoi temporisé et protection contre le rejeu ;
+- interdiction de créer la session authentifiée ou d'émettre Remember Me avant validation du second facteur ;
+- transport Symfony Mailer configurable, factice en test/CI ;
+- tests HTTP sur le vrai firewall Symfony et PostgreSQL `ezstudio_test` exclusivement.
+
+**État : spécification publiée ; implémentation et tests correspondants non réalisés à ce stade.** Aucun résultat de validation ne doit être inféré de la publication du contrat.
