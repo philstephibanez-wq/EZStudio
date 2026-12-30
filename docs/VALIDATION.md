@@ -106,24 +106,25 @@ vendor\bin\phpunit tests\Unit --display-all-issues
 
 | Indicateur | Résultat |
 |---|---:|
-| Tests | 26 réussis / 26 |
-| Assertions | 49 |
+| Tests | 34 réussis / 34 |
+| Assertions | 96 |
 | Erreurs | 0 |
+| Échecs | 0 |
 | Notices PHPUnit | 0 |
+| Dépréciations PHPUnit | 0 |
 
-Le correctif remplace les doubles `TokenInterface` créés avec `createMock()` sans attentes par un stub, conformément à l'usage attendu sous PHPUnit 13. Les scénarios de `LoginSuccessHandler` sont conservés.
+La suite a été exécutée avec succès après renforcement des tests de `ActiveUserChecker` et du contrat comportemental de `UserRepository`. Les tests du repository instancient la classe réelle, qui est `final`, et utilisent des doubles Doctrine adaptés : stubs pour les dépendances sans interaction à vérifier et mocks avec attentes bornées pour les interactions effectivement testées.
 
 ### Portée et limites
 
-Cette exécution valide la suite `tests/Unit` présente dans le dépôt au commit indiqué. Elle ne démontre pas le comportement des requêtes Doctrine/DQL/SQL, l'intégration PostgreSQL, les échanges HTTP de connexion, les cookies Remember Me, ni le parcours de création du premier administrateur.
+Cette exécution valide les tests unitaires présents dans `tests/Unit` à la date du résultat communiqué. Pour `UserRepository`, elle couvre le contrat `UserProviderInterface`, la prise en charge des classes, la normalisation des identifiants, les recherches, le rafraîchissement et les exceptions associées.
 
-Le test de contrat de `UserRepository` actuellement présent vérifie principalement la présence des méthodes et la compatibilité déclarative ; il ne remplace pas des tests comportementaux du provider. Les tests de `ActiveUserChecker` couvrent les cas unitaires présents, sans constituer une recette du firewall.
+Elle ne démontre pas le comportement des requêtes DQL/SQL contre une base réelle, l'intégration Doctrine/PostgreSQL, les échanges HTTP de connexion, les cookies Remember Me, ni le parcours de création du premier administrateur. Les tests de `hasAnyAdministrator()` contre la base et les requêtes réelles restent notamment hors de ce périmètre.
 
 ### Suite prévue — non réalisée dans cette validation
 
-1. Renforcer les tests comportementaux de `ActiveUserChecker`.
-2. Tester le contrat `UserProviderInterface` de `UserRepository` avec des doubles adaptés, sans base réelle.
-3. Ajouter ensuite des tests d'intégration Doctrine/PostgreSQL avec un environnement isolé.
-4. Tester les parcours HTTP réels de connexion seulement après stabilisation de ces couches.
+1. Ajouter des tests d'intégration Doctrine/PostgreSQL dans un environnement isolé.
+2. Tester les parcours HTTP réels de connexion après stabilisation des couches unitaires et d'intégration.
+3. Couvrir séparément le parcours d'initialisation du premier administrateur et les contrôles d'accès associés.
 
-Aucun résultat n'est déclaré pour les étapes 1 à 4 tant que les tests correspondants n'ont pas été ajoutés et exécutés.
+Aucun résultat n'est déclaré pour ces étapes tant que les tests correspondants n'ont pas été ajoutés et exécutés.
