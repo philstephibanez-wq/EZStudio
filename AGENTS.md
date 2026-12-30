@@ -30,6 +30,17 @@ The public site, catalogue, orchestrator and laboratory remain parts of one Symf
 - Keep dependencies minimal and avoid adding infrastructure unrelated to the approved scope.
 - Do not modify the read-only `EZStudio_plateforme_DEV` reference repository.
 
+
+## Doctrine schema and data lifecycle
+
+- Treat Doctrine ORM mappings as the canonical application schema model and versioned Doctrine Migrations as the only supported schema-change history.
+- Prefer the standard Symfony/Doctrine commands exposed by the installed project dependencies: `make:migration` (when MakerBundle is installed) to generate a migration from mapping changes, `doctrine:migrations:migrate` to apply it, `doctrine:migrations:status` to inspect applied/pending versions, and `doctrine:schema:validate` to validate mapping/schema consistency.
+- Use DoctrineFixturesBundle and `doctrine:fixtures:load` for repeatable development/test reference data when the bundle is installed and the fixture is appropriate. Do not put environment-specific users, passwords, secrets or production test accounts in schema migrations. The first administrator remains a one-time application setup flow, not a fixture.
+- Do not use ad hoc SQL or direct schema mutation when Doctrine migrations, ORM repositories or fixtures provide the required mechanism. DBAL SQL is acceptable only for a documented specialized operation that is not reasonably expressed through Doctrine ORM/schema tooling.
+- Never use `doctrine:schema:update --force` as a deployment or shared-environment synchronization mechanism. Generate, review, test and apply an explicit migration instead.
+- Run schema-changing commands only after confirming the effective database and environment. Tests and fixtures must target `ezstudio_test`; never point test tooling at `ezstudio`. Do not infer the effective target solely from an environment variable or filename: verify it through Doctrine/DBAL before any write.
+- A migration status showing no pending migrations is necessary but not sufficient evidence of schema synchronization. Also run `doctrine:schema:validate` and record its actual result. Never claim the database is synchronized until both checks pass.
+
 ## Quality, security and ISO integrated framework
 
 Apply the repository's `docs/governance/ISO-INTEGRATED-FRAMEWORK.md` proportionately. For each increment:
