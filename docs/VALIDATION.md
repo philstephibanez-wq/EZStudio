@@ -193,3 +193,35 @@ Il ajoute au périmètre de validation :
 - tests HTTP sur le vrai firewall Symfony et PostgreSQL `ezstudio_test` exclusivement.
 
 **État : spécification publiée ; implémentation et tests correspondants non réalisés à ce stade.** Aucun résultat de validation ne doit être inféré de la publication du contrat.
+
+
+## 9. Doctrine : synchronisation du modèle et des bases — 30 décembre 2026
+
+### Règle de gestion
+
+Le mapping Doctrine est le modèle de référence du schéma applicatif. Les changements de structure doivent être matérialisés par des migrations Doctrine versionnées, relues et exécutées avec les commandes Symfony/Doctrine standard. Le peuplement répétable de données de référence relève de DoctrineFixturesBundle lorsque cette dépendance est installée et que le jeu de données est adapté. La création du premier administrateur reste un parcours applicatif one-shot et ne doit pas être transformée en fixture.
+
+Commandes de référence (selon les bundles effectivement installés) :
+
+```powershell
+composer validate --no-check-publish
+php bin/console doctrine:schema:validate --env=test
+php bin/console doctrine:migrations:status --env=test
+php bin/console make:migration --env=test
+php bin/console doctrine:migrations:migrate --no-interaction --env=test
+```
+
+`make:migration` dépend de MakerBundle ; les commandes de fixtures dépendent de DoctrineFixturesBundle. Vérifier leur disponibilité dans le projet avant utilisation. Ne pas ajouter de dépendance uniquement pour contourner une commande absente sans justifier le besoin.
+
+Interdiction d'utiliser `doctrine:schema:update --force` comme mécanisme de synchronisation durable. La génération puis l'exécution d'une migration versionnée garantissent la traçabilité, la reproductibilité et la revue des changements. Les commandes de migration/fixtures doivent toujours être précédées d'une vérification de la base effective. Les tests et fixtures de test ciblent exclusivement `ezstudio_test`, jamais `ezstudio`.
+
+### Éléments vérifiés localement et communiqués
+
+- Le preflight a confirmé PHP 8.5.12, Composer valide, conteneur Symfony valide et 19 fichiers YAML valides.
+- La connexion `--env=test` a retourné `ezstudio_test` avec l'utilisateur `ezstudio_app`.
+- Sur `ezstudio_test`, Doctrine indique 2 migrations exécutées et 0 nouvelle ; les deux versions Identity/username sont présentes et les quatre rôles sont chargés.
+- Un diagnostic strictement en lecture seule sur `ezstudio` a confirmé 2 versions enregistrées, les cinq tables Identity, les quatre rôles et 0 utilisateur. Aucune migration ni écriture n'a été exécutée sur cette base pendant le diagnostic.
+
+### Contrôle encore requis
+
+Le statut de migrations ne prouve pas à lui seul que le schéma physique correspond exactement au mapping ORM. L'exécution et le résultat de `doctrine:schema:validate` doivent être consignés séparément pour `ezstudio_test` et, dans un contrôle de développement explicitement autorisé, pour `ezstudio`. À ce stade, aucune réussite de ce contrôle n'est revendiquée.
