@@ -128,3 +128,54 @@ Elle ne démontre pas le comportement des requêtes DQL/SQL contre une base rée
 3. Couvrir séparément le parcours d'initialisation du premier administrateur et les contrôles d'accès associés.
 
 Aucun résultat n'est déclaré pour ces étapes tant que les tests correspondants n'ont pas été ajoutés et exécutés.
+
+
+## 7. Authentification HTTP et PostgreSQL — état au 30 décembre 2026
+
+### Environnement de test
+
+La suite d'intégration utilise PostgreSQL et la base dédiée `ezstudio_test`. La base applicative `ezstudio` est exclue des opérations de test, des migrations de test et des fixtures.
+
+Les deux migrations Identity disponibles ont été exécutées sur `ezstudio_test` :
+- `Version20261229190000` — tables Identity et rôles globaux ;
+- `Version20261230100000` — identifiant canonique `username`.
+
+Résultat communiqué après exécution locale :
+- 2 migrations exécutées, 0 nouvelle ;
+- tables `roles`, `users`, `user_roles`, `user_source_identities` présentes ;
+- rôles `ROLE_USER`, `ROLE_READER`, `ROLE_EDITOR`, `ROLE_ADMIN` présents.
+
+### Première exécution HTTP
+
+Commande :
+
+```powershell
+vendor\bin\phpunit tests\Controller tests\Unit\Security --display-all-issues
+```
+
+Résultat communiqué :
+- 13 tests ;
+- 33 assertions ;
+- 11 réussis ;
+- 2 échecs dans `PagesTest`.
+
+Les deux échecs concernent des requêtes anonymes vers `/catalogue` et les API protégées, qui reçoivent une redirection HTTP 302 vers `/login`. Ce résultat est cohérent avec les règles `access_control` actuelles ; les assertions historiques qui attendaient HTTP 200 sans authentification sont obsolètes.
+
+**Ces deux échecs ne sont pas déclarés corrigés.** La suite doit être réécrite pour vérifier les accès anonymes, les refus d'un utilisateur authentifié sans le rôle requis et les accès positifs avec les rôles adéquats, au travers du firewall réel. Il est interdit de rendre les routes publiques pour faire passer les tests.
+
+### Contrat de validation restant
+
+La couverture HTTP à réaliser comprend :
+- login valide/invalide et protection CSRF ;
+- redirections après authentification et rejet des destinations externes ;
+- session, logout avec méthode POST et protection CSRF ;
+- Remember Me et cookie ;
+- compte désactivé ;
+- matrice des accès catalogue / orchestrator / laboratory et API ;
+- initialisation du premier administrateur, verrouillage concurrent et désactivation du parcours après création.
+
+Les utilisateurs techniques de test doivent être créés exclusivement dans `ezstudio_test`, avec des mots de passe hachés via le service Symfony et des rôles chargés depuis la base. Ils ne doivent jamais être ajoutés aux migrations de production.
+
+### Limites de preuve
+
+Les résultats ci-dessus sont ceux communiqués par l'environnement local. Ils ne constituent pas une preuve d'exécution dans une CI distante. Aucun résultat de test HTTP complet, de Remember Me, de logout POST ou de concurrence du premier administrateur n'est déclaré tant que les tests correspondants n'ont pas été ajoutés et exécutés.
