@@ -84,3 +84,46 @@ Aucun viewport ne doit être déclaré validé par simple inspection du CSS ou s
 Les tests portent sur les routes, les variantes de langue, la navigation, le rendu des mocks, l'accessibilité de présentation et la mise en page.
 
 Ils ne doivent pas introduire de validation de traitements métier qui sont explicitement hors périmètre : authentification/ACL réelle, persistance, ordonnanceur, FIFO, Messenger, IPC, workers Python/GPU ou analyse audio.
+
+
+## 6. Socle unitaire Identity / Security — 30 décembre 2026
+
+**Commit de référence :** `d267032c590e8a8b200e55642ddcd7f19e25e14d` — `[v0.3.0] test(security)`.
+
+### Environnement rapporté
+
+- Windows / PowerShell
+- PHP 8.5.12
+- PHPUnit 13.5.7
+
+### Résultat exécuté localement
+
+Commande :
+
+```powershell
+vendor\bin\phpunit tests\Unit --display-all-issues
+```
+
+| Indicateur | Résultat |
+|---|---:|
+| Tests | 26 réussis / 26 |
+| Assertions | 49 |
+| Erreurs | 0 |
+| Notices PHPUnit | 0 |
+
+Le correctif remplace les doubles `TokenInterface` créés avec `createMock()` sans attentes par un stub, conformément à l'usage attendu sous PHPUnit 13. Les scénarios de `LoginSuccessHandler` sont conservés.
+
+### Portée et limites
+
+Cette exécution valide la suite `tests/Unit` présente dans le dépôt au commit indiqué. Elle ne démontre pas le comportement des requêtes Doctrine/DQL/SQL, l'intégration PostgreSQL, les échanges HTTP de connexion, les cookies Remember Me, ni le parcours de création du premier administrateur.
+
+Le test de contrat de `UserRepository` actuellement présent vérifie principalement la présence des méthodes et la compatibilité déclarative ; il ne remplace pas des tests comportementaux du provider. Les tests de `ActiveUserChecker` couvrent les cas unitaires présents, sans constituer une recette du firewall.
+
+### Suite prévue — non réalisée dans cette validation
+
+1. Renforcer les tests comportementaux de `ActiveUserChecker`.
+2. Tester le contrat `UserProviderInterface` de `UserRepository` avec des doubles adaptés, sans base réelle.
+3. Ajouter ensuite des tests d'intégration Doctrine/PostgreSQL avec un environnement isolé.
+4. Tester les parcours HTTP réels de connexion seulement après stabilisation de ces couches.
+
+Aucun résultat n'est déclaré pour les étapes 1 à 4 tant que les tests correspondants n'ont pas été ajoutés et exécutés.
