@@ -1,16 +1,80 @@
 {% extends 'base.html.twig' %}
-{% block title %}{{ t('catalogue.title') }} — EZStudio{% endblock %}
+
+{% block title %}Catalogue | EZScore{% endblock %}
+
 {% block body %}
-{% include 'shared/_app_nav.html.twig' %}
-<main class="app-shell">
-    <div class="page-heading"><div><p class="eyebrow">{{ t('nav.catalogue') }}</p><h1>{{ t('catalogue.title') }}</h1><p>{{ t('catalogue.subtitle') }}</p></div><span class="status-chip">{{ t('common.demo') }}</span></div>
-    <section class="panel">
-        <div class="section-heading"><h2>{{ t('catalogue.mine') }}</h2><p>{{ t('catalogue.note') }}</p></div>
-        <div class="table-scroll"><table><thead><tr><th>{{ t('common.song') }}</th><th>PROFILE</th><th>STEMS</th><th>CHORDS</th><th>LYRICS</th></tr></thead>
-        <tbody>{% for song in songs %}<tr><td><strong>{{ song.title }}</strong><small>{{ song.artist }}</small></td>
-        {% for phase in ['profile','stems','chords','lyrics'] %}<td><span class="state state-{{ song[phase] }}">{{ t('common.' ~ (song[phase] == 'progressing' ? 'progress' : song[phase])) }}</span></td>{% endfor %}
-        </tr>{% endfor %}</tbody></table></div>
-        <p class="mock-note">{{ t('common.mock') }}</p>
+<link rel="stylesheet" href="{{ asset('css/ezstudio-mocks.css') }}">
+<div class="ezs-page ezs-catalogue">
+    <header class="ezs-page-header">
+        <div>
+            <div class="ezs-eyebrow">EZSTUDIO / EZSCORE</div>
+            <h1>Catalogue musical</h1>
+            <p>Bibliothèque des morceaux et de leurs informations éditoriales.</p>
+        </div>
+        <span class="ezs-state ezs-state-demo">MODE DÉMONSTRATION</span>
+    </header>
+
+    <section class="ezs-section">
+        <div class="ezs-catalogue-toolbar">
+            <label class="ezs-search">Rechercher
+                <input id="ezs-song-search" type="search" placeholder="Titre ou interprète…" autocomplete="off">
+            </label>
+            <label class="ezs-filter">Trier par
+                <select id="ezs-song-sort">
+                    <option value="title">Titre</option>
+                    <option value="artist">Interprète</option>
+                </select>
+            </label>
+        </div>
+        <div class="ezs-song-list" id="ezs-song-list">
+            {% for song in songs|default([]) %}
+                {% set title = song.title|default('Titre non renseigné') %}
+                {% set artist = song.artist|default('Interprète non renseigné') %}
+                <article class="ezs-song" data-title="{{ title|lower|e('html_attr') }}" data-artist="{{ artist|lower|e('html_attr') }}">
+                    <div class="ezs-song-cover" aria-hidden="true">{{ title|slice(0, 1)|upper }}</div>
+                    <div class="ezs-song-meta">
+                        <h2>{{ title }}</h2>
+                        <p>{{ artist }}</p>
+                        <div class="ezs-song-sub">
+                            {% if song.author|default('') %}Auteur : {{ song.author }}{% endif %}
+                            {% if song.status|default('') %}<span class="ezs-song-status">{{ song.status }}</span>{% endif %}
+                        </div>
+                    </div>
+                    <span class="ezs-song-chevron" aria-hidden="true">›</span>
+                </article>
+            {% else %}
+                <div class="ezs-empty">
+                    <h2>Votre catalogue est prêt</h2>
+                    <p>Aucun morceau n’est encore présent dans cette démonstration.</p>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="ezs-note">Catalogue de consultation. Les commandes de modification, de traitement audio et d’analyse ne sont pas incluses dans ce mock.</p>
     </section>
-</main>
+</div>
+<script>
+(function () {
+    'use strict';
+    var list = document.getElementById('ezs-song-list');
+    var search = document.getElementById('ezs-song-search');
+    var sort = document.getElementById('ezs-song-sort');
+    if (!list || !search || !sort) return;
+    function refresh() {
+        var query = search.value.trim().toLocaleLowerCase();
+        var key = sort.value;
+        var items = Array.prototype.slice.call(list.querySelectorAll('.ezs-song'));
+        items.sort(function (a, b) {
+            return (a.dataset[key] || '').localeCompare(b.dataset[key] || '', 'fr', { sensitivity: 'base' });
+        });
+        items.forEach(function (item) {
+            var match = (item.dataset.title + ' ' + item.dataset.artist).indexOf(query) !== -1;
+            item.hidden = !match;
+            list.appendChild(item);
+        });
+    }
+    search.addEventListener('input', refresh);
+    sort.addEventListener('change', refresh);
+    refresh();
+}());
+</script>
 {% endblock %}

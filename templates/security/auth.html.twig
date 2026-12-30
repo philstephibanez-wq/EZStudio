@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ is_first_admin ? 'Premier démarrage' : 'Connexion' }} — EZStudio{% endblock %}
+{% block body_class %}ezs-auth-page{% endblock %}
+{% block stylesheets %}<link rel="stylesheet" href="{{ asset('css/ezs-auth-onboarding.css') }}">{% endblock %}
+{% block body %}
+<header class="ezs-auth-header">
+  <a class="ezs-auth-brand" href="{{ path('app_home') }}"><span class="ezs-auth-mark">▮▮▮</span><strong><span>EZ</span>Studio</strong></a>
+  <span class="ezs-auth-tagline">Plateforme d’analyse et de production musicale</span>
+  <span class="ezs-auth-mode">{{ is_first_admin ? 'Installation initiale' : 'Espace sécurisé' }}</span>
+</header>
+<main class="ezs-auth-main">
+<section class="ezs-auth-panel">
+  <div class="ezs-auth-intro"><div class="ezs-auth-symbol" aria-hidden="true">♙</div><div class="ezs-auth-heading">
+    <p class="ezs-auth-eyebrow">{{ is_first_admin ? 'Premier démarrage' : 'Authentification' }}</p>
+    <h1>{{ is_first_admin ? 'Créer le compte administrateur' : 'Connexion à EZStudio' }}</h1>
+    <p>{{ is_first_admin ? 'Initialisez EZStudio en créant le premier compte administrateur. Il disposera des droits complets sur la plateforme.' : 'Connectez-vous avec votre compte EZStudio pour accéder à vos espaces de travail.' }}</p>
+  </div></div>
+  {% if error|default(null) %}<div class="ezs-auth-alert" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>{% endif %}
+  <form class="ezs-auth-form" method="post" action="{{ path(is_first_admin ? 'app_first_admin_setup' : 'app_login') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token(is_first_admin ? 'first_admin_setup' : 'authenticate') }}">
+    <label for="auth-email">Adresse e-mail</label>
+    <input id="auth-email" class="ezs-auth-input" name="_username" type="email" autocomplete="email" required value="{{ last_username|default('') }}" placeholder="admin@exemple.fr">
+    <label for="auth-password">Mot de passe{% if is_first_admin %} (8 caractères minimum){% endif %}</label>
+    <div class="ezs-auth-password"><input id="auth-password" class="ezs-auth-input" name="{{ is_first_admin ? 'plainPassword' : '_password' }}" type="password" autocomplete="{{ is_first_admin ? 'new-password' : 'current-password' }}" minlength="{{ is_first_admin ? 8 : 1 }}" required><button type="button" data-toggle-password="auth-password" aria-label="Afficher le mot de passe">◉</button></div>
+    {% if is_first_admin %}
+      <p class="ezs-auth-hint">8 caractères minimum. Le mot de passe sera stocké sous forme hachée.</p>
+      <label for="auth-password-confirm">Confirmer le mot de passe</label>
+      <div class="ezs-auth-password"><input id="auth-password-confirm" class="ezs-auth-input" name="plainPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-toggle-password="auth-password-confirm" aria-label="Afficher la confirmation">◉</button></div>
+    {% else %}
+      <label class="ezs-auth-remember"><input type="checkbox" name="_remember_me" value="1"> Rester connecté</label>
+    {% endif %}
+    <button class="ezs-auth-submit" type="submit">{{ is_first_admin ? 'Créer le compte administrateur' : 'Se connecter' }}</button>
+  </form>
+</section>
+<section class="ezs-auth-options">
+  <h2>Fournisseurs d’identité</h2>
+  <div class="ezs-auth-grid">
+  {% for p in [{'n':'Google','d':'Compte Google autorisé'},{'n':'Microsoft','d':'Microsoft Entra ID / compte Microsoft'},{'n':'GitHub','d':'Compte GitHub autorisé'},{'n':'OpenID','d':'IdP auto-hébergé (Keycloak, Authentik…)'}] %}
+    <div class="ezs-auth-provider" aria-disabled="true"><span class="ezs-auth-provider-icon">{{ p.n|slice(0,1) }}</span><span><strong>{{ p.n }}</strong><small>{{ p.d }}</small></span><b>À venir</b></div>
+  {% endfor %}
+  </div>
+  <h2 class="ezs-auth-native-title">Authentification native</h2>
+  <div class="ezs-auth-grid">
+    <div class="ezs-auth-provider" aria-disabled="true"><span class="ezs-auth-provider-icon">✉</span><span><strong>Adresse e-mail</strong><small>Lien de connexion sécurisé</small></span><b>À venir</b></div>
+    <div class="ezs-auth-provider" aria-disabled="true"><span class="ezs-auth-provider-icon">⌑</span><span><strong>Identifiant et mot de passe</strong><small>Compte local administrateur</small></span><b>À venir</b></div>
+  </div>
+</section>
+</main>
+{% endblock %}
+{% block javascripts %}
+<script>
+document.querySelectorAll('[data-toggle-password]').forEach((button) => button.addEventListener('click', () => {
+ const input = document.getElementById(button.dataset.togglePassword);
+ if (input) input.type = input.type === 'password' ? 'text' : 'password';
+}));
+</script>
+{% endblock %}

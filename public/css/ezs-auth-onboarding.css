@@ -1,0 +1,30 @@
+/* EZStudio authentication — charte sombre et accent cyan */
+.ezs-auth-page{background:#0b1118;color:#e8eef5;min-height:100vh}
+.ezs-auth-header{min-height:62px;display:flex;align-items:center;gap:28px;padding:0 clamp(18px,3vw,48px);border-bottom:1px solid #263441;background:#0d141c}
+.ezs-auth-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f4f8fc}
+.ezs-auth-brand strong{font-size:25px;letter-spacing:-.7px;font-weight:800}.ezs-auth-brand strong span{color:#08b9e8}
+.ezs-auth-mark{color:#08b9e8;font-size:23px;letter-spacing:-5px;margin-right:5px}
+.ezs-auth-tagline{color:#b6c3d0;font-size:14px}.ezs-auth-mode{margin-left:auto;color:#b9c8d6;font-size:13px}
+.ezs-auth-main{width:min(1500px,100%);margin:auto;padding:20px clamp(14px,3vw,48px) 42px}
+.ezs-auth-panel{border:1px solid #2c3b49;border-radius:13px;background:linear-gradient(125deg,#111c27,#101821 70%,#0f1821);padding:24px clamp(18px,3.5vw,52px);box-shadow:0 18px 48px #0002}
+.ezs-auth-intro{display:flex;align-items:center;gap:26px;margin-bottom:22px}
+.ezs-auth-symbol{width:80px;height:80px;flex:0 0 80px;display:grid;place-items:center;color:#e5f7ff;border:1px solid #079fd0;border-radius:15px;background:#12344a;font-size:42px}
+.ezs-auth-heading{border-left:2px solid #08b9e8;padding-left:25px}.ezs-auth-eyebrow{margin:0 0 4px;color:#08b9e8;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.ezs-auth-heading h1{margin:0 0 5px;color:#f4f8fc;font-size:clamp(23px,2.1vw,32px);line-height:1.2;font-weight:800}
+.ezs-auth-heading p:last-child{margin:0;color:#b9c7d4;font-size:14px;line-height:1.5}
+.ezs-auth-form{width:min(580px,100%);margin-left:31px}.ezs-auth-form>label{display:block;margin:13px 0 7px;color:#e5edf5;font-size:13px;font-weight:700}
+.ezs-auth-input{width:100%;height:45px;padding:0 13px;border:1px solid #40505e;border-radius:8px;background:#1b2733;color:#f2f7fb;font:inherit;font-size:14px;outline:0}
+.ezs-auth-input:focus{border-color:#08b9e8;box-shadow:0 0 0 3px #08b9e81c}.ezs-auth-input::placeholder{color:#8494a3}
+.ezs-auth-password{display:flex;align-items:center;gap:8px}.ezs-auth-password .ezs-auth-input{flex:1;min-width:0}.ezs-auth-password button{height:40px;margin-left:-46px;width:40px;border:0;background:transparent;color:#b8c8d6;cursor:pointer}
+.ezs-auth-hint{margin:6px 0 8px;color:#9eafbd;font-size:12px}.ezs-auth-remember{display:flex!important;align-items:center;gap:8px;color:#aebdca!important}
+.ezs-auth-submit{width:100%;min-height:51px;margin-top:17px;border:1px solid #079fd0;border-radius:9px;background:linear-gradient(100deg,#0877e8,#08b9e8);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.ezs-auth-submit:hover{filter:brightness(1.08)}.ezs-auth-alert{margin:0 0 12px 31px;padding:10px 13px;border:1px solid #a8424a;border-radius:7px;background:#421f2a;color:#ffd7db;font-size:13px}
+.ezs-auth-options{margin-top:21px}.ezs-auth-options h2{margin:0 0 11px;padding-left:13px;border-left:4px solid #08b9e8;color:#e4edf5;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ezs-auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+.ezs-auth-provider{min-height:65px;display:flex;align-items:center;gap:15px;padding:10px 14px;border:1px solid #2c3b49;border-radius:9px;background:linear-gradient(110deg,#111a23,#101820);color:#8796a4}
+.ezs-auth-provider-icon{width:34px;flex:0 0 34px;text-align:center;color:#a8c0d0;font-size:25px;font-weight:800}
+.ezs-auth-provider>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.ezs-auth-provider strong{color:#d5e0e9;font-size:13px}.ezs-auth-provider small{color:#8393a1;font-size:12px}
+.ezs-auth-provider b{padding:5px 10px;border-radius:20px;background:#263542;color:#a8bac8;font-size:11px;white-space:nowrap}
+.ezs-auth-options .ezs-auth-native-title{margin-top:24px}
+@media(max-width:700px){.ezs-auth-header{gap:12px;padding:10px 15px;flex-wrap:wrap}.ezs-auth-tagline{display:none}.ezs-auth-main{padding:14px 10px 28px}.ezs-auth-panel{padding:19px 15px}.ezs-auth-intro{align-items:flex-start;gap:14px}.ezs-auth-symbol{width:54px;height:54px;flex-basis:54px;font-size:30px}.ezs-auth-heading{padding-left:14px}.ezs-auth-heading h1{font-size:22px}.ezs-auth-form,.ezs-auth-alert{margin-left:0}.ezs-auth-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

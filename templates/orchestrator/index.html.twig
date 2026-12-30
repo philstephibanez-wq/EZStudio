@@ -1,21 +1,67 @@
 {% extends 'base.html.twig' %}
-{% block title %}Orchestrator — EZStudio{% endblock %}
+
+{% block title %}Orchestrator — Infrastructure | EZStudio{% endblock %}
+
 {% block body %}
-{% include 'shared/_app_nav.html.twig' %}
-<main class="app-shell">
-    <div class="page-heading"><div><p class="eyebrow">{{ t('common.admin') }}</p><h1>Orchestrator</h1><p>{{ t('orchestrator.subtitle') }}</p></div><span class="status-chip">{{ t('common.demo') }}</span></div>
-    <section class="metrics-grid">
-        <article class="metric"><span>{{ t('orchestrator.waiting') }}</span><strong>{{ metrics.waiting }}</strong></article>
-        <article class="metric"><span>{{ t('orchestrator.progressing') }}</span><strong>{{ metrics.progressing }}</strong></article>
-        <article class="metric"><span>{{ t('orchestrator.ended') }}</span><strong>{{ metrics.ended }}</strong></article>
-        <article class="metric"><span>{{ t('orchestrator.active') }}</span><strong>1</strong></article>
+<link rel="stylesheet" href="{{ asset('css/ezstudio-mocks.css') }}">
+<div class="ezs-page">
+    <header class="ezs-page-header">
+        <div>
+            <div class="ezs-eyebrow">EZSTUDIO / ORCHESTRATOR</div>
+            <h1>Infrastructure</h1>
+            <p>Vue d’ensemble des environnements et de leur configuration déclarée.</p>
+        </div>
+        <span class="ezs-state ezs-state-demo">MODE DÉMONSTRATION</span>
+    </header>
+
+    <section class="ezs-section">
+        <div class="ezs-section-heading">
+            <div><h2>Environnements</h2><p>Informations statiques de présentation — aucune sonde ni commande distante.</p></div>
+        </div>
+        <div class="ezs-environment-grid">
+            <article class="ezs-panel">
+                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-dev">DEV</span><h3>EZStudio Development</h3></div><span class="ezs-state ezs-state-info">Déclaré</span></div>
+                <dl class="ezs-details">
+                    <div><dt>Application</dt><dd>EZStudio</dd></div>
+                    <div><dt>Environnement</dt><dd>Développement</dd></div>
+                    <div><dt>Exposition</dt><dd>Locale / privée</dd></div>
+                    <div><dt>Gestion</dt><dd>Configuration manuelle</dd></div>
+                </dl>
+            </article>
+            <article class="ezs-panel">
+                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-prod">PROD</span><h3>EZStudio Production</h3></div><span class="ezs-state ezs-state-info">Déclaré</span></div>
+                <dl class="ezs-details">
+                    <div><dt>Application</dt><dd>EZStudio</dd></div>
+                    <div><dt>Environnement</dt><dd>Production</dd></div>
+                    <div><dt>Exposition</dt><dd>Selon configuration</dd></div>
+                    <div><dt>Gestion</dt><dd>Configuration manuelle</dd></div>
+                </dl>
+            </article>
+            <article class="ezs-panel">
+                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-lab">LAB</span><h3>EZStudio Laboratory</h3></div><span class="ezs-state ezs-state-info">Déclaré</span></div>
+                <dl class="ezs-details">
+                    <div><dt>Application</dt><dd>Laboratory</dd></div>
+                    <div><dt>Environnement</dt><dd>Recherche / analyse</dd></div>
+                    <div><dt>Exposition</dt><dd>Interne</dd></div>
+                    <div><dt>Gestion</dt><dd>Configuration manuelle</dd></div>
+                </dl>
+            </article>
+        </div>
     </section>
-    <section class="panel">
-        <div class="section-heading"><h2>{{ t('orchestrator.queue') }}</h2><p>{{ t('orchestrator.limit') }}</p></div>
-        <div class="table-scroll"><table><thead><tr><th>{{ t('orchestrator.id') }}</th><th>{{ t('orchestrator.producer') }}</th><th>{{ t('orchestrator.type') }}</th><th>{{ t('common.song') }}</th><th>{{ t('common.status') }}</th><th>{{ t('orchestrator.progress') }}</th></tr></thead>
-        <tbody>{% for job in queue %}<tr><td class="mono">{{ job.id }}</td><td>{{ job.producer }}</td><td>{{ job.type }}</td><td><strong>{{ job.song }}</strong><small>{{ job.artist }}</small></td><td><span class="state state-{{ job.status }}">{{ t(job.status == 'ended' ? (job.has_error ? 'common.ended_ko' : 'common.ended_ok') : (job.status == 'progressing' ? 'common.progress' : 'common.waiting')) }}</span></td><td><div class="progress-track"><span style="width: {{ job.progress }}%"></span></div><small>{{ job.progress }}%</small></td></tr>{% endfor %}</tbody></table></div>
-        <p class="mock-note">{{ t('common.mock') }}</p>
+
+    <section class="ezs-section">
+        <div class="ezs-section-heading">
+            <div><h2>Inventaire matériel</h2><p>Exemple de fiche d’inventaire déclaratif. Les valeurs sont à renseigner depuis la configuration de l’installation.</p></div>
+            <span class="ezs-state ezs-state-neutral">Sans télémétrie</span>
+        </div>
+        <div class="ezs-hardware-grid">
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">CPU</span><div><h3>Processeur</h3><p>Modèle et nombre de cœurs à renseigner</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">GPU</span><div><h3>Accélérateur graphique</h3><p>Modèle et mémoire vidéo à renseigner</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">RAM</span><div><h3>Mémoire</h3><p>Capacité installée à renseigner</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">SSD</span><div><h3>Stockage</h3><p>Volumes et capacités à renseigner</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">OS</span><div><h3>Système</h3><p>Distribution et version à renseigner</p></div></article>
+        </div>
+        <p class="ezs-note">Cette page ne collecte aucune mesure. Aucun agent, endpoint de supervision, polling, contrôle de processus ou sonde GPU n’est intégré.</p>
     </section>
-    <p class="api-link"><a href="{{ path('api_orchestrator_queue') }}" target="_blank" rel="noreferrer">{{ t('orchestrator.api') }} ↗</a></p>
-</main>
+</div>
 {% endblock %}

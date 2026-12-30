@@ -1,81 +1,88 @@
 {% extends 'base.html.twig' %}
-{% set en = app.request.locale == 'en' %}
-{% block title %}{{ t('login.title') }}{% endblock %}
-{% block stylesheets %}<link rel="stylesheet" href="{{ asset('css/login.css') }}">{% endblock %}
-{% block body_class %}ezs-login-page{% endblock %}
+
+{% block title %}{{ is_first_admin ? 'Initialisation administrateur' : 'Connexion' }} — EZStudio{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+{% endblock %}
+
 {% block body %}
-<div class="ezs-login">
-    <header class="ezs-login__topbar">
-        <a class="ezs-login__brand" href="{{ path(en ? 'home_en' : 'home') }}" aria-label="EZStudio">
-            <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
-            <strong>EZStudio</strong>
-            <span>v{{ ezstudio_version }}</span>
-        </a>
-        <a class="ezs-login__back" href="{{ path(en ? 'home_en' : 'home') }}">{{ t('login.back') }}</a>
-    </header>
+<main class="ezs-login">
+    <section class="ezs-login__main">
+        <div class="ezs-login__card">
+            <p class="ezs-login__eyebrow">EZStudio</p>
+            <h1>{{ is_first_admin ? 'Créer le compte administrateur' : 'Connexion' }}</h1>
 
-    <main class="ezs-login__main">
-        <section class="ezs-login__card" aria-labelledby="login-title">
-            <p class="ezs-login__eyebrow">{{ t('login.eyebrow') }}</p>
-            <h1 id="login-title">{{ t('login.heading') }}</h1>
+            {% if error %}
+                <p class="ezs-login__feedback" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+            {% elseif error_message is defined %}
+                <p class="ezs-login__feedback" role="alert">{{ error_message }}</p>
+            {% elseif app.request.query.get('setup') == 'complete' %}
+                <p class="ezs-login__feedback" role="status">Compte administrateur créé. Connectez-vous.</p>
+            {% endif %}
 
-            <div class="ezs-login__form" id="ezs-login-form">
-                <label for="login-email">
-                    {{ t('login.email') }}
-                    <input id="login-email" name="email" type="email" autocomplete="username" required autofocus>
+            <form class="ezs-login__form" method="post" action="{{ path(is_first_admin ? 'app_first_admin_setup' : 'app_login') }}">
+                {% if is_first_admin %}
+                    <input type="hidden" name="_token" value="{{ csrf_token('first_admin_setup') }}">
+                {% endif %}
+
+                <label for="login-identifier">
+                    {{ is_first_admin ? 'Adresse e-mail' : 'E-mail ou nom d’utilisateur' }}
+                    <input id="login-identifier" name="_username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required value="{{ last_username|default('') }}">
                 </label>
 
                 <label for="login-password">
-                    {{ t('login.password') }}
+                    {{ is_first_admin ? 'Mot de passe (12 caractères minimum)' : 'Mot de passe' }}
                     <span class="ezs-login__password">
-                        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-                        <button class="ezs-login__password-toggle" id="login-password-toggle" type="button" aria-label="{{ t('login.show_password') }}" aria-pressed="false">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-                        </button>
+                        <input id="login-password" name="{{ is_first_admin ? 'plainPassword' : '_password' }}" type="password" autocomplete="{{ is_first_admin ? 'new-password' : 'current-password' }}" {% if is_first_admin %}minlength="12"{% endif %} required>
+                        <button class="ezs-login__password-toggle" type="button" aria-label="Afficher ou masquer le mot de passe" data-password-toggle="login-password">◉</button>
                     </span>
                 </label>
 
-                <button class="ezs-login__submit" id="login-submit" type="button">{{ t('login.submit') }}</button>
-                <p class="ezs-login__feedback" id="login-feedback" role="status" aria-live="polite" hidden></p>
+                {% if is_first_admin %}
+                    <label for="login-password-confirm">
+                        Confirmer le mot de passe
+                        <input id="login-password-confirm" name="plainPasswordConfirm" type="password" autocomplete="new-password" minlength="12" required>
+                    </label>
+                {% else %}
+                    <label class="ezs-login__remember">
+                        <input type="checkbox" name="_remember_me" value="1">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                {% endif %}
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <button class="ezs-login__submit" type="submit">{{ is_first_admin ? 'Créer le compte administrateur' : 'Se connecter' }}</button>
+            </form>
+
+            <div class="ezs-login__separator"><span>ou</span></div>
+            <div class="ezs-login__sso" aria-label="Fournisseurs SSO à venir">
+                {% for provider in ['Google', 'Microsoft', 'GitHub', 'LogAndPlay'] %}
+                    <button class="ezs-login__sso-button {{ provider == 'LogAndPlay' ? 'ezs-login__sso-button--logandplay' : '' }}" type="button" disabled>
+                        <span class="ezs-login__sso-name">{{ provider }}</span>
+                        <span class="ezs-login__sso-status">À venir</span>
+                    </button>
+                {% endfor %}
             </div>
+            {% if is_first_admin %}
+                <p class="ezs-login__note">Initialisation réservée au premier administrateur.</p>
+            {% else %}
+                <p class="ezs-login__note">Inscriptions désactivées.</p>
+            {% endif %}
+        </div>
+    </section>
+</main>
+{% endblock %}
 
-            <div class="ezs-login__separator"><span>{{ t('login.separator') }}</span></div>
-            <button class="ezs-login__google" id="login-google" type="button">{{ t('login.google') }}</button>
-            <p class="ezs-login__note">{{ t('login.signup') }}</p>
-        </section>
-    </main>
-</div>
-<script>
-(() => {
-    const form = document.getElementById('ezs-login-form');
-    const password = document.getElementById('login-password');
-    const toggle = document.getElementById('login-password-toggle');
-    const feedback = document.getElementById('login-feedback');
-    const google = document.getElementById('login-google');
-    const submit = document.getElementById('login-submit');
-
-    if (!form || !password || !toggle || !feedback || !google || !submit) return;
-
-    toggle.addEventListener('click', () => {
-        const visible = password.type === 'password';
-        password.type = visible ? 'text' : 'password';
-        toggle.setAttribute('aria-pressed', String(visible));
-        toggle.setAttribute('aria-label', visible
-            ? '{{ t('login.hide_password')|e('js') }}'
-            : '{{ t('login.show_password')|e('js') }}');
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const input = document.getElementById(button.dataset.passwordToggle);
+            if (input) input.type = input.type === 'password' ? 'text' : 'password';
+        });
     });
-
-    submit.addEventListener('click', () => {
-        const email = document.getElementById('login-email');
-        if (!email || !email.reportValidity() || !password.reportValidity()) return;
-        feedback.textContent = '{{ t('login.mock')|e('js') }}';
-        feedback.hidden = false;
-    });
-
-    google.addEventListener('click', () => {
-        feedback.textContent = '{{ t('login.google_unavailable')|e('js') }}';
-        feedback.hidden = false;
-    });
-})();
-</script>
+    </script>
 {% endblock %}
