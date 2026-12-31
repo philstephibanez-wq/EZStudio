@@ -1,3 +1,51 @@
-controllers:
-    resource: ../src/
+# Web routes: one controller import, one locale parameter, one route name per feature.
+web_auth:
+    resource: ../src/Controller/AuthController.php
     type: attribute
+    prefix: /{_locale}
+    requirements:
+        _locale: '%app.supported_locales_regex%'
+
+web_home:
+    resource: ../src/PublicSite/Controller/HomeController.php
+    type: attribute
+    prefix: /{_locale}
+    requirements:
+        _locale: '%app.supported_locales_regex%'
+
+web_catalogue:
+    resource: ../src/EzScore/Controller/CatalogueController.php
+    type: attribute
+    prefix: /{_locale}
+    requirements:
+        _locale: '%app.supported_locales_regex%'
+
+web_orchestrator:
+    resource: ../src/Orchestrator/Controller/OrchestratorController.php
+    type: attribute
+    prefix: /{_locale}
+    requirements:
+        _locale: '%app.supported_locales_regex%'
+
+web_laboratory:
+    resource: ../src/Controller/LaboratoryController.php
+    type: attribute
+    prefix: /{_locale}
+    requirements:
+        _locale: '%app.supported_locales_regex%'
+
+api_controllers:
+    resource: ../src/Api/Controller/
+    type: attribute
+
+locale_entry:
+    resource: ../src/Controller/LocaleEntryController.php
+    type: attribute
+
+legacy_locale_redirects:
+    resource: ../src/Controller/LegacyLocaleRedirectController.php
+    type: attribute
+
+security:
+    resource: security.route_loader
+    type: service

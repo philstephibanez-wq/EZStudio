@@ -5,13 +5,13 @@
 {% block body_class %}ezs-public-site{% endblock %}
 {% block body %}
 <header class="public-header">
-    <a class="public-brand" href="{{ path(en ? 'home_en' : 'home') }}">
+    <a class="public-brand" href="{{ path('home', {'_locale': app.request.locale}) }}">
         <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
         <strong>EZStudio</strong><span>v{{ ezstudio_version }}</span>
     </a>
     <div class="public-header-actions">
         {% include 'shared/_language_switcher.html.twig' %}
-        <a class="button button-primary" href="{{ path(en ? 'app_login_en' : 'app_login') }}">{{ t('home.signin') }}</a>
+        <a class="button button-primary" href="{{ path('app_login', {'_locale': app.request.locale}) }}">{{ t('home.signin') }}</a>
     </div>
 </header>
 <main class="public-main">
@@ -21,7 +21,7 @@
             <p class="public-kicker">{{ t('home.kicker') }}</p>
             <h1>{{ t('home.heading')|raw }}</h1>
             <p class="public-description">{{ t('home.description') }}</p>
-            <a class="button button-primary public-cta" href="{{ path(en ? 'app_login_en' : 'app_login') }}">{{ t('home.signin') }}</a>
+            <a class="button button-primary public-cta" href="{{ path('app_login', {'_locale': app.request.locale}) }}">{{ t('home.signin') }}</a>
         </div>
         <div class="feature-list">
             <article class="feature-card"><span class="feature-icon" aria-hidden="true">♫</span><div><h2>{{ t('home.feature.karaoke') }}</h2><p>{{ t('home.feature.karaoke.desc') }}</p></div></article>

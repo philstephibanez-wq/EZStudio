@@ -1,27 +1,16 @@
-{% set current = app.request.attributes.get('_route') %}
-{% set en = app.request.locale == 'en' %}
-{% set route_pairs = {
-    'home':'home_en','home_en':'home',
-    'catalogue':'catalogue_en','catalogue_en':'catalogue',
-    'orchestrator_home':'orchestrator_home_en','orchestrator_home_en':'orchestrator_home',
-    'laboratory_home':'laboratory_home_en','laboratory_home_en':'laboratory_home'
-} %}
-{% set fr_route = en ? route_pairs[current]|default('home') : current %}
-{% set en_route = en ? current : route_pairs[current]|default('home_en') %}
+{% set current_route = app.request.attributes.get('_route')|default('home') %}
+{% set route_params = app.request.attributes.get('_route_params')|default({}) %}
 <details class="language-menu">
     <summary class="language-menu__trigger" aria-label="{{ t('nav.language') }}">
-        <img class="language-menu__flag" src="{{ asset('shared/flags/' ~ (en ? 'en-gb' : 'fr') ~ '.svg') }}" alt="">
-        <span class="language-menu__label">{{ en ? 'English' : 'Français' }}</span>
-        <svg class="language-menu__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        <span class="language-menu__label">{{ app.request.locale|upper }}</span>
     </summary>
     <div class="language-menu__options">
-        <a class="language-menu__option{{ not en ? ' is-current' : '' }}" href="{{ path(fr_route) }}" lang="fr"{% if not en %} aria-current="page"{% endif %}>
-            <img class="language-menu__flag" src="{{ asset('shared/flags/fr.svg') }}" alt="">
-            <span>Français</span>
-        </a>
-        <a class="language-menu__option{{ en ? ' is-current' : '' }}" href="{{ path(en_route) }}" lang="en"{% if en %} aria-current="page"{% endif %}>
-            <img class="language-menu__flag" src="{{ asset('shared/flags/en-gb.svg') }}" alt="">
-            <span>English</span>
-        </a>
+        {% for locale in ezstudio_supported_locales %}
+            <a class="language-menu__option{{ locale == app.request.locale ? ' is-current' : '' }}"
+               href="{{ path(current_route, route_params|merge({'_locale': locale})) }}"
+               lang="{{ locale }}"{% if locale == app.request.locale %} aria-current="page"{% endif %}>
+                {{ locale|upper }}
+            </a>
+        {% endfor %}
     </div>
 </details>

@@ -1,12 +1,12 @@
 <header class="app-header">
-    <a class="app-brand" href="{{ path(app.request.locale == 'en' ? 'home_en' : 'home') }}">
+    <a class="app-brand" href="{{ path('home', {'_locale': app.request.locale}) }}">
         <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
         <span>EZStudio</span>
     </a>
     <nav class="app-nav" aria-label="{{ t('nav.main') }}">
-        <a href="{{ path(app.request.locale == 'en' ? 'catalogue_en' : 'catalogue') }}">{{ t('nav.catalogue') }}</a>
-        <a href="{{ path(app.request.locale == 'en' ? 'orchestrator_home_en' : 'orchestrator_home') }}">Orchestrator</a>
-        <a href="{{ path(app.request.locale == 'en' ? 'laboratory_home_en' : 'laboratory_home') }}">Lab</a>
+        <a href="{{ path('catalogue', {'_locale': app.request.locale}) }}">{{ t('nav.catalogue') }}</a>
+        <a href="{{ path('orchestrator_home', {'_locale': app.request.locale}) }}">Orchestrator</a>
+        <a href="{{ path('laboratory_home', {'_locale': app.request.locale}) }}">Laboratory</a>
     </nav>
     {% include 'shared/_language_switcher.html.twig' %}
 </header>

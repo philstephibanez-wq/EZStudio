@@ -1,12 +1,12 @@
 <header class="d-flex align-items-center flex-wrap gap-3 px-4 py-3 text-light" style="background:#0d141b;border-bottom:1px solid #293745">
-    <a class="d-flex align-items-center gap-2 text-light text-decoration-none" href="{{ path('home') }}">
+    <a class="d-flex align-items-center gap-2 text-light text-decoration-none" href="{{ path('home', {'_locale': app.request.locale}) }}">
         <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="" width="30" height="30">
         <strong>{{ header_name|default('EZStudio') }}</strong>
         <small class="text-secondary">{{ header_version|default('Prototype') }}</small>
     </a>
     <nav class="d-flex flex-wrap gap-2 ms-auto" aria-label="Navigation de dÃ©monstration">
-        <a class="btn btn-sm btn-outline-light" href="{{ path('catalogue') }}">EZScore</a>
-        <a class="btn btn-sm btn-outline-light" href="{{ path('orchestrator_home') }}">Orchestrator</a>
-        <a class="btn btn-sm btn-outline-light" href="{{ path('laboratory_home') }}">Lab</a>
+        <a class="btn btn-sm btn-outline-light" href="{{ path('catalogue', {'_locale': app.request.locale}) }}">EZScore</a>
+        <a class="btn btn-sm btn-outline-light" href="{{ path('orchestrator_home', {'_locale': app.request.locale}) }}">Orchestrator</a>
+        <a class="btn btn-sm btn-outline-light" href="{{ path('laboratory_home', {'_locale': app.request.locale}) }}">Lab</a>
     </nav>
 </header>
