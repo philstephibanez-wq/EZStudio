@@ -74,6 +74,6 @@ final class AuthController extends AbstractController
         return $this->render('auth/login.html.twig', ['last_username' => '', 'error' => null, 'is_first_admin' => true]);
     }
 
-    #[Route('/logout', name: 'app_logout', methods: ['GET'])]
+    #[Route('/logout', name: 'app_logout', methods: ['POST'])]
     public function logout(): never { throw new \LogicException('Cette route est interceptÃ©e par le firewall Symfony.'); }
 }

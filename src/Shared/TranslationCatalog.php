@@ -88,6 +88,7 @@ final class TranslationCatalog
                 'login.hide_password' => 'Masquer le mot de passe',
                 'login.back' => 'Retour à l’accueil',
                 'nav.main' => 'Navigation principale',
+                'auth.logout' => 'Se déconnecter',
             ],
             'en' => [
                 'nav.home' => 'Home',
@@ -167,6 +168,7 @@ final class TranslationCatalog
                 'login.hide_password' => 'Hide password',
                 'login.back' => 'Back to home',
                 'nav.main' => 'Main navigation',
+                'auth.logout' => 'Sign out',
             ],
         ];
     }

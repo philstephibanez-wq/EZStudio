@@ -16,7 +16,6 @@
 ###< symfony/framework-bundle ###
 
 ###> phpunit/phpunit ###
-/phpunit.xml
 /.phpunit.cache/
 ###< phpunit/phpunit ###
 
@@ -26,9 +25,6 @@
 !/.env.example
 !/.env.*.example
 /.symfony.local.yaml
-
-# Nested independent repository
-/EZStudio/
 
 # Runtime and generated files
 /vendor/

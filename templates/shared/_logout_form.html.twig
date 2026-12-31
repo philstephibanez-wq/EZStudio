@@ -1,0 +1,8 @@
+{% if app.user %}
+    <div class="app-logout-container">
+        <form method="post" action="{{ path('app_logout', {'_locale': app.request.locale}) }}" class="app-logout-form">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <button type="submit">{{ t('auth.logout') }}</button>
+        </form>
+    </div>
+{% endif %}

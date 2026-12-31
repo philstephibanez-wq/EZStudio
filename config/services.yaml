@@ -10,3 +10,9 @@ services:
         resource: '../src/'
         exclude:
             - '../src/Kernel.php'
+
+when@test:
+    services:
+        Symfony\Component\Mailer\MailerInterface:
+            alias: mailer.mailer
+            public: true

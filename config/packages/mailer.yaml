@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../schema.json
+mailer:
+    transports:
+        main: '%env(MAILER_DSN)%'
+        gmail: '%env(MAILER_GMAIL_DSN)%'
