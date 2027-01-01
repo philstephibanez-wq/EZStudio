@@ -73,7 +73,7 @@
             </div>
             {% if is_first_admin %}
                 <p class="ezs-login__note">{{ 'setup.note'|trans }}</p>
-            {% else %}
+            {% elseif not ezstudio_signup_enabled %}
                 <p class="ezs-login__note">{{ 'login.signup_disabled'|trans }}</p>
             {% endif %}
         </div>

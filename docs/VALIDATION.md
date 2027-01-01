@@ -313,3 +313,16 @@ Limites : les pages protégées Orchestrator/Catalogue ont été vérifiées par
 | Caches | `cache:clear` exécuté avec succès pour `dev` et `test` |
 
 Limites : les pages protégées Orchestrator/Catalogue ont été vérifiées par rendu Twig d’intégration et par le collecteur natif, pas par une session HTTP authentifiée ; aucun résultat de panneau Missing/Fallback sur ces pages protégées n’est revendiqué. Les 22 brouillons automatiques restent à faire relire et leurs 45 clés Orchestrator/Catalogue absentes utilisent le fallback natif FR/EN. Les anciens templates non routés et certains messages d’exception du contrôleur d’authentification peuvent encore contenir du français en dur. Aucune migration, aucun commit, aucun push et aucune modification de l’issue #13 n’ont été effectués.
+
+## 15. Signup restant un mock désactivé — 1er janvier 2027
+
+| Contrôle | Résultat exact |
+|---|---|
+| `app.signup_enabled` | `false` via `config/packages/ezstudio_features.php`, exposé à Twig sous `ezstudio_signup_enabled` |
+| Routes signup/register | aucune route correspondante dans `debug:router` |
+| `SignupFeatureFlagTest` | 1 test, 25 assertions, OK |
+| `php -d opcache.enable_cli=0 bin/phpunit --colors=never --display-skipped` | 58 tests, 873 assertions, 0 échec/erreur, 1 ignoré (`MailTransportTest`, `MAIL_TEST_TO` absent) |
+| `lint:container --env=test` | conteneur valide |
+| `lint:twig templates --env=test` | 19 templates valides |
+
+Choix retenu : hors pages login/first-admin, on reste sur des mocks ; le signup n’a pas de route et reste désactivé par flag, basculable plus tard par l’UI admin.
