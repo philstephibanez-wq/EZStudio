@@ -1,0 +1,20 @@
+{% set current_route = app.request.attributes.get('_route') %}
+<header class="public-header">
+    <a class="public-brand" href="{{ path('home', {'_locale': app.request.locale}) }}">
+        <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="" width="34" height="34">
+        <strong>EZStudio</strong><span>v{{ ezstudio_version }}</span>
+    </a>
+    <div class="public-header-actions">
+        {% if app.user %}
+            <nav class="public-header-nav" aria-label="{{ 'nav.main'|trans }}">
+                <a href="{{ path('catalogue', {'_locale': app.request.locale}) }}">{{ 'nav.catalogue'|trans }}</a>
+                <a href="{{ path('orchestrator_home', {'_locale': app.request.locale}) }}">Orchestrator</a>
+                <a href="{{ path('laboratory_home', {'_locale': app.request.locale}) }}">{{ 'nav.lab'|trans }}</a>
+            </nav>
+        {% endif %}
+        {% include 'shared/_language_switcher.html.twig' %}
+        {% if not app.user and current_route not in ['app_login', 'app_first_admin_setup'] %}
+            <a class="button button-primary" href="{{ path('app_login', {'_locale': app.request.locale}) }}">{{ 'home.signin'|trans }}</a>
+        {% endif %}
+    </div>
+</header>

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Shared\LocaleCatalog;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -45,8 +46,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
     private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(length: 5, options: ['default' => 'fr'])]
-    private string $locale = 'fr';
+    #[ORM\Column(length: 5, options: ['default' => LocaleCatalog::DEFAULT_LOCALE])]
+    private string $locale = LocaleCatalog::DEFAULT_LOCALE;
 
     #[ORM\Column(name: 'email_verified_at', type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $emailVerifiedAt = null;
@@ -134,11 +135,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function setLocale(string $locale): void
     {
-        if (!in_array($locale, ['fr', 'en'], true)) {
+        $normalized = LocaleCatalog::normalize($locale);
+        if ($normalized === null) {
             throw new \InvalidArgumentException('Unsupported locale.');
         }
 
-        $this->locale = $locale;
+        $this->locale = $normalized;
     }
 
     public function setNotifyNewSongs(bool $notify): void { $this->notifyNewSongs = $notify; }

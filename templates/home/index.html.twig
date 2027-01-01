@@ -1,34 +1,23 @@
 {% extends 'base.html.twig' %}
-{% set en = app.request.locale == 'en' %}
-{% block title %}{{ t('home.title') }}{% endblock %}
+{% block title %}{{ 'home.title'|trans }}{% endblock %}
 {% block stylesheets %}<link rel="stylesheet" href="{{ asset('css/public-site.css') }}">{% endblock %}
 {% block body_class %}ezs-public-site{% endblock %}
 {% block body %}
-<header class="public-header">
-    <a class="public-brand" href="{{ path('home', {'_locale': app.request.locale}) }}">
-        <img src="{{ asset('shared/favicon/favicon-ezscore.svg') }}" alt="">
-        <strong>EZStudio</strong><span>v{{ ezstudio_version }}</span>
-    </a>
-    <div class="public-header-actions">
-        {% include 'shared/_language_switcher.html.twig' %}
-        <a class="button button-primary" href="{{ path('app_login', {'_locale': app.request.locale}) }}">{{ t('home.signin') }}</a>
-    </div>
-</header>
 <main class="public-main">
     <section class="public-hero">
         <div class="public-copy">
-            <p class="public-notice">{{ t('home.notice') }}</p>
-            <p class="public-kicker">{{ t('home.kicker') }}</p>
-            <h1>{{ t('home.heading')|raw }}</h1>
-            <p class="public-description">{{ t('home.description') }}</p>
-            <a class="button button-primary public-cta" href="{{ path('app_login', {'_locale': app.request.locale}) }}">{{ t('home.signin') }}</a>
+            <p class="public-notice">{{ 'home.notice'|trans }}</p>
+            <p class="public-kicker">{{ 'home.kicker'|trans }}</p>
+            <h1>{{ 'home.heading'|trans|raw }}</h1>
+            <p class="public-description">{{ 'home.description'|trans }}</p>
+            <a class="button button-primary public-cta" href="{{ path('app_login', {'_locale': app.request.locale}) }}">{{ 'home.signin'|trans }}</a>
         </div>
         <div class="feature-list">
-            <article class="feature-card"><span class="feature-icon" aria-hidden="true">♫</span><div><h2>{{ t('home.feature.karaoke') }}</h2><p>{{ t('home.feature.karaoke.desc') }}</p></div></article>
-            <article class="feature-card"><span class="feature-icon" aria-hidden="true">▶</span><div><h2>{{ t('home.feature.mp3') }}</h2><p>{{ t('home.feature.mp3.desc') }}</p></div></article>
-            <article class="feature-card"><span class="feature-icon" aria-hidden="true">☷</span><div><h2>{{ t('home.feature.groups') }}</h2><p>{{ t('home.feature.groups.desc') }}</p></div></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">♫</span><div><h2>{{ 'home.feature.karaoke'|trans }}</h2><p>{{ 'home.feature.karaoke.desc'|trans }}</p></div></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">▶</span><div><h2>{{ 'home.feature.mp3'|trans }}</h2><p>{{ 'home.feature.mp3.desc'|trans }}</p></div></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">☷</span><div><h2>{{ 'home.feature.groups'|trans }}</h2><p>{{ 'home.feature.groups.desc'|trans }}</p></div></article>
         </div>
     </section>
-    <section class="public-music" id="music"><h2>{{ t('home.music') }}</h2><p>{{ t('home.music.desc') }}</p></section>
+    <section class="public-music" id="music"><h2>{{ 'home.music'|trans }}</h2><p>{{ 'home.music.desc'|trans }}</p></section>
 </main>
 {% endblock %}

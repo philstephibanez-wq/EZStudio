@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="el" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="nav.home" resname="nav.home">
+        <source>Home</source>
+        <target>Αρχική</target>
+      </trans-unit>
+      <trans-unit id="nav.catalogue" resname="nav.catalogue">
+        <source>EZScore</source>
+        <target>EZScore</target>
+      </trans-unit>
+      <trans-unit id="nav.orchestrator" resname="nav.orchestrator">
+        <source>Orchestrator</source>
+        <target>Orchestrator</target>
+      </trans-unit>
+      <trans-unit id="nav.lab" resname="nav.lab">
+        <source>Lab</source>
+        <target>Εργαστήριο</target>
+      </trans-unit>
+      <trans-unit id="nav.language" resname="nav.language">
+        <source>Language</source>
+        <target>Γλώσσα</target>
+      </trans-unit>
+      <trans-unit id="home.title" resname="home.title">
+        <source>EZStudio — Your songs come to life</source>
+        <target>EZStudio — Τα τραγούδια σας ζωντανεύουν</target>
+      </trans-unit>
+      <trans-unit id="home.notice" resname="home.notice">
+        <source>Website under development — EZStudio is being finalized. Existing accounts will be able to sign in soon.</source>
+        <target>Ιστότοπος υπό ανάπτυξη — το EZStudio ολοκληρώνεται. Οι υπάρχοντες λογαριασμοί θα μπορούν σύντομα να συνδεθούν.</target>
+      </trans-unit>
+      <trans-unit id="home.kicker" resname="home.kicker">
+        <source>PLAY · SING · SHARE</source>
+        <target>ΠΑΙΞΤΕ · ΤΡΑΓΟΥΔΗΣΤΕ · ΜΟΙΡΑΣΤΕΙΤΕ</target>
+      </trans-unit>
+      <trans-unit id="home.heading" resname="home.heading">
+        <source>Your songs&lt;br&gt;come to life.</source>
+        <target>Τα τραγούδια σας&lt;br&gt;ζωντανεύουν.</target>
+      </trans-unit>
+      <trans-unit id="home.description" resname="home.description">
+        <source>Explore published tracks and discover EZStudio. Organize your music with playlists and groups.</source>
+        <target>Εξερευνήστε τα δημοσιευμένα κομμάτια και ανακαλύψτε το EZStudio. Οργανώστε τη μουσική σας με λίστες αναπαραγωγής και ομάδες.</target>
+      </trans-unit>
+      <trans-unit id="home.signin" resname="home.signin">
+        <source>Sign in</source>
+        <target>Σύνδεση</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke" resname="home.feature.karaoke">
+        <source>Full karaoke</source>
+        <target>Πλήρες καραόκε</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke.desc" resname="home.feature.karaoke.desc">
+        <source>Lyrics, chords and synchronization throughout each song.</source>
+        <target>Στίχοι, συγχορδίες και συγχρονισμός σε όλο το τραγούδι.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3" resname="home.feature.mp3">
+        <source>MP3 playback</source>
+        <target>Αναπαραγωγή MP3</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3.desc" resname="home.feature.mp3.desc">
+        <source>Find and listen to published tracks.</source>
+        <target>Βρείτε και ακούστε τα δημοσιευμένα κομμάτια.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups" resname="home.feature.groups">
+        <source>Playlists and groups</source>
+        <target>Λίστες αναπαραγωγής και ομάδες</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups.desc" resname="home.feature.groups.desc">
+        <source>Organize your songs and share your selections.</source>
+        <target>Οργανώστε τα τραγούδια σας και μοιραστείτε τις επιλογές σας.</target>
+      </trans-unit>
+      <trans-unit id="home.music" resname="home.music">
+        <source>Music</source>
+        <target>Μουσική</target>
+      </trans-unit>
+      <trans-unit id="home.music.desc" resname="home.music.desc">
+        <source>Browse published songs. The public demonstration is limited to 20 seconds.</source>
+        <target>Περιηγηθείτε στα δημοσιευμένα τραγούδια. Η δημόσια επίδειξη περιορίζεται σε 20 δευτερόλεπτα.</target>
+      </trans-unit>
+      <trans-unit id="common.admin" resname="common.admin">
+        <source>ADMINISTRATION · DEMONSTRATION</source>
+        <target>ΔΙΟΙΚΗΣΗ · ΕΠΙΔΕΙΞΗ</target>
+      </trans-unit>
+      <trans-unit id="common.demo" resname="common.demo">
+        <source>DEMONSTRATION</source>
+        <target>ΕΠΙΔΕΙΞΗ</target>
+      </trans-unit>
+      <trans-unit id="common.mock" resname="common.mock">
+        <source>Fictional data, presentation only.</source>
+        <target>Φανταστικά δεδομένα, μόνο για παρουσίαση.</target>
+      </trans-unit>
+      <trans-unit id="common.song" resname="common.song">
+        <source>Song</source>
+        <target>Τραγούδι</target>
+      </trans-unit>
+      <trans-unit id="common.artist" resname="common.artist">
+        <source>Artist</source>
+        <target>Καλλιτέχνης</target>
+      </trans-unit>
+      <trans-unit id="common.status" resname="common.status">
+        <source>Status</source>
+        <target>Κατάσταση</target>
+      </trans-unit>
+      <trans-unit id="common.phase.profile" resname="common.phase.profile">
+        <source>PROFILE</source>
+        <target>ΠΡΟΦΙΛ</target>
+      </trans-unit>
+      <trans-unit id="common.phase.stems" resname="common.phase.stems">
+        <source>STEMS</source>
+        <target>STEMS</target>
+      </trans-unit>
+      <trans-unit id="common.phase.chords" resname="common.phase.chords">
+        <source>CHORDS</source>
+        <target>ΣΥΓΧΟΡΔΙΕΣ</target>
+      </trans-unit>
+      <trans-unit id="common.phase.lyrics" resname="common.phase.lyrics">
+        <source>LYRICS</source>
+        <target>ΣΤΙΧΟΙ</target>
+      </trans-unit>
+      <trans-unit id="common.ready" resname="common.ready">
+        <source>Ready</source>
+        <target>Έτοιμο</target>
+      </trans-unit>
+      <trans-unit id="common.waiting" resname="common.waiting">
+        <source>Waiting</source>
+        <target>Σε αναμονή</target>
+      </trans-unit>
+      <trans-unit id="common.progress" resname="common.progress">
+        <source>In progress</source>
+        <target>Σε εξέλιξη</target>
+      </trans-unit>
+      <trans-unit id="common.todo" resname="common.todo">
+        <source>To do</source>
+        <target>Προς εκτέλεση</target>
+      </trans-unit>
+      <trans-unit id="common.open_api" resname="common.open_api">
+        <source>View demonstration JSON data</source>
+        <target>Προβολή δεδομένων JSON επίδειξης</target>
+      </trans-unit>
+      <trans-unit id="catalogue.title" resname="catalogue.title">
+        <source>EZScore catalogue</source>
+        <target>Κατάλογος EZScore</target>
+      </trans-unit>
+      <trans-unit id="catalogue.subtitle" resname="catalogue.subtitle">
+        <source>Music catalogue and analysis overview.</source>
+        <target>Μουσικός κατάλογος και επισκόπηση αναλύσεων.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.mine" resname="catalogue.mine">
+        <source>My songs</source>
+        <target>Τα τραγούδια μου</target>
+      </trans-unit>
+      <trans-unit id="catalogue.note" resname="catalogue.note">
+        <source>Fictional dataset for interface demonstration.</source>
+        <target>Φανταστικό σύνολο δεδομένων για επίδειξη διεπαφής.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.title" resname="orchestrator.title">
+        <source>Job supervision</source>
+        <target>Επίβλεψη εργασιών</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.subtitle" resname="orchestrator.subtitle">
+        <source>Demonstration view of the global queue.</source>
+        <target>Επιδεικτική προβολή της καθολικής ουράς.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.waiting" resname="orchestrator.waiting">
+        <source>Waiting</source>
+        <target>Σε αναμονή</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progressing" resname="orchestrator.progressing">
+        <source>In progress</source>
+        <target>Σε εξέλιξη</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.ended" resname="orchestrator.ended">
+        <source>Completed</source>
+        <target>Ολοκληρωμένες</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.active" resname="orchestrator.active">
+        <source>Maximum active jobs</source>
+        <target>Μέγιστες ενεργές εργασίες</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.queue" resname="orchestrator.queue">
+        <source>Demonstration queue</source>
+        <target>Ουρά επίδειξης</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.id" resname="orchestrator.id">
+        <source>Identifier</source>
+        <target>Αναγνωριστικό</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.producer" resname="orchestrator.producer">
+        <source>Producer</source>
+        <target>Παραγωγός</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.type" resname="orchestrator.type">
+        <source>Type</source>
+        <target>Τύπος</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progress" resname="orchestrator.progress">
+        <source>Progress</source>
+        <target>Πρόοδος</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.limit" resname="orchestrator.limit">
+        <source>Simulated limit: one active job.</source>
+        <target>Προσομοιωμένο όριο: μία ενεργή εργασία.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.api" resname="orchestrator.api">
+        <source>Demonstration data (JSON)</source>
+        <target>Δεδομένα επίδειξης (JSON)</target>
+      </trans-unit>
+      <trans-unit id="lab.title" resname="lab.title">
+        <source>Expertise laboratory</source>
+        <target>Εργαστήριο ανάλυσης</target>
+      </trans-unit>
+      <trans-unit id="lab.subtitle" resname="lab.subtitle">
+        <source>Overview of analysis phases and demonstration items.</source>
+        <target>Επισκόπηση των φάσεων ανάλυσης και των στοιχείων επίδειξης.</target>
+      </trans-unit>
+      <trans-unit id="lab.pipeline" resname="lab.pipeline">
+        <source>Analysis pipeline</source>
+        <target>Αγωγός ανάλυσης</target>
+      </trans-unit>
+      <trans-unit id="lab.catalogue" resname="lab.catalogue">
+        <source>Work catalogue</source>
+        <target>Κατάλογος εργασίας</target>
+      </trans-unit>
+      <trans-unit id="lab.note" resname="lab.note">
+        <source>Displayed phases and states are static examples.</source>
+        <target>Οι εμφανιζόμενες φάσεις και καταστάσεις είναι στατικά παραδείγματα.</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.profile" resname="lab.phase.profile">
+        <source>Music profile</source>
+        <target>Μουσικό προφίλ</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.stems" resname="lab.phase.stems">
+        <source>Stem separation</source>
+        <target>Διαχωρισμός κομματιών</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.chords" resname="lab.phase.chords">
+        <source>Harmonic analysis</source>
+        <target>Αρμονική ανάλυση</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.lyrics" resname="lab.phase.lyrics">
+        <source>Lyrics analysis</source>
+        <target>Ανάλυση στίχων</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ok" resname="common.ended_ok">
+        <source>Completed · OK</source>
+        <target>Ολοκληρώθηκε · OK</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ko" resname="common.ended_ko">
+        <source>Completed · Error</source>
+        <target>Ολοκληρώθηκε · Σφάλμα</target>
+      </trans-unit>
+      <trans-unit id="login.title" resname="login.title">
+        <source>EZStudio — Sign in</source>
+        <target>EZStudio — Σύνδεση</target>
+      </trans-unit>
+      <trans-unit id="login.eyebrow" resname="login.eyebrow">
+        <source>EZSTUDIO</source>
+        <target>EZSTUDIO</target>
+      </trans-unit>
+      <trans-unit id="login.heading" resname="login.heading">
+        <source>Sign in</source>
+        <target>Σύνδεση</target>
+      </trans-unit>
+      <trans-unit id="login.email" resname="login.email">
+        <source>Email</source>
+        <target>Email</target>
+      </trans-unit>
+      <trans-unit id="login.password" resname="login.password">
+        <source>Password</source>
+        <target>Κωδικός πρόσβασης</target>
+      </trans-unit>
+      <trans-unit id="login.submit" resname="login.submit">
+        <source>Sign in</source>
+        <target>Σύνδεση</target>
+      </trans-unit>
+      <trans-unit id="login.separator" resname="login.separator">
+        <source>or</source>
+        <target>ή</target>
+      </trans-unit>
+      <trans-unit id="login.google" resname="login.google">
+        <source>Continue with Google</source>
+        <target>Συνέχεια με Google</target>
+      </trans-unit>
+      <trans-unit id="login.signup" resname="login.signup">
+        <source>Registration coming soon</source>
+        <target>Η εγγραφή έρχεται σύντομα</target>
+      </trans-unit>
+      <trans-unit id="login.mock" resname="login.mock">
+        <source>Sign-in will be available soon.</source>
+        <target>Η σύνδεση θα είναι σύντομα διαθέσιμη.</target>
+      </trans-unit>
+      <trans-unit id="login.google_unavailable" resname="login.google_unavailable">
+        <source>Google sign-in will be available soon.</source>
+        <target>Η σύνδεση με Google θα είναι σύντομα διαθέσιμη.</target>
+      </trans-unit>
+      <trans-unit id="login.show_password" resname="login.show_password">
+        <source>Show password</source>
+        <target>Εμφάνιση κωδικού</target>
+      </trans-unit>
+      <trans-unit id="login.hide_password" resname="login.hide_password">
+        <source>Hide password</source>
+        <target>Απόκρυψη κωδικού</target>
+      </trans-unit>
+      <trans-unit id="login.back" resname="login.back">
+        <source>Back to home</source>
+        <target>Επιστροφή στην αρχική</target>
+      </trans-unit>
+      <trans-unit id="nav.main" resname="nav.main">
+        <source>Main navigation</source>
+        <target>Κύρια πλοήγηση</target>
+      </trans-unit>
+      <trans-unit id="auth.logout" resname="auth.logout">
+        <source>Sign out</source>
+        <target>Αποσύνδεση</target>
+      </trans-unit>
+      <trans-unit id="login.identifier" resname="login.identifier">
+        <source>Email or username</source>
+        <target>Email ή όνομα χρήστη</target>
+      </trans-unit>
+      <trans-unit id="login.remember" resname="login.remember">
+        <source>Remember me</source>
+        <target>Να με θυμάσαι</target>
+      </trans-unit>
+      <trans-unit id="login.sso_label" resname="login.sso_label">
+        <source>Upcoming SSO providers</source>
+        <target>Επερχόμενοι πάροχοι SSO</target>
+      </trans-unit>
+      <trans-unit id="login.coming_soon" resname="login.coming_soon">
+        <source>Coming soon</source>
+        <target>Σύντομα</target>
+      </trans-unit>
+      <trans-unit id="login.signup_disabled" resname="login.signup_disabled">
+        <source>Registration disabled.</source>
+        <target>Η εγγραφή είναι απενεργοποιημένη.</target>
+      </trans-unit>
+      <trans-unit id="setup.title" resname="setup.title">
+        <source>EZStudio — Administrator setup</source>
+        <target>EZStudio — Ρύθμιση διαχειριστή</target>
+      </trans-unit>
+      <trans-unit id="setup.heading" resname="setup.heading">
+        <source>Create the administrator account</source>
+        <target>Δημιουργία λογαριασμού διαχειριστή</target>
+      </trans-unit>
+      <trans-unit id="setup.password" resname="setup.password">
+        <source>Password (8 characters minimum)</source>
+        <target>Κωδικός πρόσβασης (τουλάχιστον 8 χαρακτήρες)</target>
+      </trans-unit>
+      <trans-unit id="setup.confirm" resname="setup.confirm">
+        <source>Confirm password</source>
+        <target>Επιβεβαίωση κωδικού</target>
+      </trans-unit>
+      <trans-unit id="setup.submit" resname="setup.submit">
+        <source>Create the administrator account</source>
+        <target>Δημιουργία λογαριασμού διαχειριστή</target>
+      </trans-unit>
+      <trans-unit id="setup.note" resname="setup.note">
+        <source>Setup is reserved for the first administrator.</source>
+        <target>Η ρύθμιση προορίζεται για τον πρώτο διαχειριστή.</target>
+      </trans-unit>
+      <trans-unit id="setup.complete" resname="setup.complete">
+        <source>Administrator account created. Sign in.</source>
+        <target>Ο λογαριασμός διαχειριστή δημιουργήθηκε. Συνδεθείτε.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

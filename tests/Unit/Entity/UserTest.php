@@ -5,6 +5,7 @@ namespace App\Tests\Unit\Entity;
 
 use App\Entity\Role;
 use App\Entity\User;
+use App\Shared\LocaleCatalog;
 use PHPUnit\Framework\TestCase;
 
 final class UserTest extends TestCase
@@ -90,12 +91,17 @@ final class UserTest extends TestCase
     public function testLocaleOnlyAcceptsSupportedValues(): void
     {
         $user = new User('steve@example.com', 'steve');
-        $user->setLocale('en');
 
-        self::assertSame('en', $user->getLocale());
+        foreach (LocaleCatalog::codes() as $locale) {
+            $user->setLocale($locale);
+            self::assertSame($locale, $user->getLocale());
+        }
+
+        $user->setLocale(' FR ');
+        self::assertSame('fr', $user->getLocale());
 
         $this->expectException(\InvalidArgumentException::class);
-        $user->setLocale('de');
+        $user->setLocale('xx');
     }
 
     public function testPasswordHashCanBeStoredAndCleared(): void

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="lv" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="nav.home" resname="nav.home">
+        <source>Home</source>
+        <target>Sākums</target>
+      </trans-unit>
+      <trans-unit id="nav.catalogue" resname="nav.catalogue">
+        <source>EZScore</source>
+        <target>EZScore</target>
+      </trans-unit>
+      <trans-unit id="nav.orchestrator" resname="nav.orchestrator">
+        <source>Orchestrator</source>
+        <target>Orchestrator</target>
+      </trans-unit>
+      <trans-unit id="nav.lab" resname="nav.lab">
+        <source>Lab</source>
+        <target>Laboratorija</target>
+      </trans-unit>
+      <trans-unit id="nav.language" resname="nav.language">
+        <source>Language</source>
+        <target>Valoda</target>
+      </trans-unit>
+      <trans-unit id="home.title" resname="home.title">
+        <source>EZStudio — Your songs come to life</source>
+        <target>EZStudio — Tavas dziesmas atdzīvojas</target>
+      </trans-unit>
+      <trans-unit id="home.notice" resname="home.notice">
+        <source>Website under development — EZStudio is being finalized. Existing accounts will be able to sign in soon.</source>
+        <target>Vietne izstrādē — EZStudio tiek pabeigts. Esošie konti drīz varēs pieteikties.</target>
+      </trans-unit>
+      <trans-unit id="home.kicker" resname="home.kicker">
+        <source>PLAY · SING · SHARE</source>
+        <target>SPĒLĒ · DZEDI · DALIES</target>
+      </trans-unit>
+      <trans-unit id="home.heading" resname="home.heading">
+        <source>Your songs&lt;br&gt;come to life.</source>
+        <target>Tavas dziesmas&lt;br&gt;atdzīvojas.</target>
+      </trans-unit>
+      <trans-unit id="home.description" resname="home.description">
+        <source>Explore published tracks and discover EZStudio. Organize your music with playlists and groups.</source>
+        <target>Izpētiet publicētās dziesmas un atklājiet EZStudio. Organizējiet mūziku atskaņošanas sarakstos un grupās.</target>
+      </trans-unit>
+      <trans-unit id="home.signin" resname="home.signin">
+        <source>Sign in</source>
+        <target>Pieteikties</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke" resname="home.feature.karaoke">
+        <source>Full karaoke</source>
+        <target>Pilnīga karaoke</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke.desc" resname="home.feature.karaoke.desc">
+        <source>Lyrics, chords and synchronization throughout each song.</source>
+        <target>Teksti, akordi un sinhronizācija visā dziesmā.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3" resname="home.feature.mp3">
+        <source>MP3 playback</source>
+        <target>MP3 atskaņošana</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3.desc" resname="home.feature.mp3.desc">
+        <source>Find and listen to published tracks.</source>
+        <target>Atrodiet un klausieties publicētās dziesmas.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups" resname="home.feature.groups">
+        <source>Playlists and groups</source>
+        <target>Atskaņošanas saraksti un grupas</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups.desc" resname="home.feature.groups.desc">
+        <source>Organize your songs and share your selections.</source>
+        <target>Organizējiet dziesmas un dalieties ar savām izvēlēm.</target>
+      </trans-unit>
+      <trans-unit id="home.music" resname="home.music">
+        <source>Music</source>
+        <target>Mūzika</target>
+      </trans-unit>
+      <trans-unit id="home.music.desc" resname="home.music.desc">
+        <source>Browse published songs. The public demonstration is limited to 20 seconds.</source>
+        <target>Pārlūkojiet publicētās dziesmas. Publiskā demonstrācija ir ierobežota līdz 20 sekundēm.</target>
+      </trans-unit>
+      <trans-unit id="common.admin" resname="common.admin">
+        <source>ADMINISTRATION · DEMONSTRATION</source>
+        <target>ADMINISTRĀCIJA · DEMONSTRĀCIJA</target>
+      </trans-unit>
+      <trans-unit id="common.demo" resname="common.demo">
+        <source>DEMONSTRATION</source>
+        <target>DEMONSTRĀCIJA</target>
+      </trans-unit>
+      <trans-unit id="common.mock" resname="common.mock">
+        <source>Fictional data, presentation only.</source>
+        <target>Izdomāti dati, tikai prezentācijai.</target>
+      </trans-unit>
+      <trans-unit id="common.song" resname="common.song">
+        <source>Song</source>
+        <target>Dziesma</target>
+      </trans-unit>
+      <trans-unit id="common.artist" resname="common.artist">
+        <source>Artist</source>
+        <target>Izpildītājs</target>
+      </trans-unit>
+      <trans-unit id="common.status" resname="common.status">
+        <source>Status</source>
+        <target>Statuss</target>
+      </trans-unit>
+      <trans-unit id="common.phase.profile" resname="common.phase.profile">
+        <source>PROFILE</source>
+        <target>PROFILS</target>
+      </trans-unit>
+      <trans-unit id="common.phase.stems" resname="common.phase.stems">
+        <source>STEMS</source>
+        <target>STEMI</target>
+      </trans-unit>
+      <trans-unit id="common.phase.chords" resname="common.phase.chords">
+        <source>CHORDS</source>
+        <target>AKORDI</target>
+      </trans-unit>
+      <trans-unit id="common.phase.lyrics" resname="common.phase.lyrics">
+        <source>LYRICS</source>
+        <target>TEKSTI</target>
+      </trans-unit>
+      <trans-unit id="common.ready" resname="common.ready">
+        <source>Ready</source>
+        <target>Gatavs</target>
+      </trans-unit>
+      <trans-unit id="common.waiting" resname="common.waiting">
+        <source>Waiting</source>
+        <target>Gaida</target>
+      </trans-unit>
+      <trans-unit id="common.progress" resname="common.progress">
+        <source>In progress</source>
+        <target>Notiek</target>
+      </trans-unit>
+      <trans-unit id="common.todo" resname="common.todo">
+        <source>To do</source>
+        <target>Jāizdara</target>
+      </trans-unit>
+      <trans-unit id="common.open_api" resname="common.open_api">
+        <source>View demonstration JSON data</source>
+        <target>Skatīt demonstrācijas JSON datus</target>
+      </trans-unit>
+      <trans-unit id="catalogue.title" resname="catalogue.title">
+        <source>EZScore catalogue</source>
+        <target>EZScore katalogs</target>
+      </trans-unit>
+      <trans-unit id="catalogue.subtitle" resname="catalogue.subtitle">
+        <source>Music catalogue and analysis overview.</source>
+        <target>Mūzikas katalogs un analīžu pārskats.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.mine" resname="catalogue.mine">
+        <source>My songs</source>
+        <target>Manas dziesmas</target>
+      </trans-unit>
+      <trans-unit id="catalogue.note" resname="catalogue.note">
+        <source>Fictional dataset for interface demonstration.</source>
+        <target>Izdomāta datu kopa saskarnes demonstrēšanai.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.title" resname="orchestrator.title">
+        <source>Job supervision</source>
+        <target>Uzdevumu uzraudzība</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.subtitle" resname="orchestrator.subtitle">
+        <source>Demonstration view of the global queue.</source>
+        <target>Globālās rindas demonstrācijas skats.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.waiting" resname="orchestrator.waiting">
+        <source>Waiting</source>
+        <target>Gaida</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progressing" resname="orchestrator.progressing">
+        <source>In progress</source>
+        <target>Notiek</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.ended" resname="orchestrator.ended">
+        <source>Completed</source>
+        <target>Pabeigtie</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.active" resname="orchestrator.active">
+        <source>Maximum active jobs</source>
+        <target>Maksimālais aktīvo uzdevumu skaits</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.queue" resname="orchestrator.queue">
+        <source>Demonstration queue</source>
+        <target>Demonstrācijas rinda</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.id" resname="orchestrator.id">
+        <source>Identifier</source>
+        <target>Identifikators</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.producer" resname="orchestrator.producer">
+        <source>Producer</source>
+        <target>Producents</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.type" resname="orchestrator.type">
+        <source>Type</source>
+        <target>Veids</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progress" resname="orchestrator.progress">
+        <source>Progress</source>
+        <target>Progress</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.limit" resname="orchestrator.limit">
+        <source>Simulated limit: one active job.</source>
+        <target>Simulēts ierobežojums: viens aktīvs uzdevums.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.api" resname="orchestrator.api">
+        <source>Demonstration data (JSON)</source>
+        <target>Demonstrācijas dati (JSON)</target>
+      </trans-unit>
+      <trans-unit id="lab.title" resname="lab.title">
+        <source>Expertise laboratory</source>
+        <target>Analīzes laboratorija</target>
+      </trans-unit>
+      <trans-unit id="lab.subtitle" resname="lab.subtitle">
+        <source>Overview of analysis phases and demonstration items.</source>
+        <target>Analīzes posmu un demonstrācijas elementu pārskats.</target>
+      </trans-unit>
+      <trans-unit id="lab.pipeline" resname="lab.pipeline">
+        <source>Analysis pipeline</source>
+        <target>Analīzes cauruļvads</target>
+      </trans-unit>
+      <trans-unit id="lab.catalogue" resname="lab.catalogue">
+        <source>Work catalogue</source>
+        <target>Darba katalogs</target>
+      </trans-unit>
+      <trans-unit id="lab.note" resname="lab.note">
+        <source>Displayed phases and states are static examples.</source>
+        <target>Rādītie posmi un statusi ir statiski piemēri.</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.profile" resname="lab.phase.profile">
+        <source>Music profile</source>
+        <target>Mūzikas profils</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.stems" resname="lab.phase.stems">
+        <source>Stem separation</source>
+        <target>Ierakstu atdalīšana</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.chords" resname="lab.phase.chords">
+        <source>Harmonic analysis</source>
+        <target>Harmoniskā analīze</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.lyrics" resname="lab.phase.lyrics">
+        <source>Lyrics analysis</source>
+        <target>Tekstu analīze</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ok" resname="common.ended_ok">
+        <source>Completed · OK</source>
+        <target>Pabeigts · OK</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ko" resname="common.ended_ko">
+        <source>Completed · Error</source>
+        <target>Pabeigts · Kļūda</target>
+      </trans-unit>
+      <trans-unit id="login.title" resname="login.title">
+        <source>EZStudio — Sign in</source>
+        <target>EZStudio — Pieteikšanās</target>
+      </trans-unit>
+      <trans-unit id="login.eyebrow" resname="login.eyebrow">
+        <source>EZSTUDIO</source>
+        <target>EZSTUDIO</target>
+      </trans-unit>
+      <trans-unit id="login.heading" resname="login.heading">
+        <source>Sign in</source>
+        <target>Pieteikties</target>
+      </trans-unit>
+      <trans-unit id="login.email" resname="login.email">
+        <source>Email</source>
+        <target>E-pasts</target>
+      </trans-unit>
+      <trans-unit id="login.password" resname="login.password">
+        <source>Password</source>
+        <target>Parole</target>
+      </trans-unit>
+      <trans-unit id="login.submit" resname="login.submit">
+        <source>Sign in</source>
+        <target>Pieteikties</target>
+      </trans-unit>
+      <trans-unit id="login.separator" resname="login.separator">
+        <source>or</source>
+        <target>vai</target>
+      </trans-unit>
+      <trans-unit id="login.google" resname="login.google">
+        <source>Continue with Google</source>
+        <target>Turpināt ar Google</target>
+      </trans-unit>
+      <trans-unit id="login.signup" resname="login.signup">
+        <source>Registration coming soon</source>
+        <target>Reģistrācija drīzumā</target>
+      </trans-unit>
+      <trans-unit id="login.mock" resname="login.mock">
+        <source>Sign-in will be available soon.</source>
+        <target>Pieteikšanās drīz būs pieejama.</target>
+      </trans-unit>
+      <trans-unit id="login.google_unavailable" resname="login.google_unavailable">
+        <source>Google sign-in will be available soon.</source>
+        <target>Pieteikšanās ar Google drīz būs pieejama.</target>
+      </trans-unit>
+      <trans-unit id="login.show_password" resname="login.show_password">
+        <source>Show password</source>
+        <target>Rādīt paroli</target>
+      </trans-unit>
+      <trans-unit id="login.hide_password" resname="login.hide_password">
+        <source>Hide password</source>
+        <target>Slēpt paroli</target>
+      </trans-unit>
+      <trans-unit id="login.back" resname="login.back">
+        <source>Back to home</source>
+        <target>Atpakaļ uz sākumu</target>
+      </trans-unit>
+      <trans-unit id="nav.main" resname="nav.main">
+        <source>Main navigation</source>
+        <target>Galvenā navigācija</target>
+      </trans-unit>
+      <trans-unit id="auth.logout" resname="auth.logout">
+        <source>Sign out</source>
+        <target>Izrakstīties</target>
+      </trans-unit>
+      <trans-unit id="login.identifier" resname="login.identifier">
+        <source>Email or username</source>
+        <target>E-pasts vai lietotājvārds</target>
+      </trans-unit>
+      <trans-unit id="login.remember" resname="login.remember">
+        <source>Remember me</source>
+        <target>Atcerēties mani</target>
+      </trans-unit>
+      <trans-unit id="login.sso_label" resname="login.sso_label">
+        <source>Upcoming SSO providers</source>
+        <target>Gaidošie SSO pakalpojumu sniedzēji</target>
+      </trans-unit>
+      <trans-unit id="login.coming_soon" resname="login.coming_soon">
+        <source>Coming soon</source>
+        <target>Drīzumā</target>
+      </trans-unit>
+      <trans-unit id="login.signup_disabled" resname="login.signup_disabled">
+        <source>Registration disabled.</source>
+        <target>Reģistrācija ir atspējota.</target>
+      </trans-unit>
+      <trans-unit id="setup.title" resname="setup.title">
+        <source>EZStudio — Administrator setup</source>
+        <target>EZStudio — Administratora iestatīšana</target>
+      </trans-unit>
+      <trans-unit id="setup.heading" resname="setup.heading">
+        <source>Create the administrator account</source>
+        <target>Izveidot administratora kontu</target>
+      </trans-unit>
+      <trans-unit id="setup.password" resname="setup.password">
+        <source>Password (8 characters minimum)</source>
+        <target>Parole (vismaz 8 rakstzīmes)</target>
+      </trans-unit>
+      <trans-unit id="setup.confirm" resname="setup.confirm">
+        <source>Confirm password</source>
+        <target>Apstiprināt paroli</target>
+      </trans-unit>
+      <trans-unit id="setup.submit" resname="setup.submit">
+        <source>Create the administrator account</source>
+        <target>Izveidot administratora kontu</target>
+      </trans-unit>
+      <trans-unit id="setup.note" resname="setup.note">
+        <source>Setup is reserved for the first administrator.</source>
+        <target>Iestatīšana ir paredzēta pirmajam administratoram.</target>
+      </trans-unit>
+      <trans-unit id="setup.complete" resname="setup.complete">
+        <source>Administrator account created. Sign in.</source>
+        <target>Administratora konts ir izveidots. Piesakieties.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

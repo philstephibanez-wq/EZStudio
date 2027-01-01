@@ -18,7 +18,10 @@ final class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
         }
         $request->getSession()->remove('_security.main.target_path');
         $route = in_array('ROLE_ADMIN', $token->getRoleNames(), true) ? 'orchestrator_home' : 'catalogue';
-        return new RedirectResponse($this->urlGenerator->generate($route, ['_locale' => (string) $request->attributes->get('_locale', 'fr')]));
+        return new RedirectResponse($this->urlGenerator->generate(
+            $route,
+            ['_locale' => $request->getLocale()]
+        ));
     }
     private function isSafeLocalTarget(Request $request, string $target): bool
     {

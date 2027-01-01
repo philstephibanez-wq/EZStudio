@@ -12,13 +12,13 @@ Valider la structure monosite Symfony et les interfaces publiques et administrat
 - `Lab` : interface de laboratoire et endpoint JSON fictif.
 - `Shared` : données fictives et traduction des interfaces.
 
-Chaque espace possède ses contrôleurs et ses templates. Le layout Twig est partagé. Les styles globaux applicatifs sont isolés dans `public/css/ezstudio.css`; l’accueil public utilise `public/css/public-site.css`.
+Chaque espace possède ses contrôleurs et ses templates. Le layout Twig et le header `shared/_site_header.html.twig` sont partagés par toutes les pages, y compris l’authentification. Les styles globaux applicatifs sont isolés dans `public/css/ezstudio.css`; l’accueil public utilise `public/css/public-site.css`.
 
 ## Données et traduction
 
 `DemoDataProvider` expose des tableaux statiques de démonstration. Il ne lit aucune base de données et n'exécute aucun traitement.
 
-`TranslationCatalog` centralise les libellés français et anglais. `TranslationExtension` expose la fonction Twig `t()`.
+`config/locales.json` et `LocaleCatalog` centralisent les 24 locales officielles de l’UE, leurs autonymes et la regex de routage. Les messages utilisent le translator Symfony natif, des catalogues XLIFF dans `translations/` et le filtre Twig `trans`. FR/EN sont les références complètes ; les autres catalogues sont des brouillons à relire. Les replis `fr` puis `en` et les clés absentes sont visibles dans le panneau Translation du WebProfiler et dans les logs. Voir `docs/I18N.md`.
 
 ## Hors périmètre
 

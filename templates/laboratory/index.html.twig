@@ -1,22 +1,21 @@
 {% extends 'base.html.twig' %}
 {% block title %}Laboratory — EZStudio{% endblock %}
 {% block body %}
-{% include 'shared/_app_nav.html.twig' %}
 <main class="app-shell">
-    <div class="page-heading"><div><p class="eyebrow">{{ t('common.admin') }}</p><h1>Lab</h1><p>{{ t('lab.subtitle') }}</p></div><span class="status-chip">{{ t('common.demo') }}</span></div>
+    <div class="page-heading"><div><p class="eyebrow">{{ 'common.admin'|trans }}</p><h1>Lab</h1><p>{{ 'lab.subtitle'|trans }}</p></div><span class="status-chip">{{ 'common.demo'|trans }}</span></div>
     <section class="panel">
-        <div class="section-heading"><h2>{{ t('lab.pipeline') }}</h2></div>
+        <div class="section-heading"><h2>{{ 'lab.pipeline'|trans }}</h2></div>
         <div class="pipeline-grid">
             {% for phase in ['profile','stems','chords','lyrics'] %}
-            <article class="phase-card"><span class="phase-number">0{{ loop.index }}</span><strong>{{ t('common.phase.' ~ phase) }}</strong><small>{{ t('lab.phase.' ~ phase) }}</small></article>
+            <article class="phase-card"><span class="phase-number">0{{ loop.index }}</span><strong>{{ ('common.phase.' ~ phase)|trans }}</strong><small>{{ ('lab.phase.' ~ phase)|trans }}</small></article>
             {% endfor %}
         </div>
     </section>
     <section class="panel">
-        <div class="section-heading"><h2>{{ t('lab.catalogue') }}</h2><p>{{ t('lab.note') }}</p></div>
-        <div class="table-scroll"><table><thead><tr><th>{{ t('common.song') }}</th><th>PROFILE</th><th>STEMS</th><th>CHORDS</th><th>LYRICS</th></tr></thead>
-        <tbody>{% for song in songs %}<tr><td><strong>{{ song.title }}</strong><small>{{ song.artist }}</small></td>{% for phase in ['profile','stems','chords','lyrics'] %}<td><span class="state state-{{ song[phase] }}">{{ t('common.' ~ (song[phase] == 'progressing' ? 'progress' : song[phase])) }}</span></td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+        <div class="section-heading"><h2>{{ 'lab.catalogue'|trans }}</h2><p>{{ 'lab.note'|trans }}</p></div>
+        <div class="table-scroll"><table><thead><tr><th>{{ 'common.song'|trans }}</th><th>{{ 'common.phase.profile'|trans }}</th><th>{{ 'common.phase.stems'|trans }}</th><th>{{ 'common.phase.chords'|trans }}</th><th>{{ 'common.phase.lyrics'|trans }}</th></tr></thead>
+        <tbody>{% for song in songs %}<tr><td><strong>{{ song.title }}</strong><small>{{ song.artist }}</small></td>{% for phase in ['profile','stems','chords','lyrics'] %}<td><span class="state state-{{ song[phase] }}">{{ ('common.' ~ (song[phase] == 'progressing' ? 'progress' : song[phase]))|trans }}</span></td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
     </section>
-    <p class="api-link"><a href="{{ path('api_laboratory_jobs') }}" target="_blank" rel="noreferrer">{{ t('orchestrator.api') }} ↗</a></p>
+    <p class="api-link"><a href="{{ path('api_laboratory_jobs') }}" target="_blank" rel="noreferrer">{{ 'orchestrator.api'|trans }} ↗</a></p>
 </main>
 {% endblock %}

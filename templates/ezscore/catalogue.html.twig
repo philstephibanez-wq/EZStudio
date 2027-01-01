@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Catalogue | EZScore{% endblock %}
+{% block title %}{{ 'catalogue.page_title'|trans }}{% endblock %}
 
 {% block body %}
 <link rel="stylesheet" href="{{ asset('css/ezstudio-mocks.css') }}">
@@ -8,35 +8,35 @@
     <header class="ezs-page-header">
         <div>
             <div class="ezs-eyebrow">EZSTUDIO / EZSCORE</div>
-            <h1>Catalogue musical</h1>
-            <p>Bibliothèque des morceaux et de leurs informations éditoriales.</p>
+            <h1>{{ 'catalogue.musical'|trans }}</h1>
+            <p>{{ 'catalogue.library'|trans }}</p>
         </div>
-        <span class="ezs-state ezs-state-demo">MODE DÉMONSTRATION</span>
+        <span class="ezs-state ezs-state-demo">{{ 'common.demo'|trans }}</span>
     </header>
 
     <section class="ezs-section">
         <div class="ezs-catalogue-toolbar">
-            <label class="ezs-search">Rechercher
-                <input id="ezs-song-search" type="search" placeholder="Titre ou interprète…" autocomplete="off">
+            <label class="ezs-search">{{ 'catalogue.search'|trans }}
+                <input id="ezs-song-search" type="search" placeholder="{{ 'catalogue.search_placeholder'|trans }}" autocomplete="off">
             </label>
-            <label class="ezs-filter">Trier par
+            <label class="ezs-filter">{{ 'catalogue.sort'|trans }}
                 <select id="ezs-song-sort">
-                    <option value="title">Titre</option>
-                    <option value="artist">Interprète</option>
+                    <option value="title">{{ 'catalogue.title_label'|trans }}</option>
+                    <option value="artist">{{ 'catalogue.artist_label'|trans }}</option>
                 </select>
             </label>
         </div>
         <div class="ezs-song-list" id="ezs-song-list">
             {% for song in songs|default([]) %}
-                {% set title = song.title|default('Titre non renseigné') %}
-                {% set artist = song.artist|default('Interprète non renseigné') %}
+                {% set title = song.title|default('catalogue.unknown_title'|trans) %}
+                {% set artist = song.artist|default('catalogue.unknown_artist'|trans) %}
                 <article class="ezs-song" data-title="{{ title|lower|e('html_attr') }}" data-artist="{{ artist|lower|e('html_attr') }}">
                     <div class="ezs-song-cover" aria-hidden="true">{{ title|slice(0, 1)|upper }}</div>
                     <div class="ezs-song-meta">
                         <h2>{{ title }}</h2>
                         <p>{{ artist }}</p>
                         <div class="ezs-song-sub">
-                            {% if song.author|default('') %}Auteur : {{ song.author }}{% endif %}
+                            {% if song.author|default('') %}{{ 'catalogue.author'|trans }} : {{ song.author }}{% endif %}
                             {% if song.status|default('') %}<span class="ezs-song-status">{{ song.status }}</span>{% endif %}
                         </div>
                     </div>
@@ -44,12 +44,12 @@
                 </article>
             {% else %}
                 <div class="ezs-empty">
-                    <h2>Votre catalogue est prêt</h2>
-                    <p>Aucun morceau n’est encore présent dans cette démonstration.</p>
+                    <h2>{{ 'catalogue.ready'|trans }}</h2>
+                    <p>{{ 'catalogue.empty'|trans }}</p>
                 </div>
             {% endfor %}
         </div>
-        <p class="ezs-note">Catalogue de consultation. Les commandes de modification, de traitement audio et d’analyse ne sont pas incluses dans ce mock.</p>
+        <p class="ezs-note">{{ 'catalogue.read_only_note'|trans }}</p>
     </section>
 </div>
 <script>
@@ -64,7 +64,7 @@
         var key = sort.value;
         var items = Array.prototype.slice.call(list.querySelectorAll('.ezs-song'));
         items.sort(function (a, b) {
-            return (a.dataset[key] || '').localeCompare(b.dataset[key] || '', 'fr', { sensitivity: 'base' });
+            return (a.dataset[key] || '').localeCompare(b.dataset[key] || '', {{ app.request.locale|json_encode|raw }}, { sensitivity: 'base' });
         });
         items.forEach(function (item) {
             var match = (item.dataset.title + ' ' + item.dataset.artist).indexOf(query) !== -1;

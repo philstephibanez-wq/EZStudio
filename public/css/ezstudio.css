@@ -55,6 +55,95 @@ body.ezs-app {
     outline-offset: 3px;
 }
 
+/* Shared site header, including authentication and future signup pages. */
+.public-header {
+    display: flex;
+    min-width: 0;
+    min-height: 88px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 14px var(--public-gutter, clamp(16px, 4vw, 28px));
+    border-bottom: 1px solid #303946;
+    background: #171b22;
+}
+.public-header > * { min-width: 0; }
+.public-brand {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+}
+.public-brand img {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+.public-brand strong {
+    font-size: clamp(18px, 2vw, 23px);
+    letter-spacing: -.5px;
+}
+.public-brand span {
+    color: #aab4c0;
+    font-size: 12px;
+}
+.public-header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.public-header-actions > .button { flex: 0 0 auto; }
+.public-header-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+}
+.public-header-nav a {
+    color: var(--ez-text, #edf3f8);
+    font-size: 13px;
+    text-decoration: none;
+}
+.button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+.button-primary {
+    background: var(--public-blue, #12a9e3);
+    color: #06131d;
+}
+
+@media (max-width: 520px) {
+    .public-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 12px;
+        padding-block: 12px;
+    }
+    .public-brand { gap: 8px; }
+    .public-brand span { display: none; }
+    .public-header-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
 .app-header {
     display: flex;
     min-height: 72px;
@@ -369,7 +458,6 @@ body.ezs-app {
     font-size: 12px;
 }
 
-
 /* Shared language selector, aligned with the EZStudio dark-blue/cyan palette. */
 .language-menu {
     position: relative;
@@ -422,8 +510,11 @@ body.ezs-app {
     top: calc(100% + 6px);
     right: 0;
     z-index: 50;
-    width: max(100%, 184px);
-    overflow: hidden;
+    width: max(100%, 260px);
+    max-width: calc(100vw - 2rem);
+    max-height: min(70vh, 32rem);
+    overflow: auto;
+    overscroll-behavior: contain;
     border: 1px solid var(--ez-line, #2a3949);
     border-radius: 9px;
     background: var(--ez-bg, #0b111b);
@@ -448,6 +539,19 @@ body.ezs-app {
 .language-menu__option.is-current {
     background: #123448;
     color: var(--ez-text, #edf3f8);
+}
+.language-menu__code {
+    margin-left: auto;
+    color: var(--ez-muted, #9aaabd);
+    font-size: 12px;
+}
+.language-menu__notice {
+    margin: 0;
+    padding: 10px 12px;
+    border-top: 1px solid var(--ez-line, #2a3949);
+    color: var(--ez-muted, #9aaabd);
+    font-size: 12px;
+    line-height: 1.4;
 }
 .language-menu__trigger:hover { border-color: var(--ez-accent, #65d0d8); }
 .language-menu__trigger:focus-visible,

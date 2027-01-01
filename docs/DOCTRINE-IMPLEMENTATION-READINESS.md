@@ -133,14 +133,14 @@ Avant de créer les entités ACL :
 
 La langue est une préoccupation de présentation et de session, pas un axe de partitionnement des données.
 
-- Une seule base SQLite partagée par Public Site, EZScore, Orchestrator et Laboratory.
-- La locale Symfony est portée par la requête/session et, pour les utilisateurs authentifiés, peut être persistée dans `User.locale`.
-- Les locales initiales sont `fr` et `en`.
-- Les messages applicatifs doivent être externalisés dans les catalogues Symfony (`translations/messages.fr.yaml`, `translations/messages.en.yaml`, et domaines dédiés si nécessaire).
-- Les routes localisées doivent fixer la locale de requête de manière explicite et cohérente ; le choix de langue ne doit jamais sélectionner une autre base.
-- La locale utilisateur est une préférence ; elle ne doit pas être confondue avec les droits, l'identité ou le périmètre des données.
+- Une seule base PostgreSQL partagée par Public Site, EZScore, Orchestrator et Laboratory.
+- Les 24 locales officielles de l’UE sont déclarées dans `config/locales.json` et lues par `LocaleCatalog` ; la locale par défaut est `fr`.
+- La locale de l’URL est la source de vérité. `/` ne fait que rediriger vers la locale par défaut ; les routes legacy ont été supprimées et les API restent non localisées.
+- Le translator Symfony natif charge les catalogues XLIFF de `translations/` et les templates utilisent le filtre `trans`. FR/EN contiennent 135 clés de référence ; les 22 brouillons en contiennent 90.
+- Les replis `fr` puis `en` sont configurés dans `config/packages/translation.yaml`. Les états Defined, Fallback et Missing sont visibles dans le WebProfiler et les logs ; aucun marqueur HTML maison n’est utilisé.
+- `User.locale` est une préférence validée contre le registre ; elle ne doit pas être confondue avec les droits, l'identité ou le périmètre des données.
 
-État constaté dans le dépôt : `TranslationCatalog` contient encore des tableaux PHP statiques FR/EN ; le composant Symfony Translation n'est pas déclaré dans les dépendances directes de `composer.json` et aucun catalogue Symfony YAML n'a été trouvé. La migration vers les catalogues Symfony devra être un incrément i18n distinct, sans couplage avec la migration SQLite.
+Le composant `symfony/translation` est déclaré dans `composer.json` et `TranslationBundle` est enregistré pour tous les environnements. Le contrat complet est dans `docs/I18N.md`.
 
 
 ## 9. Entités Doctrine et formulaires Symfony

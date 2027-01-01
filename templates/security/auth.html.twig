@@ -4,7 +4,7 @@
 {% block stylesheets %}<link rel="stylesheet" href="{{ asset('css/ezs-auth-onboarding.css') }}">{% endblock %}
 {% block body %}
 <header class="ezs-auth-header">
-  <a class="ezs-auth-brand" href="{{ path('app_home') }}"><span class="ezs-auth-mark">▮▮▮</span><strong><span>EZ</span>Studio</strong></a>
+  <a class="ezs-auth-brand" href="{{ path('home', {'_locale': app.request.locale}) }}"><span class="ezs-auth-mark">▮▮▮</span><strong><span>EZ</span>Studio</strong></a>
   <span class="ezs-auth-tagline">Plateforme d’analyse et de production musicale</span>
   <span class="ezs-auth-mode">{{ is_first_admin ? 'Installation initiale' : 'Espace sécurisé' }}</span>
 </header>
@@ -16,7 +16,7 @@
     <p>{{ is_first_admin ? 'Initialisez EZStudio en créant le premier compte administrateur. Il disposera des droits complets sur la plateforme.' : 'Connectez-vous avec votre compte EZStudio pour accéder à vos espaces de travail.' }}</p>
   </div></div>
   {% if error|default(null) %}<div class="ezs-auth-alert" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>{% endif %}
-  <form class="ezs-auth-form" method="post" action="{{ path(is_first_admin ? 'app_first_admin_setup' : 'app_login') }}">
+  <form class="ezs-auth-form" method="post" action="{{ path(is_first_admin ? 'app_first_admin_setup' : 'app_login', {'_locale': app.request.locale}) }}">
     <input type="hidden" name="_token" value="{{ csrf_token(is_first_admin ? 'first_admin_setup' : 'authenticate') }}">
     <label for="auth-email">Adresse e-mail</label>
     <input id="auth-email" class="ezs-auth-input" name="_username" type="email" autocomplete="email" required value="{{ last_username|default('') }}" placeholder="admin@exemple.fr">

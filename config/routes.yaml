@@ -42,10 +42,6 @@ locale_entry:
     resource: ../src/Controller/LocaleEntryController.php
     type: attribute
 
-legacy_locale_redirects:
-    resource: ../src/Controller/LegacyLocaleRedirectController.php
-    type: attribute
-
 security:
     resource: security.route_loader
     type: service
