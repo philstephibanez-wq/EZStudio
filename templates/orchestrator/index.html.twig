@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Orchestrator — Infrastructure | EZStudio{% endblock %}
+{% block title %}{{ 'orchestrator.page_title'|trans }}{% endblock %}
 
 {% block body %}
 <link rel="stylesheet" href="{{ asset('css/ezstudio-mocks.css') }}">
@@ -8,42 +8,42 @@
     <header class="ezs-page-header">
         <div>
             <div class="ezs-eyebrow">EZSTUDIO / ORCHESTRATOR</div>
-            <h1>Infrastructure</h1>
-            <p>Vue d’ensemble des environnements et de leur configuration déclarée.</p>
+            <h1>{{ 'orchestrator.infrastructure'|trans }}</h1>
+            <p>{{ 'orchestrator.environment_overview'|trans }}</p>
         </div>
-        <span class="ezs-state ezs-state-demo">MODE DÉMONSTRATION</span>
+        <span class="ezs-state ezs-state-demo">{{ 'common.demo'|trans }}</span>
     </header>
 
     <section class="ezs-section">
         <div class="ezs-section-heading">
-            <div><h2>Environnements</h2><p>Informations statiques de présentation — aucune sonde ni commande distante.</p></div>
+            <div><h2>{{ 'orchestrator.environments'|trans }}</h2><p>{{ 'orchestrator.environments_help'|trans }}</p></div>
         </div>
         <div class="ezs-environment-grid">
             <article class="ezs-panel">
-                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-dev">DEV</span><h3>EZStudio Development</h3></div><span class="ezs-state ezs-state-info">Déclaré</span></div>
+                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-dev">DEV</span><h3>EZStudio Development</h3></div><span class="ezs-state ezs-state-info">{{ 'orchestrator.declared'|trans }}</span></div>
                 <dl class="ezs-details">
-                    <div><dt>Application</dt><dd>EZStudio</dd></div>
-                    <div><dt>Environnement</dt><dd>Développement</dd></div>
-                    <div><dt>Exposition</dt><dd>Locale / privée</dd></div>
-                    <div><dt>Gestion</dt><dd>Configuration manuelle</dd></div>
+                    <div><dt>{{ 'orchestrator.application'|trans }}</dt><dd>EZStudio</dd></div>
+                    <div><dt>{{ 'orchestrator.environment'|trans }}</dt><dd>{{ 'orchestrator.development'|trans }}</dd></div>
+                    <div><dt>{{ 'orchestrator.exposure'|trans }}</dt><dd>{{ 'orchestrator.local_private'|trans }}</dd></div>
+                    <div><dt>{{ 'orchestrator.management'|trans }}</dt><dd>{{ 'orchestrator.manual_config'|trans }}</dd></div>
                 </dl>
             </article>
             <article class="ezs-panel">
-                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-prod">PROD</span><h3>EZStudio Production</h3></div><span class="ezs-state ezs-state-info">Déclaré</span></div>
+                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-prod">PROD</span><h3>EZStudio Production</h3></div><span class="ezs-state ezs-state-info">{{ 'orchestrator.declared'|trans }}</span></div>
                 <dl class="ezs-details">
-                    <div><dt>Application</dt><dd>EZStudio</dd></div>
-                    <div><dt>Environnement</dt><dd>Production</dd></div>
-                    <div><dt>Exposition</dt><dd>Selon configuration</dd></div>
-                    <div><dt>Gestion</dt><dd>Configuration manuelle</dd></div>
+                    <div><dt>{{ 'orchestrator.application'|trans }}</dt><dd>EZStudio</dd></div>
+                    <div><dt>{{ 'orchestrator.environment'|trans }}</dt><dd>{{ 'orchestrator.production'|trans }}</dd></div>
+                    <div><dt>{{ 'orchestrator.exposure'|trans }}</dt><dd>{{ 'orchestrator.according_config'|trans }}</dd></div>
+                    <div><dt>{{ 'orchestrator.management'|trans }}</dt><dd>{{ 'orchestrator.manual_config'|trans }}</dd></div>
                 </dl>
             </article>
             <article class="ezs-panel">
-                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-lab">LAB</span><h3>EZStudio Laboratory</h3></div><span class="ezs-state ezs-state-info">Déclaré</span></div>
+                <div class="ezs-panel-head"><div><span class="ezs-tag ezs-tag-lab">LAB</span><h3>EZStudio Laboratory</h3></div><span class="ezs-state ezs-state-info">{{ 'orchestrator.declared'|trans }}</span></div>
                 <dl class="ezs-details">
-                    <div><dt>Application</dt><dd>Laboratory</dd></div>
-                    <div><dt>Environnement</dt><dd>Recherche / analyse</dd></div>
-                    <div><dt>Exposition</dt><dd>Interne</dd></div>
-                    <div><dt>Gestion</dt><dd>Configuration manuelle</dd></div>
+                    <div><dt>{{ 'orchestrator.application'|trans }}</dt><dd>Laboratory</dd></div>
+                    <div><dt>{{ 'orchestrator.environment'|trans }}</dt><dd>{{ 'orchestrator.research_analysis'|trans }}</dd></div>
+                    <div><dt>{{ 'orchestrator.exposure'|trans }}</dt><dd>{{ 'orchestrator.internal'|trans }}</dd></div>
+                    <div><dt>{{ 'orchestrator.management'|trans }}</dt><dd>{{ 'orchestrator.manual_config'|trans }}</dd></div>
                 </dl>
             </article>
         </div>
@@ -51,17 +51,17 @@
 
     <section class="ezs-section">
         <div class="ezs-section-heading">
-            <div><h2>Inventaire matériel</h2><p>Exemple de fiche d’inventaire déclaratif. Les valeurs sont à renseigner depuis la configuration de l’installation.</p></div>
-            <span class="ezs-state ezs-state-neutral">Sans télémétrie</span>
+            <div><h2>{{ 'orchestrator.hardware_inventory'|trans }}</h2><p>{{ 'orchestrator.hardware_help'|trans }}</p></div>
+            <span class="ezs-state ezs-state-neutral">{{ 'orchestrator.no_telemetry'|trans }}</span>
         </div>
         <div class="ezs-hardware-grid">
-            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">CPU</span><div><h3>Processeur</h3><p>Modèle et nombre de cœurs à renseigner</p></div></article>
-            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">GPU</span><div><h3>Accélérateur graphique</h3><p>Modèle et mémoire vidéo à renseigner</p></div></article>
-            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">RAM</span><div><h3>Mémoire</h3><p>Capacité installée à renseigner</p></div></article>
-            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">SSD</span><div><h3>Stockage</h3><p>Volumes et capacités à renseigner</p></div></article>
-            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">OS</span><div><h3>Système</h3><p>Distribution et version à renseigner</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">CPU</span><div><h3>{{ 'orchestrator.processor'|trans }}</h3><p>{{ 'orchestrator.processor_help'|trans }}</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">GPU</span><div><h3>{{ 'orchestrator.gpu'|trans }}</h3><p>{{ 'orchestrator.gpu_help'|trans }}</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">RAM</span><div><h3>{{ 'orchestrator.memory'|trans }}</h3><p>{{ 'orchestrator.memory_help'|trans }}</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">SSD</span><div><h3>{{ 'orchestrator.storage'|trans }}</h3><p>{{ 'orchestrator.storage_help'|trans }}</p></div></article>
+            <article class="ezs-panel ezs-hardware-item"><span class="ezs-hardware-icon">OS</span><div><h3>{{ 'orchestrator.system'|trans }}</h3><p>{{ 'orchestrator.system_help'|trans }}</p></div></article>
         </div>
-        <p class="ezs-note">Cette page ne collecte aucune mesure. Aucun agent, endpoint de supervision, polling, contrôle de processus ou sonde GPU n’est intégré.</p>
+        <p class="ezs-note">{{ 'orchestrator.no_metrics'|trans }}</p>
     </section>
 </div>
 {% endblock %}

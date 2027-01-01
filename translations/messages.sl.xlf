@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="sl" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="nav.home" resname="nav.home">
+        <source>Home</source>
+        <target>Domov</target>
+      </trans-unit>
+      <trans-unit id="nav.catalogue" resname="nav.catalogue">
+        <source>EZScore</source>
+        <target>EZScore</target>
+      </trans-unit>
+      <trans-unit id="nav.orchestrator" resname="nav.orchestrator">
+        <source>Orchestrator</source>
+        <target>Orchestrator</target>
+      </trans-unit>
+      <trans-unit id="nav.lab" resname="nav.lab">
+        <source>Lab</source>
+        <target>Laboratorij</target>
+      </trans-unit>
+      <trans-unit id="nav.language" resname="nav.language">
+        <source>Language</source>
+        <target>Jezik</target>
+      </trans-unit>
+      <trans-unit id="home.title" resname="home.title">
+        <source>EZStudio — Your songs come to life</source>
+        <target>EZStudio — Vaše pesmi oživijo</target>
+      </trans-unit>
+      <trans-unit id="home.notice" resname="home.notice">
+        <source>Website under development — EZStudio is being finalized. Existing accounts will be able to sign in soon.</source>
+        <target>Spletno mesto v razvoju — EZStudio se zaključuje. Obstoječi računi se bodo kmalu lahko prijavili.</target>
+      </trans-unit>
+      <trans-unit id="home.kicker" resname="home.kicker">
+        <source>PLAY · SING · SHARE</source>
+        <target>IGRAJTE · POJTE · DELITE</target>
+      </trans-unit>
+      <trans-unit id="home.heading" resname="home.heading">
+        <source>Your songs&lt;br&gt;come to life.</source>
+        <target>Vaše pesmi&lt;br&gt;oživijo.</target>
+      </trans-unit>
+      <trans-unit id="home.description" resname="home.description">
+        <source>Explore published tracks and discover EZStudio. Organize your music with playlists and groups.</source>
+        <target>Raziščite objavljene skladbe in odkrijte EZStudio. Organizirajte glasbo v sezname predvajanja in skupine.</target>
+      </trans-unit>
+      <trans-unit id="home.signin" resname="home.signin">
+        <source>Sign in</source>
+        <target>Prijava</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke" resname="home.feature.karaoke">
+        <source>Full karaoke</source>
+        <target>Popolna karaoka</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke.desc" resname="home.feature.karaoke.desc">
+        <source>Lyrics, chords and synchronization throughout each song.</source>
+        <target>Besedila, akordi in sinhronizacija skozi celotno pesem.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3" resname="home.feature.mp3">
+        <source>MP3 playback</source>
+        <target>Predvajanje MP3</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3.desc" resname="home.feature.mp3.desc">
+        <source>Find and listen to published tracks.</source>
+        <target>Poiščite in poslušajte objavljene skladbe.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups" resname="home.feature.groups">
+        <source>Playlists and groups</source>
+        <target>Seznami predvajanja in skupine</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups.desc" resname="home.feature.groups.desc">
+        <source>Organize your songs and share your selections.</source>
+        <target>Organizirajte pesmi in delite svoje izbore.</target>
+      </trans-unit>
+      <trans-unit id="home.music" resname="home.music">
+        <source>Music</source>
+        <target>Glasba</target>
+      </trans-unit>
+      <trans-unit id="home.music.desc" resname="home.music.desc">
+        <source>Browse published songs. The public demonstration is limited to 20 seconds.</source>
+        <target>Brskajte po objavljenih pesmih. Javna predstavitev je omejena na 20 sekund.</target>
+      </trans-unit>
+      <trans-unit id="common.admin" resname="common.admin">
+        <source>ADMINISTRATION · DEMONSTRATION</source>
+        <target>ADMINISTRACIJA · PREDSTAVITEV</target>
+      </trans-unit>
+      <trans-unit id="common.demo" resname="common.demo">
+        <source>DEMONSTRATION</source>
+        <target>PREDSTAVITEV</target>
+      </trans-unit>
+      <trans-unit id="common.mock" resname="common.mock">
+        <source>Fictional data, presentation only.</source>
+        <target>Izmišljeni podatki, samo za predstavitev.</target>
+      </trans-unit>
+      <trans-unit id="common.song" resname="common.song">
+        <source>Song</source>
+        <target>Pesem</target>
+      </trans-unit>
+      <trans-unit id="common.artist" resname="common.artist">
+        <source>Artist</source>
+        <target>Izvajalec</target>
+      </trans-unit>
+      <trans-unit id="common.status" resname="common.status">
+        <source>Status</source>
+        <target>Stanje</target>
+      </trans-unit>
+      <trans-unit id="common.phase.profile" resname="common.phase.profile">
+        <source>PROFILE</source>
+        <target>PROFIL</target>
+      </trans-unit>
+      <trans-unit id="common.phase.stems" resname="common.phase.stems">
+        <source>STEMS</source>
+        <target>STEMS</target>
+      </trans-unit>
+      <trans-unit id="common.phase.chords" resname="common.phase.chords">
+        <source>CHORDS</source>
+        <target>AKORDI</target>
+      </trans-unit>
+      <trans-unit id="common.phase.lyrics" resname="common.phase.lyrics">
+        <source>LYRICS</source>
+        <target>BESEDILA</target>
+      </trans-unit>
+      <trans-unit id="common.ready" resname="common.ready">
+        <source>Ready</source>
+        <target>Pripravljeno</target>
+      </trans-unit>
+      <trans-unit id="common.waiting" resname="common.waiting">
+        <source>Waiting</source>
+        <target>Čakanje</target>
+      </trans-unit>
+      <trans-unit id="common.progress" resname="common.progress">
+        <source>In progress</source>
+        <target>V teku</target>
+      </trans-unit>
+      <trans-unit id="common.todo" resname="common.todo">
+        <source>To do</source>
+        <target>Opraviti</target>
+      </trans-unit>
+      <trans-unit id="common.open_api" resname="common.open_api">
+        <source>View demonstration JSON data</source>
+        <target>Ogled predstavitvenih podatkov JSON</target>
+      </trans-unit>
+      <trans-unit id="catalogue.title" resname="catalogue.title">
+        <source>EZScore catalogue</source>
+        <target>Katalog EZScore</target>
+      </trans-unit>
+      <trans-unit id="catalogue.subtitle" resname="catalogue.subtitle">
+        <source>Music catalogue and analysis overview.</source>
+        <target>Glasbeni katalog in pregled analiz.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.mine" resname="catalogue.mine">
+        <source>My songs</source>
+        <target>Moje pesmi</target>
+      </trans-unit>
+      <trans-unit id="catalogue.note" resname="catalogue.note">
+        <source>Fictional dataset for interface demonstration.</source>
+        <target>Izmišljen nabor podatkov za predstavitev vmesnika.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.title" resname="orchestrator.title">
+        <source>Job supervision</source>
+        <target>Nadzor opravil</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.subtitle" resname="orchestrator.subtitle">
+        <source>Demonstration view of the global queue.</source>
+        <target>Predstavitveni pogled globalne čakalne vrste.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.waiting" resname="orchestrator.waiting">
+        <source>Waiting</source>
+        <target>Čakanje</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progressing" resname="orchestrator.progressing">
+        <source>In progress</source>
+        <target>V teku</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.ended" resname="orchestrator.ended">
+        <source>Completed</source>
+        <target>Dokončano</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.active" resname="orchestrator.active">
+        <source>Maximum active jobs</source>
+        <target>Največ aktivnih opravil</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.queue" resname="orchestrator.queue">
+        <source>Demonstration queue</source>
+        <target>Predstavitvena čakalna vrsta</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.id" resname="orchestrator.id">
+        <source>Identifier</source>
+        <target>Identifikator</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.producer" resname="orchestrator.producer">
+        <source>Producer</source>
+        <target>Producent</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.type" resname="orchestrator.type">
+        <source>Type</source>
+        <target>Vrsta</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progress" resname="orchestrator.progress">
+        <source>Progress</source>
+        <target>Napredek</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.limit" resname="orchestrator.limit">
+        <source>Simulated limit: one active job.</source>
+        <target>Simulirana omejitev: eno aktivno opravilo.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.api" resname="orchestrator.api">
+        <source>Demonstration data (JSON)</source>
+        <target>Predstavitveni podatki (JSON)</target>
+      </trans-unit>
+      <trans-unit id="lab.title" resname="lab.title">
+        <source>Expertise laboratory</source>
+        <target>Analitični laboratorij</target>
+      </trans-unit>
+      <trans-unit id="lab.subtitle" resname="lab.subtitle">
+        <source>Overview of analysis phases and demonstration items.</source>
+        <target>Pregled faz analize in predstavitvenih elementov.</target>
+      </trans-unit>
+      <trans-unit id="lab.pipeline" resname="lab.pipeline">
+        <source>Analysis pipeline</source>
+        <target>Analitični cevovod</target>
+      </trans-unit>
+      <trans-unit id="lab.catalogue" resname="lab.catalogue">
+        <source>Work catalogue</source>
+        <target>Delovni katalog</target>
+      </trans-unit>
+      <trans-unit id="lab.note" resname="lab.note">
+        <source>Displayed phases and states are static examples.</source>
+        <target>Prikazane faze in stanja so statični primeri.</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.profile" resname="lab.phase.profile">
+        <source>Music profile</source>
+        <target>Glasbeni profil</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.stems" resname="lab.phase.stems">
+        <source>Stem separation</source>
+        <target>Ločevanje skladb</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.chords" resname="lab.phase.chords">
+        <source>Harmonic analysis</source>
+        <target>Harmonična analiza</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.lyrics" resname="lab.phase.lyrics">
+        <source>Lyrics analysis</source>
+        <target>Analiza besedil</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ok" resname="common.ended_ok">
+        <source>Completed · OK</source>
+        <target>Dokončano · OK</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ko" resname="common.ended_ko">
+        <source>Completed · Error</source>
+        <target>Dokončano · Napaka</target>
+      </trans-unit>
+      <trans-unit id="login.title" resname="login.title">
+        <source>EZStudio — Sign in</source>
+        <target>EZStudio — Prijava</target>
+      </trans-unit>
+      <trans-unit id="login.eyebrow" resname="login.eyebrow">
+        <source>EZSTUDIO</source>
+        <target>EZSTUDIO</target>
+      </trans-unit>
+      <trans-unit id="login.heading" resname="login.heading">
+        <source>Sign in</source>
+        <target>Prijava</target>
+      </trans-unit>
+      <trans-unit id="login.email" resname="login.email">
+        <source>Email</source>
+        <target>E-pošta</target>
+      </trans-unit>
+      <trans-unit id="login.password" resname="login.password">
+        <source>Password</source>
+        <target>Geslo</target>
+      </trans-unit>
+      <trans-unit id="login.submit" resname="login.submit">
+        <source>Sign in</source>
+        <target>Prijava</target>
+      </trans-unit>
+      <trans-unit id="login.separator" resname="login.separator">
+        <source>or</source>
+        <target>ali</target>
+      </trans-unit>
+      <trans-unit id="login.google" resname="login.google">
+        <source>Continue with Google</source>
+        <target>Nadaljuj z Google</target>
+      </trans-unit>
+      <trans-unit id="login.signup" resname="login.signup">
+        <source>Registration coming soon</source>
+        <target>Registracija kmalu</target>
+      </trans-unit>
+      <trans-unit id="login.mock" resname="login.mock">
+        <source>Sign-in will be available soon.</source>
+        <target>Prijava bo kmalu na voljo.</target>
+      </trans-unit>
+      <trans-unit id="login.google_unavailable" resname="login.google_unavailable">
+        <source>Google sign-in will be available soon.</source>
+        <target>Prijava z Google bo kmalu na voljo.</target>
+      </trans-unit>
+      <trans-unit id="login.show_password" resname="login.show_password">
+        <source>Show password</source>
+        <target>Pokaži geslo</target>
+      </trans-unit>
+      <trans-unit id="login.hide_password" resname="login.hide_password">
+        <source>Hide password</source>
+        <target>Skrij geslo</target>
+      </trans-unit>
+      <trans-unit id="login.back" resname="login.back">
+        <source>Back to home</source>
+        <target>Nazaj na domačo stran</target>
+      </trans-unit>
+      <trans-unit id="nav.main" resname="nav.main">
+        <source>Main navigation</source>
+        <target>Glavna navigacija</target>
+      </trans-unit>
+      <trans-unit id="auth.logout" resname="auth.logout">
+        <source>Sign out</source>
+        <target>Odjava</target>
+      </trans-unit>
+      <trans-unit id="login.identifier" resname="login.identifier">
+        <source>Email or username</source>
+        <target>E-pošta ali uporabniško ime</target>
+      </trans-unit>
+      <trans-unit id="login.remember" resname="login.remember">
+        <source>Remember me</source>
+        <target>Zapomni si me</target>
+      </trans-unit>
+      <trans-unit id="login.sso_label" resname="login.sso_label">
+        <source>Upcoming SSO providers</source>
+        <target>Prihajajoči ponudniki SSO</target>
+      </trans-unit>
+      <trans-unit id="login.coming_soon" resname="login.coming_soon">
+        <source>Coming soon</source>
+        <target>Kmalu</target>
+      </trans-unit>
+      <trans-unit id="login.signup_disabled" resname="login.signup_disabled">
+        <source>Registration disabled.</source>
+        <target>Registracija je onemogočena.</target>
+      </trans-unit>
+      <trans-unit id="setup.title" resname="setup.title">
+        <source>EZStudio — Administrator setup</source>
+        <target>EZStudio — Nastavitev skrbnika</target>
+      </trans-unit>
+      <trans-unit id="setup.heading" resname="setup.heading">
+        <source>Create the administrator account</source>
+        <target>Ustvari skrbniški račun</target>
+      </trans-unit>
+      <trans-unit id="setup.password" resname="setup.password">
+        <source>Password (8 characters minimum)</source>
+        <target>Geslo (najmanj 8 znakov)</target>
+      </trans-unit>
+      <trans-unit id="setup.confirm" resname="setup.confirm">
+        <source>Confirm password</source>
+        <target>Potrdi geslo</target>
+      </trans-unit>
+      <trans-unit id="setup.submit" resname="setup.submit">
+        <source>Create the administrator account</source>
+        <target>Ustvari skrbniški račun</target>
+      </trans-unit>
+      <trans-unit id="setup.note" resname="setup.note">
+        <source>Setup is reserved for the first administrator.</source>
+        <target>Nastavitev je namenjena prvemu skrbniku.</target>
+      </trans-unit>
+      <trans-unit id="setup.complete" resname="setup.complete">
+        <source>Administrator account created. Sign in.</source>
+        <target>Skrbniški račun je ustvarjen. Prijavite se.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="bg" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="nav.home" resname="nav.home">
+        <source>Home</source>
+        <target>Начало</target>
+      </trans-unit>
+      <trans-unit id="nav.catalogue" resname="nav.catalogue">
+        <source>EZScore</source>
+        <target>EZScore</target>
+      </trans-unit>
+      <trans-unit id="nav.orchestrator" resname="nav.orchestrator">
+        <source>Orchestrator</source>
+        <target>Orchestrator</target>
+      </trans-unit>
+      <trans-unit id="nav.lab" resname="nav.lab">
+        <source>Lab</source>
+        <target>Лаборатория</target>
+      </trans-unit>
+      <trans-unit id="nav.language" resname="nav.language">
+        <source>Language</source>
+        <target>Език</target>
+      </trans-unit>
+      <trans-unit id="home.title" resname="home.title">
+        <source>EZStudio — Your songs come to life</source>
+        <target>EZStudio — Вашите песни оживяват</target>
+      </trans-unit>
+      <trans-unit id="home.notice" resname="home.notice">
+        <source>Website under development — EZStudio is being finalized. Existing accounts will be able to sign in soon.</source>
+        <target>Уебсайт в разработка — EZStudio се финализира. Съществуващите акаунти скоро ще могат да влизат.</target>
+      </trans-unit>
+      <trans-unit id="home.kicker" resname="home.kicker">
+        <source>PLAY · SING · SHARE</source>
+        <target>ИГРАЖДАЙ · ПЕЙ · СПОДЕЛЯЙ</target>
+      </trans-unit>
+      <trans-unit id="home.heading" resname="home.heading">
+        <source>Your songs&lt;br&gt;come to life.</source>
+        <target>Вашите песни&lt;br&gt;оживяват.</target>
+      </trans-unit>
+      <trans-unit id="home.description" resname="home.description">
+        <source>Explore published tracks and discover EZStudio. Organize your music with playlists and groups.</source>
+        <target>Разгледайте публикуваните песни и открийте EZStudio. Организирайте музиката си с плейлисти и групи.</target>
+      </trans-unit>
+      <trans-unit id="home.signin" resname="home.signin">
+        <source>Sign in</source>
+        <target>Вход</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke" resname="home.feature.karaoke">
+        <source>Full karaoke</source>
+        <target>Пълно караоке</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke.desc" resname="home.feature.karaoke.desc">
+        <source>Lyrics, chords and synchronization throughout each song.</source>
+        <target>Текстове, акорди и синхронизация през цялата песен.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3" resname="home.feature.mp3">
+        <source>MP3 playback</source>
+        <target>MP3 възпроизвеждане</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3.desc" resname="home.feature.mp3.desc">
+        <source>Find and listen to published tracks.</source>
+        <target>Намерете и чуйте публикуваните песни.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups" resname="home.feature.groups">
+        <source>Playlists and groups</source>
+        <target>Плейлисти и групи</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups.desc" resname="home.feature.groups.desc">
+        <source>Organize your songs and share your selections.</source>
+        <target>Организирайте песните си и споделяйте своите селекции.</target>
+      </trans-unit>
+      <trans-unit id="home.music" resname="home.music">
+        <source>Music</source>
+        <target>Музика</target>
+      </trans-unit>
+      <trans-unit id="home.music.desc" resname="home.music.desc">
+        <source>Browse published songs. The public demonstration is limited to 20 seconds.</source>
+        <target>Разгледайте публикуваните песни. Публичното демо е ограничено до 20 секунди.</target>
+      </trans-unit>
+      <trans-unit id="common.admin" resname="common.admin">
+        <source>ADMINISTRATION · DEMONSTRATION</source>
+        <target>АДМИНИСТРАЦИЯ · ДЕМОНСТРАЦИЯ</target>
+      </trans-unit>
+      <trans-unit id="common.demo" resname="common.demo">
+        <source>DEMONSTRATION</source>
+        <target>ДЕМОНСТРАЦИЯ</target>
+      </trans-unit>
+      <trans-unit id="common.mock" resname="common.mock">
+        <source>Fictional data, presentation only.</source>
+        <target>Фиктивни данни, само за представяне.</target>
+      </trans-unit>
+      <trans-unit id="common.song" resname="common.song">
+        <source>Song</source>
+        <target>Песен</target>
+      </trans-unit>
+      <trans-unit id="common.artist" resname="common.artist">
+        <source>Artist</source>
+        <target>Изпълнител</target>
+      </trans-unit>
+      <trans-unit id="common.status" resname="common.status">
+        <source>Status</source>
+        <target>Състояние</target>
+      </trans-unit>
+      <trans-unit id="common.phase.profile" resname="common.phase.profile">
+        <source>PROFILE</source>
+        <target>ПРОФИЛ</target>
+      </trans-unit>
+      <trans-unit id="common.phase.stems" resname="common.phase.stems">
+        <source>STEMS</source>
+        <target>СТЕМОВЕ</target>
+      </trans-unit>
+      <trans-unit id="common.phase.chords" resname="common.phase.chords">
+        <source>CHORDS</source>
+        <target>АКОРДИ</target>
+      </trans-unit>
+      <trans-unit id="common.phase.lyrics" resname="common.phase.lyrics">
+        <source>LYRICS</source>
+        <target>ТЕКСТОВЕ</target>
+      </trans-unit>
+      <trans-unit id="common.ready" resname="common.ready">
+        <source>Ready</source>
+        <target>Готово</target>
+      </trans-unit>
+      <trans-unit id="common.waiting" resname="common.waiting">
+        <source>Waiting</source>
+        <target>Изчакване</target>
+      </trans-unit>
+      <trans-unit id="common.progress" resname="common.progress">
+        <source>In progress</source>
+        <target>В процес</target>
+      </trans-unit>
+      <trans-unit id="common.todo" resname="common.todo">
+        <source>To do</source>
+        <target>За изпълнение</target>
+      </trans-unit>
+      <trans-unit id="common.open_api" resname="common.open_api">
+        <source>View demonstration JSON data</source>
+        <target>Преглед на демонстрационни JSON данни</target>
+      </trans-unit>
+      <trans-unit id="catalogue.title" resname="catalogue.title">
+        <source>EZScore catalogue</source>
+        <target>Каталог EZScore</target>
+      </trans-unit>
+      <trans-unit id="catalogue.subtitle" resname="catalogue.subtitle">
+        <source>Music catalogue and analysis overview.</source>
+        <target>Музикален каталог и преглед на анализите.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.mine" resname="catalogue.mine">
+        <source>My songs</source>
+        <target>Моите песни</target>
+      </trans-unit>
+      <trans-unit id="catalogue.note" resname="catalogue.note">
+        <source>Fictional dataset for interface demonstration.</source>
+        <target>Фиктивен набор от данни за демонстрация на интерфейса.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.title" resname="orchestrator.title">
+        <source>Job supervision</source>
+        <target>Наблюдение на задачите</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.subtitle" resname="orchestrator.subtitle">
+        <source>Demonstration view of the global queue.</source>
+        <target>Демонстрационен изглед на глобалната опашка.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.waiting" resname="orchestrator.waiting">
+        <source>Waiting</source>
+        <target>Изчакване</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progressing" resname="orchestrator.progressing">
+        <source>In progress</source>
+        <target>В процес</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.ended" resname="orchestrator.ended">
+        <source>Completed</source>
+        <target>Завършени</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.active" resname="orchestrator.active">
+        <source>Maximum active jobs</source>
+        <target>Максимум активни задачи</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.queue" resname="orchestrator.queue">
+        <source>Demonstration queue</source>
+        <target>Демонстрационна опашка</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.id" resname="orchestrator.id">
+        <source>Identifier</source>
+        <target>Идентификатор</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.producer" resname="orchestrator.producer">
+        <source>Producer</source>
+        <target>Продуцент</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.type" resname="orchestrator.type">
+        <source>Type</source>
+        <target>Тип</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progress" resname="orchestrator.progress">
+        <source>Progress</source>
+        <target>Напредък</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.limit" resname="orchestrator.limit">
+        <source>Simulated limit: one active job.</source>
+        <target>Симулирано ограничение: една активна задача.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.api" resname="orchestrator.api">
+        <source>Demonstration data (JSON)</source>
+        <target>Демонстрационни данни (JSON)</target>
+      </trans-unit>
+      <trans-unit id="lab.title" resname="lab.title">
+        <source>Expertise laboratory</source>
+        <target>Аналитична лаборатория</target>
+      </trans-unit>
+      <trans-unit id="lab.subtitle" resname="lab.subtitle">
+        <source>Overview of analysis phases and demonstration items.</source>
+        <target>Преглед на фазите на анализ и демонстрационните елементи.</target>
+      </trans-unit>
+      <trans-unit id="lab.pipeline" resname="lab.pipeline">
+        <source>Analysis pipeline</source>
+        <target>Аналитичен конвейер</target>
+      </trans-unit>
+      <trans-unit id="lab.catalogue" resname="lab.catalogue">
+        <source>Work catalogue</source>
+        <target>Работен каталог</target>
+      </trans-unit>
+      <trans-unit id="lab.note" resname="lab.note">
+        <source>Displayed phases and states are static examples.</source>
+        <target>Показаните фази и състояния са статични примери.</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.profile" resname="lab.phase.profile">
+        <source>Music profile</source>
+        <target>Музикален профил</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.stems" resname="lab.phase.stems">
+        <source>Stem separation</source>
+        <target>Разделяне на стемове</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.chords" resname="lab.phase.chords">
+        <source>Harmonic analysis</source>
+        <target>Хармоничен анализ</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.lyrics" resname="lab.phase.lyrics">
+        <source>Lyrics analysis</source>
+        <target>Анализ на текстовете</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ok" resname="common.ended_ok">
+        <source>Completed · OK</source>
+        <target>Завършено · OK</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ko" resname="common.ended_ko">
+        <source>Completed · Error</source>
+        <target>Завършено · Грешка</target>
+      </trans-unit>
+      <trans-unit id="login.title" resname="login.title">
+        <source>EZStudio — Sign in</source>
+        <target>EZStudio — Вход</target>
+      </trans-unit>
+      <trans-unit id="login.eyebrow" resname="login.eyebrow">
+        <source>EZSTUDIO</source>
+        <target>EZSTUDIO</target>
+      </trans-unit>
+      <trans-unit id="login.heading" resname="login.heading">
+        <source>Sign in</source>
+        <target>Вход</target>
+      </trans-unit>
+      <trans-unit id="login.email" resname="login.email">
+        <source>Email</source>
+        <target>Имейл</target>
+      </trans-unit>
+      <trans-unit id="login.password" resname="login.password">
+        <source>Password</source>
+        <target>Парола</target>
+      </trans-unit>
+      <trans-unit id="login.submit" resname="login.submit">
+        <source>Sign in</source>
+        <target>Вход</target>
+      </trans-unit>
+      <trans-unit id="login.separator" resname="login.separator">
+        <source>or</source>
+        <target>или</target>
+      </trans-unit>
+      <trans-unit id="login.google" resname="login.google">
+        <source>Continue with Google</source>
+        <target>Продължете с Google</target>
+      </trans-unit>
+      <trans-unit id="login.signup" resname="login.signup">
+        <source>Registration coming soon</source>
+        <target>Регистрацията предстои</target>
+      </trans-unit>
+      <trans-unit id="login.mock" resname="login.mock">
+        <source>Sign-in will be available soon.</source>
+        <target>Входът скоро ще бъде наличен.</target>
+      </trans-unit>
+      <trans-unit id="login.google_unavailable" resname="login.google_unavailable">
+        <source>Google sign-in will be available soon.</source>
+        <target>Входът с Google скоро ще бъде наличен.</target>
+      </trans-unit>
+      <trans-unit id="login.show_password" resname="login.show_password">
+        <source>Show password</source>
+        <target>Покажи паролата</target>
+      </trans-unit>
+      <trans-unit id="login.hide_password" resname="login.hide_password">
+        <source>Hide password</source>
+        <target>Скрий паролата</target>
+      </trans-unit>
+      <trans-unit id="login.back" resname="login.back">
+        <source>Back to home</source>
+        <target>Обратно към началото</target>
+      </trans-unit>
+      <trans-unit id="nav.main" resname="nav.main">
+        <source>Main navigation</source>
+        <target>Основна навигация</target>
+      </trans-unit>
+      <trans-unit id="auth.logout" resname="auth.logout">
+        <source>Sign out</source>
+        <target>Изход</target>
+      </trans-unit>
+      <trans-unit id="login.identifier" resname="login.identifier">
+        <source>Email or username</source>
+        <target>Имейл или потребителско име</target>
+      </trans-unit>
+      <trans-unit id="login.remember" resname="login.remember">
+        <source>Remember me</source>
+        <target>Запомни ме</target>
+      </trans-unit>
+      <trans-unit id="login.sso_label" resname="login.sso_label">
+        <source>Upcoming SSO providers</source>
+        <target>Предстоящи SSO доставчици</target>
+      </trans-unit>
+      <trans-unit id="login.coming_soon" resname="login.coming_soon">
+        <source>Coming soon</source>
+        <target>Очаквайте скоро</target>
+      </trans-unit>
+      <trans-unit id="login.signup_disabled" resname="login.signup_disabled">
+        <source>Registration disabled.</source>
+        <target>Регистрацията е деактивирана.</target>
+      </trans-unit>
+      <trans-unit id="setup.title" resname="setup.title">
+        <source>EZStudio — Administrator setup</source>
+        <target>EZStudio — Настройка на администратор</target>
+      </trans-unit>
+      <trans-unit id="setup.heading" resname="setup.heading">
+        <source>Create the administrator account</source>
+        <target>Създаване на администраторски акаунт</target>
+      </trans-unit>
+      <trans-unit id="setup.password" resname="setup.password">
+        <source>Password (8 characters minimum)</source>
+        <target>Парола (минимум 8 символа)</target>
+      </trans-unit>
+      <trans-unit id="setup.confirm" resname="setup.confirm">
+        <source>Confirm password</source>
+        <target>Потвърдете паролата</target>
+      </trans-unit>
+      <trans-unit id="setup.submit" resname="setup.submit">
+        <source>Create the administrator account</source>
+        <target>Създаване на администраторски акаунт</target>
+      </trans-unit>
+      <trans-unit id="setup.note" resname="setup.note">
+        <source>Setup is reserved for the first administrator.</source>
+        <target>Настройката е запазена за първия администратор.</target>
+      </trans-unit>
+      <trans-unit id="setup.complete" resname="setup.complete">
+        <source>Administrator account created. Sign in.</source>
+        <target>Администраторският акаунт е създаден. Влезте.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

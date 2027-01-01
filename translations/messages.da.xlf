@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="da" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="nav.home" resname="nav.home">
+        <source>Home</source>
+        <target>Startside</target>
+      </trans-unit>
+      <trans-unit id="nav.catalogue" resname="nav.catalogue">
+        <source>EZScore</source>
+        <target>EZScore</target>
+      </trans-unit>
+      <trans-unit id="nav.orchestrator" resname="nav.orchestrator">
+        <source>Orchestrator</source>
+        <target>Orchestrator</target>
+      </trans-unit>
+      <trans-unit id="nav.lab" resname="nav.lab">
+        <source>Lab</source>
+        <target>Laboratorium</target>
+      </trans-unit>
+      <trans-unit id="nav.language" resname="nav.language">
+        <source>Language</source>
+        <target>Sprog</target>
+      </trans-unit>
+      <trans-unit id="home.title" resname="home.title">
+        <source>EZStudio — Your songs come to life</source>
+        <target>EZStudio — Dine sange kommer til live</target>
+      </trans-unit>
+      <trans-unit id="home.notice" resname="home.notice">
+        <source>Website under development — EZStudio is being finalized. Existing accounts will be able to sign in soon.</source>
+        <target>Hjemmeside under udvikling — EZStudio færdiggøres. Eksisterende konti kan snart logge ind.</target>
+      </trans-unit>
+      <trans-unit id="home.kicker" resname="home.kicker">
+        <source>PLAY · SING · SHARE</source>
+        <target>SPIL · SYNG · DEL</target>
+      </trans-unit>
+      <trans-unit id="home.heading" resname="home.heading">
+        <source>Your songs&lt;br&gt;come to life.</source>
+        <target>Dine sange&lt;br&gt;kommer til live.</target>
+      </trans-unit>
+      <trans-unit id="home.description" resname="home.description">
+        <source>Explore published tracks and discover EZStudio. Organize your music with playlists and groups.</source>
+        <target>Udforsk udgivne sange, og opdag EZStudio. Organisér din musik med afspilningslister og grupper.</target>
+      </trans-unit>
+      <trans-unit id="home.signin" resname="home.signin">
+        <source>Sign in</source>
+        <target>Log ind</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke" resname="home.feature.karaoke">
+        <source>Full karaoke</source>
+        <target>Fuld karaoke</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke.desc" resname="home.feature.karaoke.desc">
+        <source>Lyrics, chords and synchronization throughout each song.</source>
+        <target>Tekster, akkorder og synkronisering gennem hele sangen.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3" resname="home.feature.mp3">
+        <source>MP3 playback</source>
+        <target>MP3-afspilning</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3.desc" resname="home.feature.mp3.desc">
+        <source>Find and listen to published tracks.</source>
+        <target>Find og lyt til udgivne sange.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups" resname="home.feature.groups">
+        <source>Playlists and groups</source>
+        <target>Afspilningslister og grupper</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups.desc" resname="home.feature.groups.desc">
+        <source>Organize your songs and share your selections.</source>
+        <target>Organisér dine sange, og del dine valg.</target>
+      </trans-unit>
+      <trans-unit id="home.music" resname="home.music">
+        <source>Music</source>
+        <target>Musik</target>
+      </trans-unit>
+      <trans-unit id="home.music.desc" resname="home.music.desc">
+        <source>Browse published songs. The public demonstration is limited to 20 seconds.</source>
+        <target>Gennemse udgivne sange. Den offentlige demo er begrænset til 20 sekunder.</target>
+      </trans-unit>
+      <trans-unit id="common.admin" resname="common.admin">
+        <source>ADMINISTRATION · DEMONSTRATION</source>
+        <target>ADMINISTRATION · DEMONSTRATION</target>
+      </trans-unit>
+      <trans-unit id="common.demo" resname="common.demo">
+        <source>DEMONSTRATION</source>
+        <target>DEMONSTRATION</target>
+      </trans-unit>
+      <trans-unit id="common.mock" resname="common.mock">
+        <source>Fictional data, presentation only.</source>
+        <target>Fiktive data, kun til præsentation.</target>
+      </trans-unit>
+      <trans-unit id="common.song" resname="common.song">
+        <source>Song</source>
+        <target>Sang</target>
+      </trans-unit>
+      <trans-unit id="common.artist" resname="common.artist">
+        <source>Artist</source>
+        <target>Kunstner</target>
+      </trans-unit>
+      <trans-unit id="common.status" resname="common.status">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="common.phase.profile" resname="common.phase.profile">
+        <source>PROFILE</source>
+        <target>PROFIL</target>
+      </trans-unit>
+      <trans-unit id="common.phase.stems" resname="common.phase.stems">
+        <source>STEMS</source>
+        <target>STEMMER</target>
+      </trans-unit>
+      <trans-unit id="common.phase.chords" resname="common.phase.chords">
+        <source>CHORDS</source>
+        <target>AKKORDER</target>
+      </trans-unit>
+      <trans-unit id="common.phase.lyrics" resname="common.phase.lyrics">
+        <source>LYRICS</source>
+        <target>TEKSTER</target>
+      </trans-unit>
+      <trans-unit id="common.ready" resname="common.ready">
+        <source>Ready</source>
+        <target>Klar</target>
+      </trans-unit>
+      <trans-unit id="common.waiting" resname="common.waiting">
+        <source>Waiting</source>
+        <target>Venter</target>
+      </trans-unit>
+      <trans-unit id="common.progress" resname="common.progress">
+        <source>In progress</source>
+        <target>I gang</target>
+      </trans-unit>
+      <trans-unit id="common.todo" resname="common.todo">
+        <source>To do</source>
+        <target>At gøre</target>
+      </trans-unit>
+      <trans-unit id="common.open_api" resname="common.open_api">
+        <source>View demonstration JSON data</source>
+        <target>Se demonstrationsdata i JSON</target>
+      </trans-unit>
+      <trans-unit id="catalogue.title" resname="catalogue.title">
+        <source>EZScore catalogue</source>
+        <target>EZScore-katalog</target>
+      </trans-unit>
+      <trans-unit id="catalogue.subtitle" resname="catalogue.subtitle">
+        <source>Music catalogue and analysis overview.</source>
+        <target>Musikkatalog og analyseoversigt.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.mine" resname="catalogue.mine">
+        <source>My songs</source>
+        <target>Mine sange</target>
+      </trans-unit>
+      <trans-unit id="catalogue.note" resname="catalogue.note">
+        <source>Fictional dataset for interface demonstration.</source>
+        <target>Fiktivt datasæt til demonstration af grænsefladen.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.title" resname="orchestrator.title">
+        <source>Job supervision</source>
+        <target>Jobovervågning</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.subtitle" resname="orchestrator.subtitle">
+        <source>Demonstration view of the global queue.</source>
+        <target>Demovisning af den globale kø.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.waiting" resname="orchestrator.waiting">
+        <source>Waiting</source>
+        <target>Venter</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progressing" resname="orchestrator.progressing">
+        <source>In progress</source>
+        <target>I gang</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.ended" resname="orchestrator.ended">
+        <source>Completed</source>
+        <target>Fuldførte</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.active" resname="orchestrator.active">
+        <source>Maximum active jobs</source>
+        <target>Maksimalt aktive job</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.queue" resname="orchestrator.queue">
+        <source>Demonstration queue</source>
+        <target>Demokø</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.id" resname="orchestrator.id">
+        <source>Identifier</source>
+        <target>Identifikator</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.producer" resname="orchestrator.producer">
+        <source>Producer</source>
+        <target>Producer</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.type" resname="orchestrator.type">
+        <source>Type</source>
+        <target>Type</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progress" resname="orchestrator.progress">
+        <source>Progress</source>
+        <target>Fremskridt</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.limit" resname="orchestrator.limit">
+        <source>Simulated limit: one active job.</source>
+        <target>Simuleret grænse: ét aktivt job.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.api" resname="orchestrator.api">
+        <source>Demonstration data (JSON)</source>
+        <target>Demodata (JSON)</target>
+      </trans-unit>
+      <trans-unit id="lab.title" resname="lab.title">
+        <source>Expertise laboratory</source>
+        <target>Analyselaboratorium</target>
+      </trans-unit>
+      <trans-unit id="lab.subtitle" resname="lab.subtitle">
+        <source>Overview of analysis phases and demonstration items.</source>
+        <target>Oversigt over analysefaser og demonstrationselementer.</target>
+      </trans-unit>
+      <trans-unit id="lab.pipeline" resname="lab.pipeline">
+        <source>Analysis pipeline</source>
+        <target>Analysepipeline</target>
+      </trans-unit>
+      <trans-unit id="lab.catalogue" resname="lab.catalogue">
+        <source>Work catalogue</source>
+        <target>Arbejdskatalog</target>
+      </trans-unit>
+      <trans-unit id="lab.note" resname="lab.note">
+        <source>Displayed phases and states are static examples.</source>
+        <target>Viste faser og statusser er statiske eksempler.</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.profile" resname="lab.phase.profile">
+        <source>Music profile</source>
+        <target>Musikprofil</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.stems" resname="lab.phase.stems">
+        <source>Stem separation</source>
+        <target>Adskillelse af spor</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.chords" resname="lab.phase.chords">
+        <source>Harmonic analysis</source>
+        <target>Harmonisk analyse</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.lyrics" resname="lab.phase.lyrics">
+        <source>Lyrics analysis</source>
+        <target>Tekstanalyse</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ok" resname="common.ended_ok">
+        <source>Completed · OK</source>
+        <target>Fuldført · OK</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ko" resname="common.ended_ko">
+        <source>Completed · Error</source>
+        <target>Fuldført · Fejl</target>
+      </trans-unit>
+      <trans-unit id="login.title" resname="login.title">
+        <source>EZStudio — Sign in</source>
+        <target>EZStudio — Log ind</target>
+      </trans-unit>
+      <trans-unit id="login.eyebrow" resname="login.eyebrow">
+        <source>EZSTUDIO</source>
+        <target>EZSTUDIO</target>
+      </trans-unit>
+      <trans-unit id="login.heading" resname="login.heading">
+        <source>Sign in</source>
+        <target>Log ind</target>
+      </trans-unit>
+      <trans-unit id="login.email" resname="login.email">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="login.password" resname="login.password">
+        <source>Password</source>
+        <target>Adgangskode</target>
+      </trans-unit>
+      <trans-unit id="login.submit" resname="login.submit">
+        <source>Sign in</source>
+        <target>Log ind</target>
+      </trans-unit>
+      <trans-unit id="login.separator" resname="login.separator">
+        <source>or</source>
+        <target>eller</target>
+      </trans-unit>
+      <trans-unit id="login.google" resname="login.google">
+        <source>Continue with Google</source>
+        <target>Fortsæt med Google</target>
+      </trans-unit>
+      <trans-unit id="login.signup" resname="login.signup">
+        <source>Registration coming soon</source>
+        <target>Registrering kommer snart</target>
+      </trans-unit>
+      <trans-unit id="login.mock" resname="login.mock">
+        <source>Sign-in will be available soon.</source>
+        <target>Login vil snart være tilgængeligt.</target>
+      </trans-unit>
+      <trans-unit id="login.google_unavailable" resname="login.google_unavailable">
+        <source>Google sign-in will be available soon.</source>
+        <target>Login med Google vil snart være tilgængeligt.</target>
+      </trans-unit>
+      <trans-unit id="login.show_password" resname="login.show_password">
+        <source>Show password</source>
+        <target>Vis adgangskode</target>
+      </trans-unit>
+      <trans-unit id="login.hide_password" resname="login.hide_password">
+        <source>Hide password</source>
+        <target>Skjul adgangskode</target>
+      </trans-unit>
+      <trans-unit id="login.back" resname="login.back">
+        <source>Back to home</source>
+        <target>Tilbage til startsiden</target>
+      </trans-unit>
+      <trans-unit id="nav.main" resname="nav.main">
+        <source>Main navigation</source>
+        <target>Hovednavigation</target>
+      </trans-unit>
+      <trans-unit id="auth.logout" resname="auth.logout">
+        <source>Sign out</source>
+        <target>Log ud</target>
+      </trans-unit>
+      <trans-unit id="login.identifier" resname="login.identifier">
+        <source>Email or username</source>
+        <target>E-mail eller brugernavn</target>
+      </trans-unit>
+      <trans-unit id="login.remember" resname="login.remember">
+        <source>Remember me</source>
+        <target>Husk mig</target>
+      </trans-unit>
+      <trans-unit id="login.sso_label" resname="login.sso_label">
+        <source>Upcoming SSO providers</source>
+        <target>Kommende SSO-udbydere</target>
+      </trans-unit>
+      <trans-unit id="login.coming_soon" resname="login.coming_soon">
+        <source>Coming soon</source>
+        <target>Kommer snart</target>
+      </trans-unit>
+      <trans-unit id="login.signup_disabled" resname="login.signup_disabled">
+        <source>Registration disabled.</source>
+        <target>Registrering deaktiveret.</target>
+      </trans-unit>
+      <trans-unit id="setup.title" resname="setup.title">
+        <source>EZStudio — Administrator setup</source>
+        <target>EZStudio — Administratoropsætning</target>
+      </trans-unit>
+      <trans-unit id="setup.heading" resname="setup.heading">
+        <source>Create the administrator account</source>
+        <target>Opret administratorkontoen</target>
+      </trans-unit>
+      <trans-unit id="setup.password" resname="setup.password">
+        <source>Password (8 characters minimum)</source>
+        <target>Adgangskode (mindst 8 tegn)</target>
+      </trans-unit>
+      <trans-unit id="setup.confirm" resname="setup.confirm">
+        <source>Confirm password</source>
+        <target>Bekræft adgangskode</target>
+      </trans-unit>
+      <trans-unit id="setup.submit" resname="setup.submit">
+        <source>Create the administrator account</source>
+        <target>Opret administratorkontoen</target>
+      </trans-unit>
+      <trans-unit id="setup.note" resname="setup.note">
+        <source>Setup is reserved for the first administrator.</source>
+        <target>Opsætningen er forbeholdt den første administrator.</target>
+      </trans-unit>
+      <trans-unit id="setup.complete" resname="setup.complete">
+        <source>Administrator account created. Sign in.</source>
+        <target>Administratorkontoen er oprettet. Log ind.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -225,3 +225,104 @@ Interdiction d'utiliser `doctrine:schema:update --force` comme mécanisme de syn
 ### Contrôle encore requis
 
 Le statut de migrations ne prouve pas à lui seul que le schéma physique correspond exactement au mapping ORM. L'exécution et le résultat de `doctrine:schema:validate` doivent être consignés séparément pour `ezstudio_test` et, dans un contrôle de développement explicitement autorisé, pour `ezstudio`. À ce stade, aucune réussite de ce contrôle n'est revendiquée.
+
+## 10. Routage localisé et 24 locales UE — 1er janvier 2027
+
+Travail effectué sur la branche `feat/i18n-european-locales`, sans commit ni push au moment de cette validation.
+
+| Contrôle | Résultat exact |
+|---|---|
+| `php bin/phpunit --colors=never --display-skipped` | 47 tests, 607 assertions, 0 échec, 1 ignoré |
+| Test ignoré | `MailTransportTest::testSendViaTransport` : `MAIL_TEST_TO` absent de `.env.test.local` |
+| `composer validate --no-check-publish --no-interaction` | `composer.json` valide |
+| `php bin/console lint:yaml config --env=test --no-interaction` | 20 fichiers YAML valides |
+| `php bin/console lint:twig templates --env=test --no-interaction` | 18 templates Twig valides |
+| `php bin/console lint:container --env=test --no-interaction` | Conteneur valide |
+| `php bin/console debug:router --env=dev --no-interaction` | Routes `legacy_*` absentes ; contenu applicatif en `/{_locale}/...` ; `/`, API et routes techniques `_...` restent les exceptions documentées |
+| `php bin/console doctrine:schema:validate --env=test --no-interaction` | Mapping OK ; base non synchronisée, code de sortie 2 |
+| `php bin/console doctrine:migrations:status --env=test --no-interaction` | Base `ezstudio_test` : 2 migrations exécutées, 3 disponibles, 1 nouvelle (`Version20261231180000`) |
+| `git diff --check` | Code de sortie 0 ; avertissements CRLF → LF pour `config/routes.yaml` et `templates/base.html.twig` |
+
+Limites : aucune migration n’a été appliquée, la base de production n’a pas été contrôlée, et l’issue GitHub #13 n’a pas été modifiée. Seuls les catalogues FR/EN existaient à cette étape ; les 22 autres locales utilisaient le fallback documenté dans `docs/I18N.md`.
+
+## 11. Drapeaux, catalogues complets et fallback visible — 1er janvier 2027
+
+| Contrôle | Résultat exact |
+|---|---|
+| `php -d opcache.enable_cli=0 bin/phpunit --colors=never --display-skipped` | 51 tests, 700 assertions, 0 échec, 1 ignoré (`MailTransportTest`, `MAIL_TEST_TO` absent) |
+| Parité des catalogues JSON | 24 catalogues valides, 93 clés chacun, aucune clé manquante ou supplémentaire |
+| Drapeaux | 24 SVG locaux dans `public/shared/flags/eu`, licence MIT présente, aucun `<script>`, `foreignObject` ou `onload=` détecté |
+| `php bin/console lint:twig templates --env=test --no-interaction` | 19 templates Twig valides |
+| `php bin/console lint:container --env=test --no-interaction` | Conteneur valide |
+| HTTP `GET http://ezscore.local:8080/el/` | `html[lang=el]`, drapeau `el.svg`, bandeau `translation-notice`, texte grec du bandeau et titre grec : tous présents |
+| HTTP `GET http://ezscore.local:8080/fr/` | Titre français présent et aucun bandeau `translation-notice` |
+| Caches | `cache:clear` exécuté avec succès pour `dev` et `test` |
+
+Note d’exécution : OPcache CLI a `revalidate_freq=60` ; les tests finaux ont donc été lancés avec `opcache.enable_cli=0` pour éviter l’exécution d’une version périmée d’un fichier récemment modifié.
+
+Limites : les 22 catalogues non FR/EN sont des brouillons automatiques à faire relire. Certains templates techniques (notamment Catalogue et Orchestrator) contiennent encore des libellés en dur ; le bandeau reste volontairement visible pour ces locales. Aucune migration, aucun commit et aucun push n’ont été effectués.
+
+## 12. Header commun sur toutes les pages — 1er janvier 2027
+
+| Contrôle | Résultat exact |
+|---|---|
+| `php -d opcache.enable_cli=0 bin/phpunit --colors=never --display-skipped` | 54 tests, 722 assertions, 0 échec/erreur, 1 ignoré (`MailTransportTest`) |
+| `php -d opcache.enable_cli=0 bin/console lint:twig templates --env=test --no-interaction` | 20 templates Twig valides |
+| `php -d opcache.enable_cli=0 bin/console lint:container --env=test --no-interaction` | Conteneur valide |
+| Tests Twig login / first-admin / accueil / catalogue / laboratoire | Un seul `public-header` par page ; aucun ancien `app-header` en doublon ; first-admin vérifié avec session CSRF de test |
+| HTTP `GET /fi/login`, `/el/` et `/fr/` sur `ezscore.local:8080` | Pour chaque page : exactement 1 `public-header`, 0 `app-header` ; drapeau finnois, traduction finnoise et bandeau présents sur `/fi/login` |
+| Signup | Aucune route signup existante ; le header est dans le layout parent et sera hérité par toute future page signup |
+
+Limites : aucune route signup n’a été créée dans cet incrément. Aucun commit et aucun push n’ont été effectués.
+
+## 13. Clés non traduites en rouge et suppression du bandeau — 1er janvier 2027
+
+| Contrôle | Résultat exact |
+|---|---|
+| `php -d opcache.enable_cli=0 bin/phpunit --colors=never --display-skipped` | 61 tests, 772 assertions, 0 échec/erreur, 1 ignoré (`MailTransportTest`) |
+| Catalogues | FR/EN : 135 clés identiques ; 22 brouillons : 90 clés chacun, sous-ensembles des références |
+| `TranslationExtensionTest` | Marqueur sûr `<span class="translation-missing">[key]</span>`, traduction active et échappement HTML vérifiés |
+| Tests Twig Orchestrator / Catalogue | Clés absentes rendues en rouge entre crochets ; aucune reprise du texte français ; référence FR sans marqueur |
+| `php -d opcache.enable_cli=0 bin/console lint:twig templates --env=test --no-interaction` | 19 templates Twig valides |
+| `php -d opcache.enable_cli=0 bin/console lint:container --env=test --no-interaction` | Conteneur valide |
+| HTTP `GET /es/` et `/es/login` | Titres espagnols présents, aucun `translation-notice`, aucun marqueur manquant sur ces pages et un seul header sur le login |
+| HTTP `GET /css/ezstudio.css` | `.translation-missing` avec `color: #ff6b6b` présent ; `.translation-notice` et `#fff1b8` absents |
+
+Limites : les pages protégées Orchestrator/Catalogue ont été vérifiées par rendu Twig d’intégration, pas par une session HTTP authentifiée. Les 22 brouillons restent à faire relire et leurs 45 nouvelles clés Orchestrator/Catalogue sont volontairement affichées en rouge tant qu’elles ne sont pas traduites. Les anciens templates non routés et certains messages d’exception du contrôleur d’authentification peuvent encore contenir du français en dur. Aucun commit et aucun push n’ont été effectués.
+
+## 14. Migration vers Symfony Translation natif — 1er janvier 2027
+
+| Contrôle | Résultat exact |
+|---|---|
+| `composer require 'symfony/translation:8.2.*' --no-interaction` | `symfony/translation` v8.2.3 installé ; aucun avis de sécurité |
+| Parité JSON → XLIFF avant suppression des JSON | 24/24 catalogues identiques ; FR/EN : 135 clés ; 22 brouillons : 90 clés ; aucun JSON conservé |
+| `php -d opcache.enable_cli=0 bin/phpunit --colors=never --display-skipped` | 57 tests, 848 assertions, 0 échec/erreur, 1 ignoré (`MailTransportTest`, `MAIL_TEST_TO` absent) |
+| `NativeTranslationTest` | 4 tests, 159 assertions ; 24 catalogues lus par le vrai translator ; états Defined/Fallback/Missing et compteurs 1/1/1 vérifiés |
+| `LanguageSwitcherTest` | 10 tests, 143 assertions ; traductions, headers et fallback français natif vérifiés |
+| `php -d opcache.enable_cli=0 bin/console lint:twig templates --env=test --no-interaction` | 19 templates Twig valides |
+| `php -d opcache.enable_cli=0 bin/console lint:yaml config --env=test --no-interaction` | 21 fichiers YAML valides |
+| `php -d opcache.enable_cli=0 bin/console lint:container --env=test --no-interaction` | Conteneur valide |
+| `php -d opcache.enable_cli=0 bin/console lint:xliff translations --env=test --no-interaction` | 24 fichiers XLIFF valides |
+| `php -d opcache.enable_cli=0 bin/console lint:translations --env=test --no-interaction` | Traductions valides pour les 24 locales |
+| `composer validate --no-interaction --no-check-publish` | `composer.json` valide |
+| HTTP `GET http://ezscore.local:8080/es/` | 200 ; `html[lang=es]` ; titre `EZStudio — Tus canciones cobran vida` |
+| HTTP `GET http://ezscore.local:8080/el/login` | 200 ; `html[lang=el]` ; titre et bouton `Σύνδεση` |
+| HTTP `GET /_wdt/5b484d` | Bloc WebProfiler `translation` présent |
+| HTTP `GET /_profiler/5b484d?panel=translation` | Panneau natif sur `/es/` : Defined 15, Fallback 0, Missing 0 ; les trois onglets sont présents |
+| `php -d opcache.enable_cli=0 bin/console debug:translation es --domain=messages --env=dev --no-interaction` | Clés absentes du brouillon listées avec leurs previews de repli FR/EN |
+| Caches | `cache:clear` exécuté avec succès pour `dev` et `test` |
+
+Limites : les pages protégées Orchestrator/Catalogue ont été vérifiées par rendu Twig d’intégration et par le collecteur natif, pas par une session HTTP authentifiée ; aucun résultat de panneau Missing/Fallback sur ces pages protégées n’est revendiqué. Les 22 brouillons automatiques restent à faire relire et leurs 45 clés Orchestrator/Catalogue absentes utilisent le fallback natif FR/EN. Les anciens templates non routés et certains messages d’exception du contrôleur d’authentification peuvent encore contenir du français en dur. Aucune migration, aucun commit, aucun push et aucune modification de l’issue #13 n’ont été effectués.
+
+## 15. Signup restant un mock désactivé — 1er janvier 2027
+
+| Contrôle | Résultat exact |
+|---|---|
+| `app.signup_enabled` | `false` via `config/packages/ezstudio_features.php`, exposé à Twig sous `ezstudio_signup_enabled` |
+| Routes signup/register | aucune route correspondante dans `debug:router` |
+| `SignupFeatureFlagTest` | 1 test, 25 assertions, OK |
+| `php -d opcache.enable_cli=0 bin/phpunit --colors=never --display-skipped` | 58 tests, 873 assertions, 0 échec/erreur, 1 ignoré (`MailTransportTest`, `MAIL_TEST_TO` absent) |
+| `lint:container --env=test` | conteneur valide |
+| `lint:twig templates --env=test` | 19 templates valides |
+
+Choix retenu : hors pages login/first-admin, on reste sur des mocks ; le signup n’a pas de route et reste désactivé par flag, basculable plus tard par l’UI admin.

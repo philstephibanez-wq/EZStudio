@@ -1,15 +1,22 @@
 {% set current_route = app.request.attributes.get('_route')|default('home') %}
 {% set route_params = app.request.attributes.get('_route_params')|default({}) %}
+{% set current_locale = app.request.locale %}
 <details class="language-menu">
-    <summary class="language-menu__trigger" aria-label="{{ t('nav.language') }}">
-        <span class="language-menu__label">{{ app.request.locale|upper }}</span>
+    <summary class="language-menu__trigger" aria-label="{{ 'nav.language'|trans }}">
+        <img class="language-menu__flag" src="{{ asset('shared/flags/eu/' ~ current_locale ~ '.svg') }}" alt="" width="26" height="18">
+        <span class="language-menu__label">{{ ezstudio_locale_labels[current_locale].autonym }}</span>
     </summary>
     <div class="language-menu__options">
         {% for locale in ezstudio_supported_locales %}
-            <a class="language-menu__option{{ locale == app.request.locale ? ' is-current' : '' }}"
+            {% set label = ezstudio_locale_labels[locale] %}
+            <a class="language-menu__option{{ locale == current_locale ? ' is-current' : '' }}"
                href="{{ path(current_route, route_params|merge({'_locale': locale})) }}"
-               lang="{{ locale }}"{% if locale == app.request.locale %} aria-current="page"{% endif %}>
-                {{ locale|upper }}
+               lang="{{ locale }}"
+               title="{{ label.name }}"
+               {% if locale == current_locale %}aria-current="page"{% endif %}>
+                <img class="language-menu__flag" src="{{ asset('shared/flags/eu/' ~ locale ~ '.svg') }}" alt="" width="26" height="18">
+                <span>{{ label.autonym }}</span>
+                <span class="language-menu__code">{{ locale|upper }}</span>
             </a>
         {% endfor %}
     </div>

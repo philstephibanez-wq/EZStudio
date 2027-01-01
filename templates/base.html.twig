@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ app.request.locale in ['en'] ? 'en' : 'fr' }}">
+<html lang="{{ app.request.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
     {% block stylesheets %}{% endblock %}
 </head>
 <body class="{% block body_class %}ezs-app{% endblock %}">
+    {% include 'shared/_site_header.html.twig' %}
     {% include 'shared/_logout_form.html.twig' %}
     {% block body %}{% endblock %}
     {% block javascripts %}{% endblock %}

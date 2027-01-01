@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ is_first_admin ? 'Initialisation administrateur' : 'Connexion' }} — EZStudio{% endblock %}
+{% block title %}{{ is_first_admin ? 'setup.title'|trans : 'login.title'|trans }}{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -11,32 +11,32 @@
 <main class="ezs-login">
     <section class="ezs-login__main">
         <div class="ezs-login__card">
-            <p class="ezs-login__eyebrow">EZStudio</p>
-            <h1>{{ is_first_admin ? 'Créer le compte administrateur' : 'Connexion' }}</h1>
+            <p class="ezs-login__eyebrow">{{ 'login.eyebrow'|trans }}</p>
+            <h1>{{ is_first_admin ? 'setup.heading'|trans : 'login.heading'|trans }}</h1>
 
             {% if error %}
                 <p class="ezs-login__feedback" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
             {% elseif error_message is defined %}
                 <p class="ezs-login__feedback" role="alert">{{ error_message }}</p>
             {% elseif app.request.query.get('setup') == 'complete' %}
-                <p class="ezs-login__feedback" role="status">Compte administrateur créé. Connectez-vous.</p>
+                <p class="ezs-login__feedback" role="status">{{ 'setup.complete'|trans }}</p>
             {% endif %}
 
-            <form class="ezs-login__form" method="post" action="{{ path(is_first_admin ? 'app_first_admin_setup' : 'app_login') }}">
+            <form class="ezs-login__form" method="post" action="{{ path(is_first_admin ? 'app_first_admin_setup' : 'app_login', {'_locale': app.request.locale}) }}">
                 {% if is_first_admin %}
                     <input type="hidden" name="_token" value="{{ csrf_token('first_admin_setup') }}">
                 {% endif %}
 
                 <label for="login-identifier">
-                    {{ is_first_admin ? 'Adresse e-mail' : 'E-mail ou nom d’utilisateur' }}
+                    {{ is_first_admin ? 'login.email'|trans : 'login.identifier'|trans }}
                     <input id="login-identifier" name="_username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required value="{{ last_username|default('') }}">
                 </label>
 
                 <label for="login-password">
-                    {{ is_first_admin ? 'Mot de passe (8 caractères minimum)' : 'Mot de passe' }}
+                    {{ is_first_admin ? 'setup.password'|trans : 'login.password'|trans }}
                     <span class="ezs-login__password">
                         <input id="login-password" name="{{ is_first_admin ? 'plainPassword' : '_password' }}" type="password" autocomplete="{{ is_first_admin ? 'new-password' : 'current-password' }}" {% if is_first_admin %}minlength="8"{% endif %} required>
-                        <button class="ezs-login__password-toggle" type="button" aria-label="Afficher le mot de passe" aria-controls="login-password" aria-pressed="false" data-password-toggle="login-password">
+                        <button class="ezs-login__password-toggle" type="button" aria-label="{{ 'login.show_password'|trans }}" aria-controls="login-password" aria-pressed="false" data-password-toggle="login-password" data-label-show="{{ 'login.show_password'|trans }}" data-label-hide="{{ 'login.hide_password'|trans }}">
                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <path d="M2.2 12s3.4-6.2 9.8-6.2 9.8 6.2 9.8 6.2-3.4 6.2-9.8 6.2S2.2 12 2.2 12Z"/>
                                 <circle cx="12" cy="12" r="3"/>
@@ -48,33 +48,33 @@
 
                 {% if is_first_admin %}
                     <label for="login-password-confirm">
-                        Confirmer le mot de passe
+                        {{ 'setup.confirm'|trans }}
                         <input id="login-password-confirm" name="plainPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required>
                     </label>
                 {% else %}
                     <label class="ezs-login__remember">
                         <input type="checkbox" name="_remember_me" value="1">
-                        <span>Se souvenir de moi</span>
+                        <span>{{ 'login.remember'|trans }}</span>
                     </label>
                 {% endif %}
 
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                <button class="ezs-login__submit" type="submit">{{ is_first_admin ? 'Créer le compte administrateur' : 'Se connecter' }}</button>
+                <button class="ezs-login__submit" type="submit">{{ is_first_admin ? 'setup.submit'|trans : 'login.submit'|trans }}</button>
             </form>
 
-            <div class="ezs-login__separator"><span>ou</span></div>
-            <div class="ezs-login__sso" aria-label="Fournisseurs SSO à venir">
+            <div class="ezs-login__separator"><span>{{ 'login.separator'|trans }}</span></div>
+            <div class="ezs-login__sso" aria-label="{{ 'login.sso_label'|trans }}">
                 {% for provider in ['Google', 'Microsoft', 'GitHub', 'LogAndPlay'] %}
                     <button class="ezs-login__sso-button {{ provider == 'LogAndPlay' ? 'ezs-login__sso-button--logandplay' : '' }}" type="button" disabled>
                         <span class="ezs-login__sso-name">{{ provider }}</span>
-                        <span class="ezs-login__sso-status">À venir</span>
+                        <span class="ezs-login__sso-status">{{ 'login.coming_soon'|trans }}</span>
                     </button>
                 {% endfor %}
             </div>
             {% if is_first_admin %}
-                <p class="ezs-login__note">Initialisation réservée au premier administrateur.</p>
-            {% else %}
-                <p class="ezs-login__note">Inscriptions désactivées.</p>
+                <p class="ezs-login__note">{{ 'setup.note'|trans }}</p>
+            {% elseif not ezstudio_signup_enabled %}
+                <p class="ezs-login__note">{{ 'login.signup_disabled'|trans }}</p>
             {% endif %}
         </div>
     </section>
@@ -98,10 +98,7 @@
             input.type = isVisible ? 'text' : 'password';
             slash.hidden = isVisible;
             button.setAttribute('aria-pressed', String(isVisible));
-            button.setAttribute(
-                'aria-label',
-                isVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
-            );
+            button.setAttribute('aria-label', isVisible ? button.dataset.labelHide : button.dataset.labelShow);
         });
     });
     </script>

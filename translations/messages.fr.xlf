@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="fr" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="nav.home" resname="nav.home">
+        <source>Home</source>
+        <target>Accueil</target>
+      </trans-unit>
+      <trans-unit id="nav.catalogue" resname="nav.catalogue">
+        <source>EZScore</source>
+        <target>EZScore</target>
+      </trans-unit>
+      <trans-unit id="nav.orchestrator" resname="nav.orchestrator">
+        <source>Orchestrator</source>
+        <target>Orchestrator</target>
+      </trans-unit>
+      <trans-unit id="nav.lab" resname="nav.lab">
+        <source>Lab</source>
+        <target>Lab</target>
+      </trans-unit>
+      <trans-unit id="nav.language" resname="nav.language">
+        <source>Language</source>
+        <target>Langue</target>
+      </trans-unit>
+      <trans-unit id="home.title" resname="home.title">
+        <source>EZStudio — Your songs come to life</source>
+        <target>EZStudio — Vos chansons prennent vie</target>
+      </trans-unit>
+      <trans-unit id="home.notice" resname="home.notice">
+        <source>Website under development — EZStudio is being finalized. Existing accounts will be able to sign in soon.</source>
+        <target>Site en développement — EZStudio est en cours de finalisation. Les comptes existants pourront se connecter prochainement.</target>
+      </trans-unit>
+      <trans-unit id="home.kicker" resname="home.kicker">
+        <source>PLAY · SING · SHARE</source>
+        <target>JOUEZ · CHANTEZ · PARTAGEZ</target>
+      </trans-unit>
+      <trans-unit id="home.heading" resname="home.heading">
+        <source>Your songs&lt;br&gt;come to life.</source>
+        <target>Vos chansons&lt;br&gt;prennent vie.</target>
+      </trans-unit>
+      <trans-unit id="home.description" resname="home.description">
+        <source>Explore published tracks and discover EZStudio. Organize your music with playlists and groups.</source>
+        <target>Explorez les morceaux publiés et découvrez EZStudio. Organisez votre musique avec vos playlists et vos groupes.</target>
+      </trans-unit>
+      <trans-unit id="home.signin" resname="home.signin">
+        <source>Sign in</source>
+        <target>Se connecter</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke" resname="home.feature.karaoke">
+        <source>Full karaoke</source>
+        <target>Karaoké complet</target>
+      </trans-unit>
+      <trans-unit id="home.feature.karaoke.desc" resname="home.feature.karaoke.desc">
+        <source>Lyrics, chords and synchronization throughout each song.</source>
+        <target>Paroles, accords et synchronisation sur toute la chanson.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3" resname="home.feature.mp3">
+        <source>MP3 playback</source>
+        <target>Lecture MP3</target>
+      </trans-unit>
+      <trans-unit id="home.feature.mp3.desc" resname="home.feature.mp3.desc">
+        <source>Find and listen to published tracks.</source>
+        <target>Retrouvez et écoutez les morceaux publiés.</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups" resname="home.feature.groups">
+        <source>Playlists and groups</source>
+        <target>Playlists et groupes</target>
+      </trans-unit>
+      <trans-unit id="home.feature.groups.desc" resname="home.feature.groups.desc">
+        <source>Organize your songs and share your selections.</source>
+        <target>Organisez vos chansons et partagez vos sélections.</target>
+      </trans-unit>
+      <trans-unit id="home.music" resname="home.music">
+        <source>Music</source>
+        <target>Musique</target>
+      </trans-unit>
+      <trans-unit id="home.music.desc" resname="home.music.desc">
+        <source>Browse published songs. The public demonstration is limited to 20 seconds.</source>
+        <target>Parcourez les chansons publiées. La démonstration publique est limitée à 20 secondes.</target>
+      </trans-unit>
+      <trans-unit id="common.admin" resname="common.admin">
+        <source>ADMINISTRATION · DEMONSTRATION</source>
+        <target>ESPACE ADMINISTRATEUR · DÉMONSTRATION</target>
+      </trans-unit>
+      <trans-unit id="common.demo" resname="common.demo">
+        <source>DEMONSTRATION</source>
+        <target>DÉMONSTRATION</target>
+      </trans-unit>
+      <trans-unit id="common.mock" resname="common.mock">
+        <source>Fictional data, presentation only.</source>
+        <target>Données fictives, présentation uniquement.</target>
+      </trans-unit>
+      <trans-unit id="common.song" resname="common.song">
+        <source>Song</source>
+        <target>Chanson</target>
+      </trans-unit>
+      <trans-unit id="common.artist" resname="common.artist">
+        <source>Artist</source>
+        <target>Artiste</target>
+      </trans-unit>
+      <trans-unit id="common.status" resname="common.status">
+        <source>Status</source>
+        <target>État</target>
+      </trans-unit>
+      <trans-unit id="common.phase.profile" resname="common.phase.profile">
+        <source>PROFILE</source>
+        <target>PROFILE</target>
+      </trans-unit>
+      <trans-unit id="common.phase.stems" resname="common.phase.stems">
+        <source>STEMS</source>
+        <target>STEMS</target>
+      </trans-unit>
+      <trans-unit id="common.phase.chords" resname="common.phase.chords">
+        <source>CHORDS</source>
+        <target>CHORDS</target>
+      </trans-unit>
+      <trans-unit id="common.phase.lyrics" resname="common.phase.lyrics">
+        <source>LYRICS</source>
+        <target>LYRICS</target>
+      </trans-unit>
+      <trans-unit id="common.ready" resname="common.ready">
+        <source>Ready</source>
+        <target>Prêt</target>
+      </trans-unit>
+      <trans-unit id="common.waiting" resname="common.waiting">
+        <source>Waiting</source>
+        <target>En attente</target>
+      </trans-unit>
+      <trans-unit id="common.progress" resname="common.progress">
+        <source>In progress</source>
+        <target>En cours</target>
+      </trans-unit>
+      <trans-unit id="common.todo" resname="common.todo">
+        <source>To do</source>
+        <target>À traiter</target>
+      </trans-unit>
+      <trans-unit id="common.open_api" resname="common.open_api">
+        <source>View demonstration JSON data</source>
+        <target>Voir les données JSON de démonstration</target>
+      </trans-unit>
+      <trans-unit id="catalogue.title" resname="catalogue.title">
+        <source>EZScore catalogue</source>
+        <target>Catalogue EZScore</target>
+      </trans-unit>
+      <trans-unit id="catalogue.subtitle" resname="catalogue.subtitle">
+        <source>Music catalogue and analysis overview.</source>
+        <target>Catalogue musical et aperçu des analyses disponibles.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.mine" resname="catalogue.mine">
+        <source>My songs</source>
+        <target>Mes chansons</target>
+      </trans-unit>
+      <trans-unit id="catalogue.note" resname="catalogue.note">
+        <source>Fictional dataset for interface demonstration.</source>
+        <target>Jeu de données fictif destiné à la démonstration de l’interface.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.title" resname="orchestrator.title">
+        <source>Job supervision</source>
+        <target>Supervision des traitements</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.subtitle" resname="orchestrator.subtitle">
+        <source>Demonstration view of the global queue.</source>
+        <target>Vue de démonstration de la file globale.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.waiting" resname="orchestrator.waiting">
+        <source>Waiting</source>
+        <target>En attente</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progressing" resname="orchestrator.progressing">
+        <source>In progress</source>
+        <target>En cours</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.ended" resname="orchestrator.ended">
+        <source>Completed</source>
+        <target>Terminés</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.active" resname="orchestrator.active">
+        <source>Maximum active jobs</source>
+        <target>Traitements actifs max.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.queue" resname="orchestrator.queue">
+        <source>Demonstration queue</source>
+        <target>File de démonstration</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.id" resname="orchestrator.id">
+        <source>Identifier</source>
+        <target>Identifiant</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.producer" resname="orchestrator.producer">
+        <source>Producer</source>
+        <target>Producteur</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.type" resname="orchestrator.type">
+        <source>Type</source>
+        <target>Type</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.progress" resname="orchestrator.progress">
+        <source>Progress</source>
+        <target>Progression</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.limit" resname="orchestrator.limit">
+        <source>Simulated limit: one active job.</source>
+        <target>Limite simulée : un traitement actif.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.api" resname="orchestrator.api">
+        <source>Demonstration data (JSON)</source>
+        <target>Données de démonstration (JSON)</target>
+      </trans-unit>
+      <trans-unit id="lab.title" resname="lab.title">
+        <source>Expertise laboratory</source>
+        <target>Laboratoire d’expertise</target>
+      </trans-unit>
+      <trans-unit id="lab.subtitle" resname="lab.subtitle">
+        <source>Overview of analysis phases and demonstration items.</source>
+        <target>Présentation des phases d’analyse et des éléments de démonstration.</target>
+      </trans-unit>
+      <trans-unit id="lab.pipeline" resname="lab.pipeline">
+        <source>Analysis pipeline</source>
+        <target>Chaîne d’analyse</target>
+      </trans-unit>
+      <trans-unit id="lab.catalogue" resname="lab.catalogue">
+        <source>Work catalogue</source>
+        <target>Catalogue de travail</target>
+      </trans-unit>
+      <trans-unit id="lab.note" resname="lab.note">
+        <source>Displayed phases and states are static examples.</source>
+        <target>Les phases et états affichés sont des exemples statiques.</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.profile" resname="lab.phase.profile">
+        <source>Music profile</source>
+        <target>Profil musical</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.stems" resname="lab.phase.stems">
+        <source>Stem separation</source>
+        <target>Séparation des pistes</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.chords" resname="lab.phase.chords">
+        <source>Harmonic analysis</source>
+        <target>Analyse harmonique</target>
+      </trans-unit>
+      <trans-unit id="lab.phase.lyrics" resname="lab.phase.lyrics">
+        <source>Lyrics analysis</source>
+        <target>Analyse des paroles</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ok" resname="common.ended_ok">
+        <source>Completed · OK</source>
+        <target>Terminé · OK</target>
+      </trans-unit>
+      <trans-unit id="common.ended_ko" resname="common.ended_ko">
+        <source>Completed · Error</source>
+        <target>Terminé · KO</target>
+      </trans-unit>
+      <trans-unit id="login.title" resname="login.title">
+        <source>EZStudio — Sign in</source>
+        <target>EZStudio — Connexion</target>
+      </trans-unit>
+      <trans-unit id="login.eyebrow" resname="login.eyebrow">
+        <source>EZSTUDIO</source>
+        <target>EZSTUDIO</target>
+      </trans-unit>
+      <trans-unit id="login.heading" resname="login.heading">
+        <source>Sign in</source>
+        <target>Connexion</target>
+      </trans-unit>
+      <trans-unit id="login.email" resname="login.email">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="login.password" resname="login.password">
+        <source>Password</source>
+        <target>Mot de passe</target>
+      </trans-unit>
+      <trans-unit id="login.submit" resname="login.submit">
+        <source>Sign in</source>
+        <target>Se connecter</target>
+      </trans-unit>
+      <trans-unit id="login.separator" resname="login.separator">
+        <source>or</source>
+        <target>ou</target>
+      </trans-unit>
+      <trans-unit id="login.google" resname="login.google">
+        <source>Continue with Google</source>
+        <target>Continuer avec Google</target>
+      </trans-unit>
+      <trans-unit id="login.signup" resname="login.signup">
+        <source>Registration coming soon</source>
+        <target>Inscriptions prochainement</target>
+      </trans-unit>
+      <trans-unit id="login.mock" resname="login.mock">
+        <source>Sign-in will be available soon.</source>
+        <target>La connexion sera disponible prochainement.</target>
+      </trans-unit>
+      <trans-unit id="login.google_unavailable" resname="login.google_unavailable">
+        <source>Google sign-in will be available soon.</source>
+        <target>La connexion Google sera disponible prochainement.</target>
+      </trans-unit>
+      <trans-unit id="login.show_password" resname="login.show_password">
+        <source>Show password</source>
+        <target>Afficher le mot de passe</target>
+      </trans-unit>
+      <trans-unit id="login.hide_password" resname="login.hide_password">
+        <source>Hide password</source>
+        <target>Masquer le mot de passe</target>
+      </trans-unit>
+      <trans-unit id="login.back" resname="login.back">
+        <source>Back to home</source>
+        <target>Retour à l’accueil</target>
+      </trans-unit>
+      <trans-unit id="nav.main" resname="nav.main">
+        <source>Main navigation</source>
+        <target>Navigation principale</target>
+      </trans-unit>
+      <trans-unit id="auth.logout" resname="auth.logout">
+        <source>Sign out</source>
+        <target>Se déconnecter</target>
+      </trans-unit>
+      <trans-unit id="login.identifier" resname="login.identifier">
+        <source>Email or username</source>
+        <target>E-mail ou nom d’utilisateur</target>
+      </trans-unit>
+      <trans-unit id="login.remember" resname="login.remember">
+        <source>Remember me</source>
+        <target>Se souvenir de moi</target>
+      </trans-unit>
+      <trans-unit id="login.sso_label" resname="login.sso_label">
+        <source>Upcoming SSO providers</source>
+        <target>Fournisseurs SSO à venir</target>
+      </trans-unit>
+      <trans-unit id="login.coming_soon" resname="login.coming_soon">
+        <source>Coming soon</source>
+        <target>À venir</target>
+      </trans-unit>
+      <trans-unit id="login.signup_disabled" resname="login.signup_disabled">
+        <source>Registration disabled.</source>
+        <target>Inscriptions désactivées.</target>
+      </trans-unit>
+      <trans-unit id="setup.title" resname="setup.title">
+        <source>EZStudio — Administrator setup</source>
+        <target>EZStudio — Initialisation administrateur</target>
+      </trans-unit>
+      <trans-unit id="setup.heading" resname="setup.heading">
+        <source>Create the administrator account</source>
+        <target>Créer le compte administrateur</target>
+      </trans-unit>
+      <trans-unit id="setup.password" resname="setup.password">
+        <source>Password (8 characters minimum)</source>
+        <target>Mot de passe (8 caractères minimum)</target>
+      </trans-unit>
+      <trans-unit id="setup.confirm" resname="setup.confirm">
+        <source>Confirm password</source>
+        <target>Confirmer le mot de passe</target>
+      </trans-unit>
+      <trans-unit id="setup.submit" resname="setup.submit">
+        <source>Create the administrator account</source>
+        <target>Créer le compte administrateur</target>
+      </trans-unit>
+      <trans-unit id="setup.note" resname="setup.note">
+        <source>Setup is reserved for the first administrator.</source>
+        <target>Initialisation réservée au premier administrateur.</target>
+      </trans-unit>
+      <trans-unit id="setup.complete" resname="setup.complete">
+        <source>Administrator account created. Sign in.</source>
+        <target>Compte administrateur créé. Connectez-vous.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.page_title" resname="orchestrator.page_title">
+        <source>Orchestrator — Infrastructure | EZStudio</source>
+        <target>Orchestrator — Infrastructure | EZStudio</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.infrastructure" resname="orchestrator.infrastructure">
+        <source>Infrastructure</source>
+        <target>Infrastructure</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.environment_overview" resname="orchestrator.environment_overview">
+        <source>Overview of environments and their declared configuration.</source>
+        <target>Vue d’ensemble des environnements et de leur configuration déclarée.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.environments" resname="orchestrator.environments">
+        <source>Environments</source>
+        <target>Environnements</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.environments_help" resname="orchestrator.environments_help">
+        <source>Static presentation information — no probes or remote commands.</source>
+        <target>Informations statiques de présentation — aucune sonde ni commande distante.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.declared" resname="orchestrator.declared">
+        <source>Declared</source>
+        <target>Déclaré</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.application" resname="orchestrator.application">
+        <source>Application</source>
+        <target>Application</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.environment" resname="orchestrator.environment">
+        <source>Environment</source>
+        <target>Environnement</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.exposure" resname="orchestrator.exposure">
+        <source>Exposure</source>
+        <target>Exposition</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.management" resname="orchestrator.management">
+        <source>Management</source>
+        <target>Gestion</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.development" resname="orchestrator.development">
+        <source>Development</source>
+        <target>Développement</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.production" resname="orchestrator.production">
+        <source>Production</source>
+        <target>Production</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.local_private" resname="orchestrator.local_private">
+        <source>Local / private</source>
+        <target>Locale / privée</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.according_config" resname="orchestrator.according_config">
+        <source>According to configuration</source>
+        <target>Selon configuration</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.manual_config" resname="orchestrator.manual_config">
+        <source>Manual configuration</source>
+        <target>Configuration manuelle</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.research_analysis" resname="orchestrator.research_analysis">
+        <source>Research / analysis</source>
+        <target>Recherche / analyse</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.internal" resname="orchestrator.internal">
+        <source>Internal</source>
+        <target>Interne</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.hardware_inventory" resname="orchestrator.hardware_inventory">
+        <source>Hardware inventory</source>
+        <target>Inventaire matériel</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.hardware_help" resname="orchestrator.hardware_help">
+        <source>Example declarative inventory record. Values must be filled in from the installation configuration.</source>
+        <target>Exemple de fiche d’inventaire déclaratif. Les valeurs sont à renseigner depuis la configuration de l’installation.</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.no_telemetry" resname="orchestrator.no_telemetry">
+        <source>No telemetry</source>
+        <target>Sans télémétrie</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.processor" resname="orchestrator.processor">
+        <source>Processor</source>
+        <target>Processeur</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.processor_help" resname="orchestrator.processor_help">
+        <source>Model and core count to be specified</source>
+        <target>Modèle et nombre de cœurs à renseigner</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.gpu" resname="orchestrator.gpu">
+        <source>Graphics accelerator</source>
+        <target>Accélérateur graphique</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.gpu_help" resname="orchestrator.gpu_help">
+        <source>Model and video memory to be specified</source>
+        <target>Modèle et mémoire vidéo à renseigner</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.memory" resname="orchestrator.memory">
+        <source>Memory</source>
+        <target>Mémoire</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.memory_help" resname="orchestrator.memory_help">
+        <source>Installed capacity to be specified</source>
+        <target>Capacité installée à renseigner</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.storage" resname="orchestrator.storage">
+        <source>Storage</source>
+        <target>Stockage</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.storage_help" resname="orchestrator.storage_help">
+        <source>Volumes and capacities to be specified</source>
+        <target>Volumes et capacités à renseigner</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.system" resname="orchestrator.system">
+        <source>System</source>
+        <target>Système</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.system_help" resname="orchestrator.system_help">
+        <source>Distribution and version to be specified</source>
+        <target>Distribution et version à renseigner</target>
+      </trans-unit>
+      <trans-unit id="orchestrator.no_metrics" resname="orchestrator.no_metrics">
+        <source>This page collects no metrics. No agent, supervision endpoint, polling, process control or GPU probe is included.</source>
+        <target>Cette page ne collecte aucune mesure. Aucun agent, endpoint de supervision, polling, contrôle de processus ou sonde GPU n’est intégré.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.page_title" resname="catalogue.page_title">
+        <source>Catalogue | EZScore</source>
+        <target>Catalogue | EZScore</target>
+      </trans-unit>
+      <trans-unit id="catalogue.musical" resname="catalogue.musical">
+        <source>Music catalogue</source>
+        <target>Catalogue musical</target>
+      </trans-unit>
+      <trans-unit id="catalogue.library" resname="catalogue.library">
+        <source>Library of tracks and their editorial information.</source>
+        <target>Bibliothèque des morceaux et de leurs informations éditoriales.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.search" resname="catalogue.search">
+        <source>Search</source>
+        <target>Rechercher</target>
+      </trans-unit>
+      <trans-unit id="catalogue.search_placeholder" resname="catalogue.search_placeholder">
+        <source>Title or artist…</source>
+        <target>Titre ou interprète…</target>
+      </trans-unit>
+      <trans-unit id="catalogue.sort" resname="catalogue.sort">
+        <source>Sort by</source>
+        <target>Trier par</target>
+      </trans-unit>
+      <trans-unit id="catalogue.title_label" resname="catalogue.title_label">
+        <source>Title</source>
+        <target>Titre</target>
+      </trans-unit>
+      <trans-unit id="catalogue.artist_label" resname="catalogue.artist_label">
+        <source>Artist</source>
+        <target>Interprète</target>
+      </trans-unit>
+      <trans-unit id="catalogue.unknown_title" resname="catalogue.unknown_title">
+        <source>Untitled track</source>
+        <target>Titre non renseigné</target>
+      </trans-unit>
+      <trans-unit id="catalogue.unknown_artist" resname="catalogue.unknown_artist">
+        <source>Unknown artist</source>
+        <target>Interprète non renseigné</target>
+      </trans-unit>
+      <trans-unit id="catalogue.author" resname="catalogue.author">
+        <source>Author</source>
+        <target>Auteur</target>
+      </trans-unit>
+      <trans-unit id="catalogue.ready" resname="catalogue.ready">
+        <source>Your catalogue is ready</source>
+        <target>Votre catalogue est prêt</target>
+      </trans-unit>
+      <trans-unit id="catalogue.empty" resname="catalogue.empty">
+        <source>No tracks are available in this demonstration yet.</source>
+        <target>Aucun morceau n’est encore présent dans cette démonstration.</target>
+      </trans-unit>
+      <trans-unit id="catalogue.read_only_note" resname="catalogue.read_only_note">
+        <source>Read-only catalogue. Edit, audio processing and analysis commands are not included in this mock.</source>
+        <target>Catalogue de consultation. Les commandes de modification, de traitement audio et d’analyse ne sont pas incluses dans ce mock.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
